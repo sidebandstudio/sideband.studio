@@ -4,25 +4,19 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
 import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
-import { EMAIL_PATTERN, ENDPOINT, FIELD, STUDIO_EMAIL } from './form'
+import {
+  FIELD,
+  MIN_MESSAGE,
+  STUDIO_EMAIL,
+  validateContact as validate,
+  type ContactValues,
+} from './form'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
-type Field = 'name' | 'email' | 'message'
-type Values = Record<Field, string>
+type Values = ContactValues
+type Field = keyof Values
 
 const EMPTY: Values = { name: '', email: '', message: '' }
-const MIN_MESSAGE = 10
-
-function validate(values: Values): Partial<Record<Field, string>> {
-  const errors: Partial<Record<Field, string>> = {}
-  if (!values.name.trim()) errors.name = 'Enter your name.'
-  if (!values.email.trim()) errors.email = 'Enter your email address.'
-  else if (!EMAIL_PATTERN.test(values.email.trim()))
-    errors.email = 'Enter an email address like name@example.com.'
-  if (values.message.trim().length < MIN_MESSAGE)
-    errors.message = `Write at least ${MIN_MESSAGE} characters.`
-  return errors
-}
 
 function mailto(values: Values) {
   const subject = encodeURIComponent(
@@ -33,7 +27,7 @@ function mailto(values: Values) {
 }
 
 /**
- * The studio contact form. Posts JSON to Formspree, which forwards the
+ * The studio contact form. Posts JSON to /api/contact, which emails the
  * message to hello@sideband.studio. Validates before sending, and when the
  * request fails it offers the same message as an email instead.
  */
@@ -78,7 +72,7 @@ export default function ContactForm() {
       e.currentTarget.elements.namedItem('_gotcha') as HTMLInputElement | null
     )?.value
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -88,7 +82,6 @@ export default function ContactForm() {
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          _subject: `Sideband contact form: ${values.name.trim()}`,
           ...(honeypot ? { _gotcha: honeypot } : {}),
         }),
       })
@@ -264,7 +257,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Formspree drops any submission that fills this in. */}
+      {/* The API drops any submission that fills this in. */}
       <div aria-hidden="true" className="hidden">
         <label htmlFor="_gotcha">Leave this empty</label>
         <input

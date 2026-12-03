@@ -4,61 +4,20 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
 import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
-import { EMAIL_PATTERN, ENDPOINT, FIELD, STUDIO_EMAIL } from './form'
+import {
+  APPLICATION_FIELDS as FIELDS,
+  FIELD,
+  STUDIO_EMAIL,
+  validateApplication as validate,
+  type ApplicationValues,
+} from './form'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
-
-const MIN_MESSAGE = 10
-
-/** `rows` makes the field a textarea. `wide` spans both columns. */
-const FIELDS = [
-  { id: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-  { id: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  {
-    id: 'role',
-    label: 'What you want to work on',
-    type: 'text',
-    wide: true,
-    hint: 'A role, a product, or a skill you bring.',
-  },
-  {
-    id: 'links',
-    label: 'Links to your work',
-    rows: 3,
-    wide: true,
-    hint: 'Resume, portfolio, GitHub or LinkedIn. At least one link.',
-  },
-  {
-    id: 'message',
-    label: 'About you',
-    rows: 6,
-    wide: true,
-    hint: `What you have built and why Sideband. At least ${MIN_MESSAGE} characters.`,
-  },
-] as const
-
-type Field = (typeof FIELDS)[number]['id']
-type Values = Record<Field, string>
+type Values = ApplicationValues
+type Field = keyof Values
 type Errors = Partial<Record<Field, string>>
 
 const EMPTY: Values = { name: '', email: '', role: '', links: '', message: '' }
-
-// Anything with a dotted host in it: a full URL or a bare github.com/name.
-const LINK_PATTERN = /[a-z0-9-]+\.[a-z]{2,}/i
-
-function validate(values: Values): Errors {
-  const errors: Errors = {}
-  if (!values.name.trim()) errors.name = 'Enter your name.'
-  if (!values.email.trim()) errors.email = 'Enter your email address.'
-  else if (!EMAIL_PATTERN.test(values.email.trim()))
-    errors.email = 'Enter an email address like name@example.com.'
-  if (!values.role.trim()) errors.role = 'Say what you want to work on.'
-  if (!LINK_PATTERN.test(values.links))
-    errors.links = 'Add at least one link to your work.'
-  if (values.message.trim().length < MIN_MESSAGE)
-    errors.message = `Write at least ${MIN_MESSAGE} characters.`
-  return errors
-}
 
 function mailto(values: Values) {
   const subject = encodeURIComponent(
@@ -71,10 +30,10 @@ function mailto(values: Values) {
 }
 
 /**
- * The careers application. Posts JSON to the same Formspree form as the
- * contact form, which forwards it to hello@sideband.studio. Formspree's free
- * plan takes no file uploads, so an applicant links a resume instead of
- * attaching one. When the request fails it offers the application as an email.
+ * The careers application. Posts JSON to /api/apply, which emails it to the
+ * studio. The form takes no file uploads, so an applicant links a resume
+ * instead of attaching one. When the request fails it offers the application
+ * as an email instead.
  */
 export default function ApplicationForm() {
   const [values, setValues] = useState<Values>(EMPTY)
@@ -110,7 +69,7 @@ export default function ApplicationForm() {
     const honeypot = (inputs.namedItem('_gotcha') as HTMLInputElement | null)
       ?.value
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch('/api/apply', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -122,7 +81,6 @@ export default function ApplicationForm() {
           role: values.role.trim(),
           links: values.links.trim(),
           message: values.message.trim(),
-          _subject: `Sideband application: ${values.name.trim()}`,
           ...(honeypot ? { _gotcha: honeypot } : {}),
         }),
       })
@@ -248,7 +206,7 @@ export default function ApplicationForm() {
         })}
       </div>
 
-      {/* Formspree drops any submission that fills this in. */}
+      {/* The API drops any submission that fills this in. */}
       <div aria-hidden="true" className="hidden">
         <label htmlFor="_gotcha">Leave this empty</label>
         <input

@@ -145,7 +145,7 @@ test('unknown engineer id returns a not-found page', async ({ page }) => {
 test('contact form success state is shown on successful submit', async ({
   page,
 }) => {
-  await page.route('https://formspree.io/f/xkoperoj', async (route) => {
+  await page.route('**/api/contact', async (route) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -166,7 +166,7 @@ test('contact form success state is shown on successful submit', async ({
 })
 
 test('contact form error state is shown on failed submit', async ({ page }) => {
-  await page.route('https://formspree.io/f/xkoperoj', async (route) => {
+  await page.route('**/api/contact', async (route) => {
     await route.fulfill({
       status: 500,
       contentType: 'application/json',
@@ -189,7 +189,7 @@ test('contact form error state is shown on failed submit', async ({ page }) => {
 })
 
 test.describe('careers application', () => {
-  const FORMSPREE = 'https://formspree.io/f/xkoperoj'
+  const APPLY_API = '**/api/apply'
   const ABOUT = 'I build iPad apps and want to help with EternalMonitor.'
   const box = (page: Page, name: string) => page.getByRole('textbox', { name })
   const send = (page: Page) =>
@@ -208,7 +208,7 @@ test.describe('careers application', () => {
   }) => {
     let calls = 0
     let body: Record<string, string> = {}
-    await page.route(FORMSPREE, async (route) => {
+    await page.route(APPLY_API, async (route) => {
       calls++
       body = route.request().postDataJSON()
       await route.fulfill({
@@ -249,14 +249,13 @@ test.describe('careers application', () => {
       role: 'iOS engineering',
       links: 'github.com/samrivera',
       message: ABOUT,
-      _subject: 'Sideband application: Sam Rivera',
     })
   })
 
   test('offers the application by email when sending fails', async ({
     page,
   }) => {
-    await page.route(FORMSPREE, (route) =>
+    await page.route(APPLY_API, (route) =>
       route.fulfill({ status: 500, body: '{}' }),
     )
     await visit(page, '/careers')
