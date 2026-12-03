@@ -10,6 +10,7 @@ import Stat from '@/components/ui/Stat'
 import ClientBadge from '@/components/ui/ClientBadge'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { ArrowRightIcon } from '@/components/ui/Icons'
+import OwnCompanyLink from '@/components/engineers/OwnCompanyLink'
 import { engineers, getEngineerById } from '@/lib/engineers'
 import { pageMetadata } from '@/lib/metadata'
 import { rankedProducts } from '@/lib/products'
@@ -179,6 +180,7 @@ export default function AboutPage() {
                 <p className="mt-1 text-small text-sideband-muted">
                   {e.contact.location}
                 </p>
+                <OwnCompanyLink person={e} className="mt-3" />
                 <p className="mt-3 text-body text-sideband-text">
                   {made.length > 0
                     ? `Builds ${listJoin(made.map((p) => p.name))}`

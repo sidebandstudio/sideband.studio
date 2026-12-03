@@ -24,8 +24,9 @@ Portfolio: https://davidczartoryski.com · GitHub: [@DavidCzartoryski](https://g
 - **AI Infrastructure Researcher, Northeastern University HPC Research Lab** since Oct 2026, on the Explorer cluster at MGHPCC
 - **Software Engineer, Pawtograder** since Sep 2026
 - **Founder & CEO, Hercules Holdings**, his own venture studio outside Sideband, since 2024
+- **Founder of [YovaSense](https://yovasense.com/)**, his own company outside Sideband and not a Sideband product, accepted into Y Combinator
 - B.S. Computer Science & Business Administration at **Northeastern University**, concentration in Corporate Innovation, expected Dec 2027
-- Open to new-grad software engineering roles starting after December 2027, private equity and venture roles, and front-office finance
+- Not looking for a role. Open to people who want to join him at YovaSense.
 - Based in **Boston, MA**, with home bases in San Francisco and Warsaw too
 
 ---

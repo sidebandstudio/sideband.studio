@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import OwnCompanyLink from '@/components/engineers/OwnCompanyLink'
 import ArrowLink from '@/components/ui/ArrowLink'
 import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
@@ -72,6 +73,7 @@ function Member({ member: m }: { member: TeamMember }) {
           </Link>
         </h3>
         <p className="mt-1 text-small text-sideband-text-secondary">{m.role}</p>
+        <OwnCompanyLink person={m} className="mt-3" />
       </div>
 
       <p className="col-span-2 text-body text-sideband-text md:col-span-1 md:col-start-2 lg:col-start-auto">

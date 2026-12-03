@@ -13,6 +13,7 @@ import ExperienceTimeline, {
   collapseExperience,
 } from '@/components/engineers/ExperienceTimeline'
 import GithubPanel from '@/components/engineers/GithubPanel'
+import OwnCompanyLink from '@/components/engineers/OwnCompanyLink'
 import PortfolioViewer from '@/components/engineers/PortfolioViewer'
 import ProjectsSection from '@/components/engineers/ProjectsSection'
 import LifeGallery from '@/components/engineers/LifeGallery'
@@ -169,6 +170,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                 <p className="mt-5 text-lead text-sideband-text">
                   {engineer.role} at Sideband
                 </p>
+                <OwnCompanyLink person={engineer} className="mt-4" />
               </Reveal>
               <Reveal trigger="mount" delay={210}>
                 <p className="mt-6 max-w-prose text-lead text-sideband-text-secondary">
