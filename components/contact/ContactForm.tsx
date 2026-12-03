@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
-import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
+import SentPanel from './SentPanel'
 import {
+  CONTACT_LABELS,
   FIELD,
   MIN_MESSAGE,
   STUDIO_EMAIL,
@@ -17,6 +18,7 @@ type Values = ContactValues
 type Field = keyof Values
 
 const EMPTY: Values = { name: '', email: '', message: '' }
+const FIELDS: Field[] = ['name', 'email', 'message']
 
 function mailto(values: Values) {
   const subject = encodeURIComponent(
@@ -35,19 +37,13 @@ export default function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [sentTo, setSentTo] = useState('')
+  const [sent, setSent] = useState(EMPTY)
   const refs = {
     name: useRef<HTMLInputElement>(null),
     email: useRef<HTMLInputElement>(null),
     message: useRef<HTMLTextAreaElement>(null),
   }
-  const done = useRef<HTMLHeadingElement>(null)
   const [fallback, setFallback] = useState(mailto(EMPTY))
-
-  // Move focus to the confirmation once it is on screen.
-  useEffect(() => {
-    if (status === 'sent') done.current?.focus()
-  }, [status])
 
   const set = (field: Field, value: string) => {
     setValues((v) => ({ ...v, [field]: value }))
@@ -58,9 +54,7 @@ export default function ContactForm() {
     e.preventDefault()
     const found = validate(values)
     setErrors(found)
-    const firstBad = (['name', 'email', 'message'] as Field[]).find(
-      (f) => found[f],
-    )
+    const firstBad = FIELDS.find((f) => found[f])
     if (firstBad) {
       refs[firstBad].current?.focus()
       return
@@ -86,7 +80,7 @@ export default function ContactForm() {
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      setSentTo(values.email.trim())
+      setSent(values)
       setValues(EMPTY)
       setStatus('sent')
     } catch {
@@ -96,31 +90,22 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div
-        role="status"
-        className="rounded-panel bg-sideband-surface p-6 md:p-10"
-      >
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sideband-surface-2 text-sideband-ok">
-          <CheckIcon size={20} />
-        </span>
-        <h2
-          ref={done}
-          tabIndex={-1}
-          className="mt-6 text-lead font-medium text-sideband-text outline-none"
-        >
-          Message sent
-        </h2>
-        <p className="mt-3 max-w-prose text-body text-sideband-text-secondary">
-          Thanks for writing. Your message is on its way to the studio inbox,
-          and any reply goes to{' '}
-          <span className="text-sideband-text">{sentTo}</span>.
-        </p>
-        <div className="mt-8">
+      <SentPanel
+        thanks={`Thanks, ${sent.name.trim().split(/\s+/)[0]}`}
+        title="Message sent"
+        recap={FIELDS.map((id) => ({
+          label: CONTACT_LABELS[id],
+          value: sent[id].trim(),
+        }))}
+        actions={
           <Button variant="secondary" onClick={() => setStatus('idle')}>
             Send another message
           </Button>
-        </div>
-      </div>
+        }
+      >
+        Your message is on its way to the studio inbox. Any reply goes to{' '}
+        <span className="text-sideband-text">{sent.email.trim()}</span>.
+      </SentPanel>
     )
   }
 

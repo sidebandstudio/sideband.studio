@@ -203,14 +203,26 @@ test.describe('careers application', () => {
     await box(page, 'About you').fill(ABOUT)
   }
 
-  test('validates, then sends every field to the studio inbox', async ({
+  // A stand-in resume. Only its name and size matter to the form.
+  const RESUME = {
+    name: 'sam-rivera-resume.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4 a test resume'),
+  }
+  /** One text field out of a multipart body. */
+  const part = (body: string, name: string) =>
+    body.match(
+      new RegExp(`name="${name}"\\r\\n\\r\\n([\\s\\S]*?)\\r\\n--`),
+    )?.[1]
+
+  test('validates, then sends every field and file to the studio inbox', async ({
     page,
   }) => {
     let calls = 0
-    let body: Record<string, string> = {}
+    let body = ''
     await page.route(APPLY_API, async (route) => {
       calls++
-      body = route.request().postDataJSON()
+      body = route.request().postData() ?? ''
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -231,25 +243,88 @@ test.describe('careers application', () => {
     await fill(page, 'no links here')
     await send(page)
     await expect(
-      page.getByText('Add at least one link to your work.'),
+      page.getByText('Add a link to your work or attach a file.'),
     ).toBeVisible()
     await expect(box(page, 'Links to your work')).toBeFocused()
     expect(calls).toBe(0)
 
     await box(page, 'Links to your work').fill('github.com/samrivera')
+    await page.setInputFiles('input[type=file]', RESUME)
     await send(page)
     await expect(
       page.getByRole('heading', { name: 'Application sent' }),
     ).toBeFocused()
-    await expect(page.getByRole('status')).toContainText('sam@example.com')
+    // The confirmation reads the application back, files included.
+    const sent = page.getByRole('status')
+    await expect(sent).toContainText('Thanks, Sam')
+    await expect(sent).toContainText('sam@example.com')
+    await expect(sent).toContainText('iOS engineering')
+    await expect(sent).toContainText('sam-rivera-resume.pdf (1 KB)')
     expect(calls).toBe(1)
-    expect(body).toMatchObject({
+    expect({
+      name: part(body, 'name'),
+      email: part(body, 'email'),
+      role: part(body, 'role'),
+      links: part(body, 'links'),
+      message: part(body, 'message'),
+    }).toEqual({
       name: 'Sam Rivera',
       email: 'sam@example.com',
       role: 'iOS engineering',
       links: 'github.com/samrivera',
       message: ABOUT,
     })
+    expect(body).toContain('filename="sam-rivera-resume.pdf"')
+  })
+
+  test('takes a file in place of a link, and checks files as they are picked', async ({
+    page,
+  }) => {
+    let calls = 0
+    await page.route(APPLY_API, (route) => {
+      calls++
+      return route.fulfill({ status: 200, body: '{"ok":true}' })
+    })
+    await visit(page, '/careers')
+    await fill(page, '')
+    const files = page.getByRole('group', { name: 'Resume and files' })
+
+    // A file of the wrong kind is named at once, and blocks sending.
+    await page.setInputFiles('input[type=file]', {
+      name: 'portfolio.exe',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.from('not a document'),
+    })
+    await expect(files.getByRole('listitem')).toHaveText(/portfolio\.exe/)
+    await expect(
+      files.getByText('Attach PDF, Word, text or image files only.'),
+    ).toBeVisible()
+    await send(page)
+    await expect(
+      files.getByRole('button', { name: 'Choose files' }),
+    ).toBeFocused()
+    expect(calls).toBe(0)
+
+    // Removing it clears the problem. With no link, a file is still needed.
+    await files.getByRole('button', { name: 'Remove portfolio.exe' }).click()
+    await expect(files.getByRole('listitem')).toHaveCount(0)
+    await expect(files.getByText(/files only/)).toHaveCount(0)
+    await send(page)
+    await expect(
+      page.getByText('Add a link to your work or attach a file.'),
+    ).toBeVisible()
+    expect(calls).toBe(0)
+
+    // A resume alone is enough.
+    await page.setInputFiles('input[type=file]', RESUME)
+    await expect(
+      page.getByText('Add a link to your work or attach a file.'),
+    ).toHaveCount(0)
+    await send(page)
+    await expect(
+      page.getByRole('heading', { name: 'Application sent' }),
+    ).toBeFocused()
+    expect(calls).toBe(1)
   })
 
   test('offers the application by email when sending fails', async ({

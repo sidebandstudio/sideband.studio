@@ -14,7 +14,9 @@ const APPLICATION = {
   message: 'I build iPad apps and want to help with EternalMonitor.',
 }
 
-test('the form routes refuse a body that is not JSON', async ({ request }) => {
+test('the form routes refuse a body that is neither JSON nor form data', async ({
+  request,
+}) => {
   for (const path of ['/api/contact', '/api/apply']) {
     const res = await request.post(path, {
       headers: { 'Content-Type': 'text/plain' },
@@ -47,7 +49,7 @@ test('the careers route checks every field the form checks', async ({
   expect(res.status()).toBe(400)
   expect((await res.json()).errors).toEqual({
     role: 'Say what you want to work on.',
-    links: 'Add at least one link to your work.',
+    links: 'Add a link to your work or attach a file.',
   })
 })
 
@@ -60,6 +62,75 @@ test('the careers route refuses a field over 5000 characters', async ({
   expect(res.status()).toBe(400)
   expect((await res.json()).errors).toEqual({
     message: 'Keep this under 5000 characters.',
+  })
+})
+
+const file = (name: string, bytes = 20) => ({
+  name,
+  mimeType: 'application/octet-stream',
+  buffer: Buffer.alloc(bytes, 'a'),
+})
+
+test('the careers route takes a file in place of a link', async ({
+  request,
+}) => {
+  // The bad email turns the request away, so the only question left is
+  // whether the route still asks for a link.
+  const res = await request.post('/api/apply', {
+    multipart: {
+      ...APPLICATION,
+      email: 'not-an-email',
+      links: '',
+      files: file('resume.pdf'),
+    },
+  })
+  expect(res.status()).toBe(400)
+  expect((await res.json()).errors).toEqual({
+    email: 'Enter an email address like name@example.com.',
+  })
+})
+
+test('the careers route refuses files of the wrong kind, count or size', async ({
+  request,
+}) => {
+  const cases: [string, ReturnType<typeof file>[]][] = [
+    ['Attach PDF, Word, text or image files only.', [file('setup.exe')]],
+    [
+      'Attach up to 3 files.',
+      ['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf'].map((name) => file(name)),
+    ],
+    [
+      'Keep the files under 4 MB in total.',
+      [file('big.pdf', 4 * 1024 * 1024 + 1)],
+    ],
+  ]
+  for (const [error, files] of cases) {
+    // Playwright sends one file per multipart key, so build the body here.
+    const form = new FormData()
+    for (const [key, value] of Object.entries(APPLICATION))
+      form.append(key, value)
+    for (const f of files)
+      form.append('files', new Blob([new Uint8Array(f.buffer)]), f.name)
+    const res = await request.post('/api/apply', { multipart: form })
+    expect(res.status(), error).toBe(400)
+    expect((await res.json()).errors, error).toEqual({ files: error })
+  }
+})
+
+test('the contact route ignores a file it is sent', async ({ request }) => {
+  // No message, so the request is turned away. A route that read the file
+  // would complain about its kind as well.
+  const res = await request.post('/api/contact', {
+    multipart: {
+      name: 'Sam Rivera',
+      email: 'sam@example.com',
+      message: '',
+      files: file('setup.exe'),
+    },
+  })
+  expect(res.status()).toBe(400)
+  expect((await res.json()).errors).toEqual({
+    message: 'Write at least 10 characters.',
   })
 })
 

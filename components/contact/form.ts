@@ -10,6 +10,38 @@ export const MIN_MESSAGE = 10
 // Anything with a dotted host in it: a full URL or a bare github.com/name.
 const LINK_PATTERN = /[a-z0-9-]+\.[a-z]{2,}/i
 
+/**
+ * What an applicant may attach. The files travel in the request and leave as
+ * attachments on the notification email. Vercel refuses a request over
+ * 4.5 MB, so together they stay under 4.
+ */
+export const MAX_FILES = 3
+export const MAX_FILE_BYTES = 4 * 1024 * 1024
+export const FILE_TYPES = [
+  '.pdf',
+  '.doc',
+  '.docx',
+  '.txt',
+  '.rtf',
+  '.md',
+  '.png',
+  '.jpg',
+  '.jpeg',
+]
+
+/** What the checks need to know about a file, in the browser or the API. */
+export interface Upload {
+  name: string
+  size: number
+}
+
+/** "182 KB" or "1.4 MB". */
+export function fileSize(bytes: number): string {
+  return bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
 export const FIELD =
   'w-full rounded-inner border bg-sideband-surface-2 px-4 py-3 text-body text-sideband-text transition-colors duration-hover ease-standard placeholder:text-sideband-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-sideband-accent'
 
@@ -33,7 +65,7 @@ export const APPLICATION_FIELDS = [
     label: 'Links to your work',
     rows: 3,
     wide: true,
-    hint: 'Resume, portfolio, GitHub or LinkedIn. At least one link.',
+    hint: 'Portfolio, GitHub or LinkedIn.',
   },
   {
     id: 'message',
@@ -75,14 +107,28 @@ export function validateContact(values: ContactValues): Errors<ContactValues> {
   return errors
 }
 
+export function validateFiles(files: Upload[]): string | undefined {
+  if (files.length > MAX_FILES) return `Attach up to ${MAX_FILES} files.`
+  const allowed = (file: Upload) =>
+    FILE_TYPES.some((type) => file.name.toLowerCase().endsWith(type))
+  if (!files.every(allowed))
+    return 'Attach PDF, Word, text or image files only.'
+  if (files.reduce((sum, file) => sum + file.size, 0) > MAX_FILE_BYTES)
+    return 'Keep the files under 4 MB in total.'
+}
+
+/** An applicant shows their work with a link, a file, or both. */
 export function validateApplication(
   values: ApplicationValues,
-): Errors<ApplicationValues> {
-  const errors: Errors<ApplicationValues> = {}
+  files: Upload[] = [],
+): Errors<ApplicationValues> & { files?: string } {
+  const errors: Errors<ApplicationValues> & { files?: string } = {}
   checkSender(values, errors)
   if (!values.role.trim()) errors.role = 'Say what you want to work on.'
-  if (!LINK_PATTERN.test(values.links))
-    errors.links = 'Add at least one link to your work.'
+  if (!LINK_PATTERN.test(values.links) && files.length === 0)
+    errors.links = 'Add a link to your work or attach a file.'
+  const fileError = validateFiles(files)
+  if (fileError) errors.files = fileError
   if (values.message.trim().length < MIN_MESSAGE)
     errors.message = `Write at least ${MIN_MESSAGE} characters.`
   return errors

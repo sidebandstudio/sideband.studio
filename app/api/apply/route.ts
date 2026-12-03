@@ -6,11 +6,12 @@ import {
 import { formRoute } from '@/lib/forms'
 
 /**
- * The careers application. Each one is emailed to Ali Younes, who answers
- * the applicant from his own address.
+ * The careers application. Each one is emailed to Ali Younes, with the
+ * applicant's files attached, and he answers from his own address.
  */
 export const POST = formRoute({
   to: 'aldo@sideband.studio',
+  attachments: true,
   labels: Object.fromEntries(
     APPLICATION_FIELDS.map((f) => [f.id, f.label]),
   ) as ApplicationValues,
