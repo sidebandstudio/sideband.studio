@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { fileSize, type Upload } from '@/components/contact/form'
+import { fileSize, fileType, type Upload } from '@/components/contact/form'
 
 // Server only. Builds the API routes behind the site's forms (app/api/contact
 // and app/api/apply): each checks a submission and emails it to a studio
@@ -100,6 +100,8 @@ export function formRoute<F extends string>(form: Form<F>) {
     const attachments = await Promise.all(
       files.map(async (file) => ({
         filename: file.name.replace(/^.*[\\/]/, '').slice(0, 120),
+        // Set from the ending validate() allowed, so a PDF opens as one.
+        content_type: fileType(file.name),
         size: file.size,
         content: Buffer.from(await file.arrayBuffer()).toString('base64'),
       })),
@@ -137,10 +139,7 @@ export function formRoute<F extends string>(form: Form<F>) {
         text,
         ...(attachments.length
           ? {
-              attachments: attachments.map(({ filename, content }) => ({
-                filename,
-                content,
-              })),
+              attachments: attachments.map(({ size, ...file }) => file),
             }
           : {}),
       }),

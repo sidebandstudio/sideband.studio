@@ -17,17 +17,27 @@ const LINK_PATTERN = /[a-z0-9-]+\.[a-z]{2,}/i
  */
 export const MAX_FILES = 3
 export const MAX_FILE_BYTES = 4 * 1024 * 1024
-export const FILE_TYPES = [
-  '.pdf',
-  '.doc',
-  '.docx',
-  '.txt',
-  '.rtf',
-  '.md',
-  '.png',
-  '.jpg',
-  '.jpeg',
-]
+/** The endings a file may have, and the type each is emailed as. */
+export const FILE_TYPES: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.doc': 'application/msword',
+  '.docx':
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.txt': 'text/plain',
+  '.rtf': 'application/rtf',
+  '.md': 'text/markdown',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+}
+
+/** The type a file is emailed as, or nothing when its ending is not allowed. */
+export function fileType(name: string): string | undefined {
+  const ending = Object.keys(FILE_TYPES).find((type) =>
+    name.toLowerCase().endsWith(type),
+  )
+  return ending && FILE_TYPES[ending]
+}
 
 /** What the checks need to know about a file, in the browser or the API. */
 export interface Upload {
@@ -109,9 +119,7 @@ export function validateContact(values: ContactValues): Errors<ContactValues> {
 
 export function validateFiles(files: Upload[]): string | undefined {
   if (files.length > MAX_FILES) return `Attach up to ${MAX_FILES} files.`
-  const allowed = (file: Upload) =>
-    FILE_TYPES.some((type) => file.name.toLowerCase().endsWith(type))
-  if (!files.every(allowed))
+  if (!files.every((file) => fileType(file.name)))
     return 'Attach PDF, Word, text or image files only.'
   if (files.reduce((sum, file) => sum + file.size, 0) > MAX_FILE_BYTES)
     return 'Keep the files under 4 MB in total.'

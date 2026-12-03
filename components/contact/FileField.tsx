@@ -74,7 +74,7 @@ export default function FileField({ files, onChange, error }: FileFieldProps) {
           type="file"
           multiple
           hidden
-          accept={FILE_TYPES.join(',')}
+          accept={Object.keys(FILE_TYPES).join(',')}
           onChange={(e) => {
             add(e.target.files)
             // So the same file can be picked again after it is removed.
