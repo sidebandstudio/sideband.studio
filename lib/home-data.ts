@@ -1,7 +1,7 @@
 // Everything the home page shows, derived at build time from lib/products.ts,
 // lib/engineers.ts and the GitHub snapshot. Server-only: it reads the snapshot,
 // so call it from app/page.tsx and pass the plain results to client components.
-import { engineers } from '@/lib/engineers'
+import { engineers, type OwnCompany } from '@/lib/engineers'
 import { formatDate } from '@/lib/format'
 import { getGithubUser, githubOrg, githubSyncedAt } from '@/lib/github'
 import {
@@ -153,6 +153,7 @@ export interface TeamMember {
   id: string
   name: string
   role: string
+  ownCompany: OwnCompany | null
   portrait: { src: string; width: number; height: number } | null
   initials: string
   builds: string
@@ -274,6 +275,7 @@ export function getHomeData() {
       id: e.id,
       name: e.name,
       role: e.role,
+      ownCompany: e.ownCompany ?? null,
       portrait: e.portrait ?? null,
       initials: e.initials,
       builds: BUILDS[e.id] ?? e.shortBio,

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { ArrowRightIcon } from '@/components/ui/Icons'
+import OwnCompanyLink from '@/components/engineers/OwnCompanyLink'
 import type { Engineer } from '@/lib/engineers'
 import type { Product } from '@/lib/products'
 import { cx } from '@/components/ui/cx'
@@ -109,6 +110,7 @@ export default function EngineerCard({
                 {engineer.contact.location}
               </p>
             )}
+            <OwnCompanyLink person={engineer} className="mt-3" />
             <p className="mt-4 hidden text-body text-sideband-text sm:block">
               {engineer.shortBio}
             </p>

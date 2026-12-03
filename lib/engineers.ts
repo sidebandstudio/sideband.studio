@@ -132,6 +132,20 @@ export interface EngineerPortfolio {
   pages: PortfolioPage[]
 }
 
+/**
+ * A company the person founded outside Sideband, and who backs it. It is
+ * theirs alone: it is not a Sideband product and never appears in
+ * lib/products.ts.
+ */
+export interface OwnCompany {
+  name: string
+  url: string
+  logo: string
+  backer: string
+  /** The backer's mark, shown beside the company's link. */
+  backerLogo: string
+}
+
 export interface Engineer {
   id: string
   name: string
@@ -152,6 +166,8 @@ export interface Engineer {
   availability?: string
   spokenLanguages?: string[]
   interests?: string[]
+  /** The company they founded outside Sideband, shown under their name. */
+  ownCompany?: OwnCompany
   prev?: PrevBadgeEntry[]
   experience?: ExperienceEntry[]
   education?: EducationEntry[]
@@ -1971,6 +1987,13 @@ export const engineers: Engineer[] = [
       'Fitness',
     ],
     accentColor: '#D4A853',
+    ownCompany: {
+      name: 'YovaSense',
+      url: 'https://yovasense.com/',
+      logo: '/assets/logos/yovasense.webp',
+      backer: 'Y Combinator',
+      backerLogo: '/assets/logos/y-combinator.svg',
+    },
     prev: [
       {
         label: 'NORTHEASTERN HPC RESEARCH LAB',

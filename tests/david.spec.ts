@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { engineers } from '../lib/engineers'
+import { products } from '../lib/products'
 import { visit } from './helpers'
 
 test('/engineers/david-czartoryski returns 200 and names David Czartoryski', async ({
@@ -29,4 +30,32 @@ test('/engineers lists all five founding engineers', async ({ page }) => {
       main.getByRole('link', { name: new RegExp(e.name, 'i') }).first(),
     ).toBeVisible()
   }
+})
+
+test('YovaSense sits under David as the company he founded, with its backer beside it', async ({
+  page,
+}) => {
+  for (const path of [
+    '/',
+    '/engineers',
+    '/about',
+    '/engineers/david-czartoryski',
+  ]) {
+    await visit(page, path)
+    const link = page.getByRole('main').getByRole('link', { name: 'YovaSense' })
+    await expect(link).toHaveCount(1)
+    await expect(link).toHaveAttribute('href', 'https://yovasense.com/')
+    await expect(link.locator('img[src*="yovasense"]')).toBeVisible()
+    const block = link.locator('xpath=../..')
+    await expect(block.locator('img[src*="y-combinator"]')).toBeVisible()
+    await expect(block).toContainText('Y Combinator')
+    await expect(block).toContainText('Founded by David, outside Sideband')
+  }
+
+  // It is his, not the studio's: no product is named for it.
+  expect(products.some((p) => /yovasense/i.test(`${p.id} ${p.name}`))).toBe(
+    false,
+  )
+  await visit(page, '/products')
+  await expect(page.getByRole('main')).not.toContainText('YovaSense')
 })
