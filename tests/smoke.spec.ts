@@ -277,12 +277,22 @@ test.describe('careers application', () => {
     await expect(box(page, 'About you')).toHaveValue(ABOUT)
   })
 
-  test('the footer and the contact page link to it', async ({ page }) => {
+  test('the navbar, the footer and the contact page link to it', async ({
+    page,
+  }) => {
     await visit(page, '/contact')
     for (const region of ['main', 'contentinfo'] as const)
       await expect(
         page.getByRole(region).locator('a[href="/careers"]'),
       ).toHaveCount(1)
+
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    await nav.getByRole('link', { name: 'Careers' }).click()
+    await expect(page).toHaveURL(/\/careers$/)
+    await expect(nav.getByRole('link', { name: 'Careers' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 })
 
