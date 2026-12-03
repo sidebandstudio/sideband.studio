@@ -30,7 +30,7 @@ components/
   home/                → Home page sections
   products/            → Products index, product page, product video, image viewer
   engineers/           → Engineer cards and dossier sections
-  contact/             → Contact form
+  contact/             → Contact form and careers application
   ui/                  → Design system primitives
 content/engineers/     → Long-form dossier text, one bio.md per engineer
 lib/                   → Products, engineers, page data, metadata
