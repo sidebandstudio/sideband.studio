@@ -52,6 +52,13 @@ test('YovaSense sits under David as the company he founded, with its backer besi
     await expect(block).toContainText('Founded by David, outside Sideband')
   }
 
+  // He is not looking for a role, so the dossier no longer invites offers.
+  const main = page.getByRole('main')
+  await expect(main).toContainText(
+    'Not looking for a role. Open to people who want to join him at YovaSense.',
+  )
+  await expect(main).not.toContainText('new-grad')
+
   // It is his, not the studio's: no product is named for it.
   expect(products.some((p) => /yovasense/i.test(`${p.id} ${p.name}`))).toBe(
     false,

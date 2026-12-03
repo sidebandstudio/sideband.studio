@@ -1974,7 +1974,7 @@ export const engineers: Engineer[] = [
       height: 240,
     },
     availability:
-      'Open to new-grad software engineering roles starting after December 2027, private equity and venture roles, and front-office finance',
+      'Not looking for a role. Open to people who want to join him at YovaSense.',
     spokenLanguages: ['English', 'Polish', 'Russian'],
     interests: [
       'Wrestling',
