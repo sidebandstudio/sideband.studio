@@ -24,7 +24,7 @@ Open [http://localhost:3000](http://localhost:3000). For the production build, r
 ## Project Structure
 
 ```
-app/                   → Pages (App Router), sitemap.ts, robots.ts, icon.png
+app/                   → Pages (App Router), form API routes, sitemap.ts, robots.ts, icon.png
 components/
   layout/              → Navbar, Footer
   home/                → Home page sections
