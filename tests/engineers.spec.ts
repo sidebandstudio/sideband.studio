@@ -446,6 +446,7 @@ const PAGES = [
   '/engineers',
   ...engineers.map((e) => `/engineers/${e.id}`),
   '/about',
+  '/careers',
   '/contact',
 ]
 

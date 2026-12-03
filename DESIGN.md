@@ -155,7 +155,7 @@ Easings: `ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for entrances and lifts, `ea
 | `cx`                   | Class joiner.                                                                                                                                                                                                                                           |
 
 Shell (`components/layout/`): `Navbar` (fixed, transparent at the top and blurred once scrolled,
-Products / Engineers / About with `aria-current`, white Contact pill, a full-screen mobile menu with
+Products / Engineers / About / Careers with `aria-current`, white Contact pill, a full-screen mobile menu with
 focus trap, Escape, focus return and scroll lock) and `Footer` (Products and Engineers columns derived
 from `lib/`, Studio pages, Contact, copyright year, then Credits). `app/layout.tsx` adds the skip link
 to `#main`.

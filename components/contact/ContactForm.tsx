@@ -4,9 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
 import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
-
-const ENDPOINT = 'https://formspree.io/f/xkoperoj'
-const STUDIO_EMAIL = 'hello@sideband.studio'
+import { EMAIL_PATTERN, ENDPOINT, FIELD, STUDIO_EMAIL } from './form'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 type Field = 'name' | 'email' | 'message'
@@ -19,7 +17,7 @@ function validate(values: Values): Partial<Record<Field, string>> {
   const errors: Partial<Record<Field, string>> = {}
   if (!values.name.trim()) errors.name = 'Enter your name.'
   if (!values.email.trim()) errors.email = 'Enter your email address.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
+  else if (!EMAIL_PATTERN.test(values.email.trim()))
     errors.email = 'Enter an email address like name@example.com.'
   if (values.message.trim().length < MIN_MESSAGE)
     errors.message = `Write at least ${MIN_MESSAGE} characters.`
@@ -33,9 +31,6 @@ function mailto(values: Values) {
   const body = encodeURIComponent(values.message)
   return `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`
 }
-
-const FIELD =
-  'w-full rounded-inner border bg-sideband-surface-2 px-4 py-3 text-body text-sideband-text transition-colors duration-hover ease-standard placeholder:text-sideband-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-sideband-accent'
 
 /**
  * The studio contact form. Posts JSON to Formspree, which forwards the

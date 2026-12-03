@@ -18,6 +18,7 @@ const links = [
   { href: '/products', label: 'Products' },
   { href: '/engineers', label: 'Engineers' },
   { href: '/about', label: 'About' },
+  { href: '/careers', label: 'Careers' },
 ]
 
 /** Section links stay lit on their detail pages, e.g. /products/<id>. */
