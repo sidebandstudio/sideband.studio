@@ -159,7 +159,7 @@ All 20 of his projects, each with its own write-up, are at [namanrusia.dev/proje
 
 ## Contact
 
-- **Email:** rusia.n@northeastern.edu
+- **Email:** naman@sideband.studio
 - **GitHub:** https://github.com/naman0r
 - **LinkedIn:** https://www.linkedin.com/in/namanrusia/
 - **X:** https://x.com/namanrusia1
