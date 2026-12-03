@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { engineers } from '../lib/engineers'
 import {
   productLicense,
@@ -186,6 +186,104 @@ test('contact form error state is shown on failed submit', async ({ page }) => {
   await expect(
     page.getByText(/Something went wrong. Please try again./i),
   ).toBeVisible()
+})
+
+test.describe('careers application', () => {
+  const FORMSPREE = 'https://formspree.io/f/xkoperoj'
+  const ABOUT = 'I build iPad apps and want to help with EternalMonitor.'
+  const box = (page: Page, name: string) => page.getByRole('textbox', { name })
+  const send = (page: Page) =>
+    page.getByRole('button', { name: 'Send application' }).click()
+
+  async function fill(page: Page, links: string) {
+    await box(page, 'Name').fill('Sam Rivera')
+    await box(page, 'Email').fill('sam@example.com')
+    await box(page, 'What you want to work on').fill('iOS engineering')
+    await box(page, 'Links to your work').fill(links)
+    await box(page, 'About you').fill(ABOUT)
+  }
+
+  test('validates, then sends every field to the studio inbox', async ({
+    page,
+  }) => {
+    let calls = 0
+    let body: Record<string, string> = {}
+    await page.route(FORMSPREE, async (route) => {
+      calls++
+      body = route.request().postDataJSON()
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      })
+    })
+    const res = await visit(page, '/careers')
+    expect(res?.status()).toBe(200)
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Join Sideband' }),
+    ).toBeVisible()
+
+    // Nothing is sent until every field is valid.
+    await send(page)
+    await expect(page.getByText('Enter your name.')).toBeVisible()
+    await expect(box(page, 'Name')).toBeFocused()
+    await expect(box(page, 'Name')).toHaveAttribute('aria-invalid', 'true')
+    await fill(page, 'no links here')
+    await send(page)
+    await expect(
+      page.getByText('Add at least one link to your work.'),
+    ).toBeVisible()
+    await expect(box(page, 'Links to your work')).toBeFocused()
+    expect(calls).toBe(0)
+
+    await box(page, 'Links to your work').fill('github.com/samrivera')
+    await send(page)
+    await expect(
+      page.getByRole('heading', { name: 'Application sent' }),
+    ).toBeFocused()
+    await expect(page.getByRole('status')).toContainText('sam@example.com')
+    expect(calls).toBe(1)
+    expect(body).toMatchObject({
+      name: 'Sam Rivera',
+      email: 'sam@example.com',
+      role: 'iOS engineering',
+      links: 'github.com/samrivera',
+      message: ABOUT,
+      _subject: 'Sideband application: Sam Rivera',
+    })
+  })
+
+  test('offers the application by email when sending fails', async ({
+    page,
+  }) => {
+    await page.route(FORMSPREE, (route) =>
+      route.fulfill({ status: 500, body: '{}' }),
+    )
+    await visit(page, '/careers')
+    await fill(page, 'github.com/samrivera')
+    await send(page)
+    const alert = page
+      .getByRole('alert')
+      .filter({ hasText: 'Something went wrong' })
+    await expect(
+      alert.getByRole('link', {
+        name: /send it by email to hello@sideband.studio/,
+      }),
+    ).toHaveAttribute(
+      'href',
+      /^mailto:hello@sideband\.studio\?subject=Application%20from%20Sam%20Rivera&body=Role%3A%20iOS%20engineering%0ALinks%3A%20github\.com/,
+    )
+    // The application is kept so it can be sent again.
+    await expect(box(page, 'About you')).toHaveValue(ABOUT)
+  })
+
+  test('the footer and the contact page link to it', async ({ page }) => {
+    await visit(page, '/contact')
+    for (const region of ['main', 'contentinfo'] as const)
+      await expect(
+        page.getByRole(region).locator('a[href="/careers"]'),
+      ).toHaveCount(1)
+  })
 })
 
 test('mobile menu works from the keyboard', async ({ page }) => {

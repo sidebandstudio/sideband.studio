@@ -31,6 +31,7 @@ const ROUTES = [
   '/engineers',
   ...engineers.map((e) => `/engineers/${e.id}`),
   '/about',
+  '/careers',
   '/contact',
 ]
 

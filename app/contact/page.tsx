@@ -5,6 +5,7 @@ import Section from '@/components/ui/Section'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Reveal from '@/components/ui/Reveal'
 import {
+  ArrowRightIcon,
   ArrowUpRightIcon,
   DiscordIcon,
   GitHubIcon,
@@ -103,6 +104,23 @@ export default function ContactPage() {
                     />
                   </span>
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/careers"
+                  className="group flex flex-wrap items-center gap-x-4 gap-y-1 rounded-inner bg-sideband-surface px-5 py-4 transition-colors duration-hover hover:bg-sideband-surface-2"
+                >
+                  <span className="w-16 shrink-0 text-small text-sideband-muted">
+                    Careers
+                  </span>
+                  <span className="flex flex-auto items-center gap-2 text-body text-sideband-text">
+                    Apply to work with us
+                    <ArrowRightIcon
+                      size={13}
+                      className="ml-auto shrink-0 text-sideband-muted transition-transform duration-hover ease-out group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
               </li>
             </ul>
           </Reveal>
