@@ -68,7 +68,7 @@ export const APPLICATION_FIELDS = [
     label: 'What you want to work on',
     type: 'text',
     wide: true,
-    hint: 'A role, a product, or a skill you bring.',
+    hint: 'A role, a product or the work you do best.',
   },
   {
     id: 'links',
@@ -118,11 +118,11 @@ export function validateContact(values: ContactValues): Errors<ContactValues> {
 }
 
 export function validateFiles(files: Upload[]): string | undefined {
-  if (files.length > MAX_FILES) return `Attach up to ${MAX_FILES} files.`
+  if (files.length > MAX_FILES) return `Attach ${MAX_FILES} files or fewer.`
   if (!files.every((file) => fileType(file.name)))
     return 'Attach PDF, Word, text or image files only.'
   if (files.reduce((sum, file) => sum + file.size, 0) > MAX_FILE_BYTES)
-    return 'Keep the files under 4 MB in total.'
+    return 'Keep your files under 4 MB total.'
 }
 
 /** An applicant shows their work with a link, a file, or both. */
@@ -132,7 +132,7 @@ export function validateApplication(
 ): Errors<ApplicationValues> & { files?: string } {
   const errors: Errors<ApplicationValues> & { files?: string } = {}
   checkSender(values, errors)
-  if (!values.role.trim()) errors.role = 'Say what you want to work on.'
+  if (!values.role.trim()) errors.role = 'Tell us what you want to work on.'
   if (!LINK_PATTERN.test(values.links) && files.length === 0)
     errors.links = 'Add a link to your work or attach a file.'
   const fileError = validateFiles(files)

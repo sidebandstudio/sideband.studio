@@ -47,7 +47,7 @@ export default function FileField({ files, onChange, error }: FileFieldProps) {
         id="files-label"
         className="block text-small font-medium text-sideband-text"
       >
-        Resume and files
+        Resume or other files
       </p>
       <div
         onDragOver={(e) => {
@@ -66,7 +66,7 @@ export default function FileField({ files, onChange, error }: FileFieldProps) {
         )}
       >
         <Button variant="secondary" onClick={() => input.current?.click()}>
-          Choose files
+          Attach files
         </Button>
         <p className="text-small text-sideband-muted">or drop them here</p>
         <input
@@ -116,7 +116,7 @@ export default function FileField({ files, onChange, error }: FileFieldProps) {
           error ? 'sr-only' : 'text-sideband-muted',
         )}
       >
-        PDF, Word, text or image. Up to {MAX_FILES} files, 4 MB in total.
+        PDF, Word, text or image. Up to {MAX_FILES} files, 4 MB total.
       </p>
       {error && (
         <p id="files-error" className="mt-2 text-small text-sideband-danger">

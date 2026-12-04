@@ -183,9 +183,7 @@ test('contact form error state is shown on failed submit', async ({ page }) => {
     .fill('This should trigger the error state.')
   await page.getByRole('button', { name: /Send Message/i }).click()
 
-  await expect(
-    page.getByText(/Something went wrong. Please try again./i),
-  ).toBeVisible()
+  await expect(page.getByText('Could not send your message')).toBeVisible()
 })
 
 test.describe('careers application', () => {
@@ -287,7 +285,7 @@ test.describe('careers application', () => {
     })
     await visit(page, '/careers')
     await fill(page, '')
-    const files = page.getByRole('group', { name: 'Resume and files' })
+    const files = page.getByRole('group', { name: 'Resume or other files' })
 
     // A file of the wrong kind is named at once, and blocks sending.
     await page.setInputFiles('input[type=file]', {
@@ -301,7 +299,7 @@ test.describe('careers application', () => {
     ).toBeVisible()
     await send(page)
     await expect(
-      files.getByRole('button', { name: 'Choose files' }),
+      files.getByRole('button', { name: 'Attach files' }),
     ).toBeFocused()
     expect(calls).toBe(0)
 
@@ -338,10 +336,10 @@ test.describe('careers application', () => {
     await send(page)
     const alert = page
       .getByRole('alert')
-      .filter({ hasText: 'Something went wrong' })
+      .filter({ hasText: 'Could not send your application' })
     await expect(
       alert.getByRole('link', {
-        name: /send it by email to hello@sideband.studio/,
+        name: /email it to hello@sideband.studio/,
       }),
     ).toHaveAttribute(
       'href',

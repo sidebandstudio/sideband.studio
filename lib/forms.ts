@@ -83,7 +83,8 @@ export function formRoute<F extends string>(form: Form<F>) {
     const errors: Partial<Record<string, string>> = form.validate(values, files)
     for (const id of ids)
       if (values[id].length > MAX_LENGTH)
-        errors[id] = `Keep this under ${MAX_LENGTH} characters.`
+        errors[id] =
+          `Keep this under ${MAX_LENGTH.toLocaleString('en-US')} characters.`
     if (Object.values(errors).some(Boolean))
       return NextResponse.json({ errors }, { status: 400 })
 
@@ -116,12 +117,12 @@ export function formRoute<F extends string>(form: Form<F>) {
         .map((id) => `${form.labels[id]}\n${values[id]}`),
       ...(attachments.length
         ? [
-            `Attached\n${attachments
+            `Files\n${attachments
               .map((a) => `${a.filename} (${fileSize(a.size)})`)
               .join('\n')}`,
           ]
         : []),
-      `Reply to this email to write to ${replyTo}.`,
+      `Reply to this email to reach ${replyTo}.`,
     ].join('\n\n')
 
     const res = await fetch(RESEND, {

@@ -426,10 +426,10 @@ test.describe('contact form', () => {
     await page.getByRole('button', { name: /Send message/i }).click()
     const alert = page
       .getByRole('alert')
-      .filter({ hasText: 'Something went wrong' })
-    await expect(alert).toContainText('Something went wrong. Please try again.')
+      .filter({ hasText: 'Could not send your message' })
+    await expect(alert).toContainText('Your message is still here. Try again')
     const fallback = alert.getByRole('link', {
-      name: /send it by email to hello@sideband.studio/,
+      name: /email it to hello@sideband.studio/,
     })
     await expect(fallback).toHaveAttribute(
       'href',

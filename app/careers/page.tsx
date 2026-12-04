@@ -14,7 +14,7 @@ const count = countWord(engineers.length)
 export const metadata: Metadata = pageMetadata({
   title: 'Careers · Sideband',
   description:
-    'Apply to work with Sideband. Say what you want to work on, link your work, and the application goes to hello@sideband.studio.',
+    'Apply to join Sideband. Tell us what you want to work on and add links or files. Applications go straight to Ali Younes, a founding engineer.',
   path: '/careers',
 })
 
@@ -24,7 +24,7 @@ const ROW =
 const pages = [
   { href: '/products', label: 'Products', text: 'See what we build' },
   { href: '/engineers', label: 'Engineers', text: 'Meet the engineers' },
-  { href: '/about', label: 'About', text: 'Read how the studio works' },
+  { href: '/about', label: 'About', text: 'How the studio works' },
 ]
 
 export default function CareersPage() {
@@ -37,7 +37,7 @@ export default function CareersPage() {
             id="careers-title"
             trigger="mount"
             title="Join Sideband"
-            lede={`${capitalize(count)} founding engineers build Sideband and its products. If you want to build with us, say what you want to work on and show us what you have made. Applications from the form land in the studio inbox.`}
+            lede={`${capitalize(count)} founding engineers build Sideband and its products. If you want to build with us, tell us what you want to work on and show us what you have made. Applications go to Ali Younes, one of the founding engineers.`}
           />
 
           <Reveal trigger="mount" delay={280}>

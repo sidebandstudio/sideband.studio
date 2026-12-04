@@ -113,7 +113,7 @@ export default function ApplicationForm() {
         recap={[
           ...FIELDS.map((f) => ({ label: f.label, value: v[f.id].trim() })),
           {
-            label: 'Resume and files',
+            label: 'Files',
             value: sent.files
               .map((file) => `${file.name} (${fileSize(file.size)})`)
               .join('\n'),
@@ -125,7 +125,8 @@ export default function ApplicationForm() {
           </Button>
         }
       >
-        Your application is on its way to the studio inbox. Any reply goes to{' '}
+        Your application is on its way to Ali Younes, one of the founding
+        engineers. Any reply goes to{' '}
         <span className="text-sideband-text">{v.email.trim()}</span>.
       </SentPanel>
     )
@@ -144,7 +145,8 @@ export default function ApplicationForm() {
         Send an application
       </h2>
       <p className="mt-2 text-small text-sideband-muted">
-        Every field is required. For your work, a link or a file is enough.
+        Every field is required, except for links and files. Either one is
+        enough.
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -240,20 +242,19 @@ export default function ApplicationForm() {
           className="mt-8 rounded-inner bg-sideband-surface-2 p-5 text-small"
         >
           <p className="font-medium text-sideband-danger">
-            Something went wrong. Please try again.
+            Could not send your application
           </p>
           <p className="mt-2 text-sideband-text-secondary">
-            The form could not reach the studio inbox. Your application is still
-            here, or you can{' '}
+            Your application is still here. Try again, or{' '}
             <a
               href={fallback}
               className="text-sideband-text underline decoration-sideband-border-strong underline-offset-4 hover:decoration-sideband-text"
             >
-              send it by email to {STUDIO_EMAIL}
+              email it to {STUDIO_EMAIL}
             </a>
             .
             {files.length > 0 &&
-              ' The email opens without your files, so attach them to it.'}
+              ' Your email draft will not include your files, so attach them before you send.'}
           </p>
         </div>
       )}

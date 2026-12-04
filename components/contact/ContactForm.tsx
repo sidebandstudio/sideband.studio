@@ -260,16 +260,15 @@ export default function ContactForm() {
           className="mt-8 rounded-inner bg-sideband-surface-2 p-5 text-small"
         >
           <p className="font-medium text-sideband-danger">
-            Something went wrong. Please try again.
+            Could not send your message
           </p>
           <p className="mt-2 text-sideband-text-secondary">
-            The form could not reach the studio inbox. Your message is still
-            here, or you can{' '}
+            Your message is still here. Try again, or{' '}
             <a
               href={fallback}
               className="text-sideband-text underline decoration-sideband-border-strong underline-offset-4 hover:decoration-sideband-text"
             >
-              send it by email to {STUDIO_EMAIL}
+              email it to {STUDIO_EMAIL}
             </a>
             .
           </p>

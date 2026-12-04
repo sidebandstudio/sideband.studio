@@ -48,7 +48,7 @@ test('the careers route checks every field the form checks', async ({
   })
   expect(res.status()).toBe(400)
   expect((await res.json()).errors).toEqual({
-    role: 'Say what you want to work on.',
+    role: 'Tell us what you want to work on.',
     links: 'Add a link to your work or attach a file.',
   })
 })
@@ -61,7 +61,7 @@ test('the careers route refuses a field over 5000 characters', async ({
   })
   expect(res.status()).toBe(400)
   expect((await res.json()).errors).toEqual({
-    message: 'Keep this under 5000 characters.',
+    message: 'Keep this under 5,000 characters.',
   })
 })
 
@@ -96,11 +96,11 @@ test('the careers route refuses files of the wrong kind, count or size', async (
   const cases: [string, ReturnType<typeof file>[]][] = [
     ['Attach PDF, Word, text or image files only.', [file('setup.exe')]],
     [
-      'Attach up to 3 files.',
+      'Attach 3 files or fewer.',
       ['a.pdf', 'b.pdf', 'c.pdf', 'd.pdf'].map((name) => file(name)),
     ],
     [
-      'Keep the files under 4 MB in total.',
+      'Keep your files under 4 MB total.',
       [file('big.pdf', 4 * 1024 * 1024 + 1)],
     ],
   ]
