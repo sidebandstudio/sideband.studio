@@ -1178,7 +1178,7 @@ export const engineers: Engineer[] = [
       ],
     },
     contact: {
-      email: 'tleis.a@northeastern.edu',
+      email: 'light@sideband.studio',
       github: 'https://github.com/Alitleis123',
       linkedin: 'https://www.linkedin.com/in/ali-tleis-091800247/',
       website: 'https://alitleis.dev',
@@ -1946,7 +1946,7 @@ export const engineers: Engineer[] = [
       ],
     },
     contact: {
-      email: 'rusia.n@northeastern.edu',
+      email: 'naman@sideband.studio',
       github: 'https://github.com/naman0r',
       linkedin: 'https://www.linkedin.com/in/namanrusia/',
       website: 'https://www.namanrusia.dev',

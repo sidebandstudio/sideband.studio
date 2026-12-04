@@ -5,7 +5,7 @@ import { getGithubUser } from '../lib/github'
 import { productRepo, products, productsByRank } from '../lib/products'
 import { horizontalOverflow, visit } from './helpers'
 
-const FORMSPREE = 'https://formspree.io/f/xkoperoj'
+const CONTACT_API = '**/api/contact'
 const fmt = (n: number) => n.toLocaleString('en-US')
 
 /** The figure shown for a stat label inside a <dl>. */
@@ -366,7 +366,7 @@ test.describe('contact form', () => {
 
   test('validates before sending anything', async ({ page }) => {
     let calls = 0
-    await page.route(FORMSPREE, (route) => {
+    await page.route(CONTACT_API, (route) => {
       calls++
       return route.abort()
     })
@@ -387,11 +387,11 @@ test.describe('contact form', () => {
     expect(calls).toBe(0)
   })
 
-  test('shows the sent state when Formspree accepts the message', async ({
+  test('shows the sent state when the API accepts the message', async ({
     page,
   }) => {
     let body: Record<string, string> = {}
-    await page.route(FORMSPREE, async (route) => {
+    await page.route(CONTACT_API, async (route) => {
       body = route.request().postDataJSON()
       await route.fulfill({
         status: 200,
@@ -418,7 +418,7 @@ test.describe('contact form', () => {
   test('shows the error state with an email fallback when sending fails', async ({
     page,
   }) => {
-    await page.route(FORMSPREE, (route) =>
+    await page.route(CONTACT_API, (route) =>
       route.fulfill({ status: 500, body: '{}' }),
     )
     await visit(page, '/contact')
@@ -426,10 +426,10 @@ test.describe('contact form', () => {
     await page.getByRole('button', { name: /Send message/i }).click()
     const alert = page
       .getByRole('alert')
-      .filter({ hasText: 'Something went wrong' })
-    await expect(alert).toContainText('Something went wrong. Please try again.')
+      .filter({ hasText: 'Could not send your message' })
+    await expect(alert).toContainText('Your message is still here. Try again')
     const fallback = alert.getByRole('link', {
-      name: /send it by email to hello@sideband.studio/,
+      name: /email it to hello@sideband.studio/,
     })
     await expect(fallback).toHaveAttribute(
       'href',

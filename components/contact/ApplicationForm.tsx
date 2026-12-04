@@ -1,64 +1,27 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
-import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
-import { EMAIL_PATTERN, ENDPOINT, FIELD, STUDIO_EMAIL } from './form'
+import FileField from './FileField'
+import SentPanel from './SentPanel'
+import {
+  APPLICATION_FIELDS as FIELDS,
+  FIELD,
+  STUDIO_EMAIL,
+  fileSize,
+  validateApplication as validate,
+  validateFiles,
+  type ApplicationValues,
+} from './form'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
-
-const MIN_MESSAGE = 10
-
-/** `rows` makes the field a textarea. `wide` spans both columns. */
-const FIELDS = [
-  { id: 'name', label: 'Name', type: 'text', autoComplete: 'name' },
-  { id: 'email', label: 'Email', type: 'email', autoComplete: 'email' },
-  {
-    id: 'role',
-    label: 'What you want to work on',
-    type: 'text',
-    wide: true,
-    hint: 'A role, a product, or a skill you bring.',
-  },
-  {
-    id: 'links',
-    label: 'Links to your work',
-    rows: 3,
-    wide: true,
-    hint: 'Resume, portfolio, GitHub or LinkedIn. At least one link.',
-  },
-  {
-    id: 'message',
-    label: 'About you',
-    rows: 6,
-    wide: true,
-    hint: `What you have built and why Sideband. At least ${MIN_MESSAGE} characters.`,
-  },
-] as const
-
-type Field = (typeof FIELDS)[number]['id']
-type Values = Record<Field, string>
-type Errors = Partial<Record<Field, string>>
+type Values = ApplicationValues
+type Field = keyof Values
+type Errors = ReturnType<typeof validate>
 
 const EMPTY: Values = { name: '', email: '', role: '', links: '', message: '' }
-
-// Anything with a dotted host in it: a full URL or a bare github.com/name.
-const LINK_PATTERN = /[a-z0-9-]+\.[a-z]{2,}/i
-
-function validate(values: Values): Errors {
-  const errors: Errors = {}
-  if (!values.name.trim()) errors.name = 'Enter your name.'
-  if (!values.email.trim()) errors.email = 'Enter your email address.'
-  else if (!EMAIL_PATTERN.test(values.email.trim()))
-    errors.email = 'Enter an email address like name@example.com.'
-  if (!values.role.trim()) errors.role = 'Say what you want to work on.'
-  if (!LINK_PATTERN.test(values.links))
-    errors.links = 'Add at least one link to your work.'
-  if (values.message.trim().length < MIN_MESSAGE)
-    errors.message = `Write at least ${MIN_MESSAGE} characters.`
-  return errors
-}
+const ORDER = ['name', 'email', 'role', 'links', 'files', 'message'] as const
 
 function mailto(values: Values) {
   const subject = encodeURIComponent(
@@ -71,64 +34,70 @@ function mailto(values: Values) {
 }
 
 /**
- * The careers application. Posts JSON to the same Formspree form as the
- * contact form, which forwards it to hello@sideband.studio. Formspree's free
- * plan takes no file uploads, so an applicant links a resume instead of
- * attaching one. When the request fails it offers the application as an email.
+ * The careers application. Posts the fields and any files to /api/apply as
+ * multipart form data, and the API emails them to the studio with the files
+ * attached. An applicant shows their work with a link, a file, or both. When
+ * the request fails it offers the application as an email instead.
  */
 export default function ApplicationForm() {
   const [values, setValues] = useState<Values>(EMPTY)
+  const [files, setFiles] = useState<File[]>([])
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [sentTo, setSentTo] = useState('')
+  const [sent, setSent] = useState({ values: EMPTY, files: [] as File[] })
   const [fallback, setFallback] = useState(mailto(EMPTY))
-  const done = useRef<HTMLHeadingElement>(null)
-
-  // Move focus to the confirmation once it is on screen.
-  useEffect(() => {
-    if (status === 'sent') done.current?.focus()
-  }, [status])
 
   const set = (field: Field, value: string) => {
     setValues((v) => ({ ...v, [field]: value }))
     if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }))
   }
 
+  // A file problem shows as soon as the file is picked, and a file answers
+  // the ask for a link.
+  const pick = (next: File[]) => {
+    setFiles(next)
+    setErrors((e) => ({
+      ...e,
+      files: validateFiles(next),
+      links: next.length ? undefined : e.links,
+    }))
+  }
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const inputs = e.currentTarget.elements
-    const found = validate(values)
+    const form = e.currentTarget
+    const found = validate(values, files)
     setErrors(found)
-    const firstBad = FIELDS.find((f) => found[f.id])
+    // The first problem in reading order: the files sit after the links.
+    const firstBad = ORDER.find((id) => found[id])
     if (firstBad) {
-      ;(inputs.namedItem(firstBad.id) as HTMLElement).focus()
+      const target =
+        firstBad === 'files'
+          ? form.querySelector<HTMLElement>('[data-files] button')
+          : (form.elements.namedItem(firstBad) as HTMLElement)
+      target?.focus()
       return
     }
 
     setStatus('sending')
     setFallback(mailto(values))
-    const honeypot = (inputs.namedItem('_gotcha') as HTMLInputElement | null)
-      ?.value
+    const body = new FormData()
+    for (const f of FIELDS) body.append(f.id, values[f.id].trim())
+    for (const file of files) body.append('files', file)
+    const honeypot = (
+      form.elements.namedItem('_gotcha') as HTMLInputElement | null
+    )?.value
+    if (honeypot) body.append('_gotcha', honeypot)
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch('/api/apply', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          role: values.role.trim(),
-          links: values.links.trim(),
-          message: values.message.trim(),
-          _subject: `Sideband application: ${values.name.trim()}`,
-          ...(honeypot ? { _gotcha: honeypot } : {}),
-        }),
+        headers: { Accept: 'application/json' },
+        body,
       })
       if (!res.ok) throw new Error(String(res.status))
-      setSentTo(values.email.trim())
+      setSent({ values, files })
       setValues(EMPTY)
+      setFiles([])
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -136,32 +105,30 @@ export default function ApplicationForm() {
   }
 
   if (status === 'sent') {
+    const v = sent.values
     return (
-      <div
-        role="status"
-        className="rounded-panel bg-sideband-surface p-6 md:p-10"
-      >
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sideband-surface-2 text-sideband-ok">
-          <CheckIcon size={20} />
-        </span>
-        <h2
-          ref={done}
-          tabIndex={-1}
-          className="mt-6 text-lead font-medium text-sideband-text outline-none"
-        >
-          Application sent
-        </h2>
-        <p className="mt-3 max-w-prose text-body text-sideband-text-secondary">
-          Thanks for applying. Your application is on its way to the studio
-          inbox, and any reply goes to{' '}
-          <span className="text-sideband-text">{sentTo}</span>.
-        </p>
-        <div className="mt-8">
+      <SentPanel
+        thanks={`Thanks, ${v.name.trim().split(/\s+/)[0]}`}
+        title="Application sent"
+        recap={[
+          ...FIELDS.map((f) => ({ label: f.label, value: v[f.id].trim() })),
+          {
+            label: 'Files',
+            value: sent.files
+              .map((file) => `${file.name} (${fileSize(file.size)})`)
+              .join('\n'),
+          },
+        ]}
+        actions={
           <Button href="/products" variant="secondary">
             See what we build
           </Button>
-        </div>
-      </div>
+        }
+      >
+        Your application is on its way to one of the founding engineers. Any
+        reply goes to{' '}
+        <span className="text-sideband-text">{v.email.trim()}</span>.
+      </SentPanel>
     )
   }
 
@@ -178,7 +145,8 @@ export default function ApplicationForm() {
         Send an application
       </h2>
       <p className="mt-2 text-small text-sideband-muted">
-        Every field is required.
+        Every field is required, except for links and files. Either one is
+        enough.
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -188,7 +156,7 @@ export default function ApplicationForm() {
           const shared = {
             id: f.id,
             name: f.id,
-            required: true,
+            required: f.id !== 'links',
             value: values[f.id],
             'aria-invalid': error ? (true as const) : undefined,
             'aria-describedby':
@@ -202,7 +170,7 @@ export default function ApplicationForm() {
               error ? 'border-sideband-danger' : 'border-sideband-border',
             ),
           }
-          return (
+          return [
             <div key={f.id} className={'wide' in f ? 'sm:col-span-2' : ''}>
               <label
                 htmlFor={f.id}
@@ -243,12 +211,20 @@ export default function ApplicationForm() {
                   {error}
                 </p>
               )}
-            </div>
-          )
+            </div>,
+            f.id === 'links' && (
+              <FileField
+                key="files"
+                files={files}
+                onChange={pick}
+                error={errors.files}
+              />
+            ),
+          ]
         })}
       </div>
 
-      {/* Formspree drops any submission that fills this in. */}
+      {/* The API drops any submission that fills this in. */}
       <div aria-hidden="true" className="hidden">
         <label htmlFor="_gotcha">Leave this empty</label>
         <input
@@ -266,18 +242,19 @@ export default function ApplicationForm() {
           className="mt-8 rounded-inner bg-sideband-surface-2 p-5 text-small"
         >
           <p className="font-medium text-sideband-danger">
-            Something went wrong. Please try again.
+            Could not send your application
           </p>
           <p className="mt-2 text-sideband-text-secondary">
-            The form could not reach the studio inbox. Your application is still
-            here, or you can{' '}
+            Your application is still here. Try again, or{' '}
             <a
               href={fallback}
               className="text-sideband-text underline decoration-sideband-border-strong underline-offset-4 hover:decoration-sideband-text"
             >
-              send it by email to {STUDIO_EMAIL}
+              email it to {STUDIO_EMAIL}
             </a>
             .
+            {files.length > 0 &&
+              ' Your email draft will not include your files, so attach them before you send.'}
           </p>
         </div>
       )}

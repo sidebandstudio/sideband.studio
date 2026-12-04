@@ -1,28 +1,24 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import Button from '@/components/ui/Button'
-import { CheckIcon } from '@/components/ui/Icons'
 import { cx } from '@/components/ui/cx'
-import { EMAIL_PATTERN, ENDPOINT, FIELD, STUDIO_EMAIL } from './form'
+import SentPanel from './SentPanel'
+import {
+  CONTACT_LABELS,
+  FIELD,
+  MIN_MESSAGE,
+  STUDIO_EMAIL,
+  validateContact as validate,
+  type ContactValues,
+} from './form'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
-type Field = 'name' | 'email' | 'message'
-type Values = Record<Field, string>
+type Values = ContactValues
+type Field = keyof Values
 
 const EMPTY: Values = { name: '', email: '', message: '' }
-const MIN_MESSAGE = 10
-
-function validate(values: Values): Partial<Record<Field, string>> {
-  const errors: Partial<Record<Field, string>> = {}
-  if (!values.name.trim()) errors.name = 'Enter your name.'
-  if (!values.email.trim()) errors.email = 'Enter your email address.'
-  else if (!EMAIL_PATTERN.test(values.email.trim()))
-    errors.email = 'Enter an email address like name@example.com.'
-  if (values.message.trim().length < MIN_MESSAGE)
-    errors.message = `Write at least ${MIN_MESSAGE} characters.`
-  return errors
-}
+const FIELDS: Field[] = ['name', 'email', 'message']
 
 function mailto(values: Values) {
   const subject = encodeURIComponent(
@@ -33,7 +29,7 @@ function mailto(values: Values) {
 }
 
 /**
- * The studio contact form. Posts JSON to Formspree, which forwards the
+ * The studio contact form. Posts JSON to /api/contact, which emails the
  * message to hello@sideband.studio. Validates before sending, and when the
  * request fails it offers the same message as an email instead.
  */
@@ -41,19 +37,13 @@ export default function ContactForm() {
   const [values, setValues] = useState<Values>(EMPTY)
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [status, setStatus] = useState<Status>('idle')
-  const [sentTo, setSentTo] = useState('')
+  const [sent, setSent] = useState(EMPTY)
   const refs = {
     name: useRef<HTMLInputElement>(null),
     email: useRef<HTMLInputElement>(null),
     message: useRef<HTMLTextAreaElement>(null),
   }
-  const done = useRef<HTMLHeadingElement>(null)
   const [fallback, setFallback] = useState(mailto(EMPTY))
-
-  // Move focus to the confirmation once it is on screen.
-  useEffect(() => {
-    if (status === 'sent') done.current?.focus()
-  }, [status])
 
   const set = (field: Field, value: string) => {
     setValues((v) => ({ ...v, [field]: value }))
@@ -64,9 +54,7 @@ export default function ContactForm() {
     e.preventDefault()
     const found = validate(values)
     setErrors(found)
-    const firstBad = (['name', 'email', 'message'] as Field[]).find(
-      (f) => found[f],
-    )
+    const firstBad = FIELDS.find((f) => found[f])
     if (firstBad) {
       refs[firstBad].current?.focus()
       return
@@ -78,7 +66,7 @@ export default function ContactForm() {
       e.currentTarget.elements.namedItem('_gotcha') as HTMLInputElement | null
     )?.value
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -88,12 +76,11 @@ export default function ContactForm() {
           name: values.name.trim(),
           email: values.email.trim(),
           message: values.message.trim(),
-          _subject: `Sideband contact form: ${values.name.trim()}`,
           ...(honeypot ? { _gotcha: honeypot } : {}),
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      setSentTo(values.email.trim())
+      setSent(values)
       setValues(EMPTY)
       setStatus('sent')
     } catch {
@@ -103,31 +90,22 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div
-        role="status"
-        className="rounded-panel bg-sideband-surface p-6 md:p-10"
-      >
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sideband-surface-2 text-sideband-ok">
-          <CheckIcon size={20} />
-        </span>
-        <h2
-          ref={done}
-          tabIndex={-1}
-          className="mt-6 text-lead font-medium text-sideband-text outline-none"
-        >
-          Message sent
-        </h2>
-        <p className="mt-3 max-w-prose text-body text-sideband-text-secondary">
-          Thanks for writing. Your message is on its way to the studio inbox,
-          and any reply goes to{' '}
-          <span className="text-sideband-text">{sentTo}</span>.
-        </p>
-        <div className="mt-8">
+      <SentPanel
+        thanks={`Thanks, ${sent.name.trim().split(/\s+/)[0]}`}
+        title="Message sent"
+        recap={FIELDS.map((id) => ({
+          label: CONTACT_LABELS[id],
+          value: sent[id].trim(),
+        }))}
+        actions={
           <Button variant="secondary" onClick={() => setStatus('idle')}>
             Send another message
           </Button>
-        </div>
-      </div>
+        }
+      >
+        Your message is on its way to the studio inbox. Any reply goes to{' '}
+        <span className="text-sideband-text">{sent.email.trim()}</span>.
+      </SentPanel>
     )
   }
 
@@ -264,7 +242,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      {/* Formspree drops any submission that fills this in. */}
+      {/* The API drops any submission that fills this in. */}
       <div aria-hidden="true" className="hidden">
         <label htmlFor="_gotcha">Leave this empty</label>
         <input
@@ -282,16 +260,15 @@ export default function ContactForm() {
           className="mt-8 rounded-inner bg-sideband-surface-2 p-5 text-small"
         >
           <p className="font-medium text-sideband-danger">
-            Something went wrong. Please try again.
+            Could not send your message
           </p>
           <p className="mt-2 text-sideband-text-secondary">
-            The form could not reach the studio inbox. Your message is still
-            here, or you can{' '}
+            Your message is still here. Try again, or{' '}
             <a
               href={fallback}
               className="text-sideband-text underline decoration-sideband-border-strong underline-offset-4 hover:decoration-sideband-text"
             >
-              send it by email to {STUDIO_EMAIL}
+              email it to {STUDIO_EMAIL}
             </a>
             .
           </p>

@@ -119,7 +119,7 @@ Other work:
 
 ## Contact
 
-- **Email:** tleis.a@northeastern.edu ("Email reaches me fastest.")
+- **Email:** light@sideband.studio ("Email reaches me fastest.")
 - **GitHub:** https://github.com/Alitleis123
 - **LinkedIn:** https://www.linkedin.com/in/ali-tleis-091800247/
 - **TikTok:** https://www.tiktok.com/@.justlightt
