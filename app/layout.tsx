@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono'
 import '@/styles/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import SiteChrome from '@/components/layout/SiteChrome'
 import { SITE_URL, STUDIO_IMAGE } from '@/lib/metadata'
 
 // Preload the bundled Latin subset and keep Fontsource's other subsets available.
@@ -46,11 +47,15 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar />
+        <SiteChrome>
+          <Navbar />
+        </SiteChrome>
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <Footer />
+        <SiteChrome>
+          <Footer />
+        </SiteChrome>
       </body>
     </html>
   )

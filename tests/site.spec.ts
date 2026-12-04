@@ -61,7 +61,8 @@ test('the sitemap lists every route, and every route a page links to is in it', 
 
   const robots = await (await request.get('/robots.txt')).text()
   expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`)
-  expect(robots).not.toMatch(/Disallow: \/\S/)
+  // Only the unlisted ops mock is disallowed.
+  expect(robots.match(/Disallow: \/\S*/g)).toEqual(['Disallow: /bandsite'])
 
   // Crawl from the home page: every internal link leads to a known route.
   const seen = new Set<string>()

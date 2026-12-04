@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // The ops mock is unlisted.
+      disallow: '/bandsite',
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }
