@@ -125,8 +125,8 @@ export default function ApplicationForm() {
           </Button>
         }
       >
-        Your application is on its way to Ali Younes, one of the founding
-        engineers. Any reply goes to{' '}
+        Your application is on its way to one of the founding engineers. Any
+        reply goes to{' '}
         <span className="text-sideband-text">{v.email.trim()}</span>.
       </SentPanel>
     )
