@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { engineers } from '../lib/engineers'
-import { focusOnScreen, visit } from './helpers'
+import { focusOnScreen, visit, waitForLayout } from './helpers'
 
 /**
  * A smooth scroll across most of a dossier. On a starved machine the page gets
@@ -15,7 +15,8 @@ const index = (page: import('@playwright/test').Page) =>
 test('the section index jumps to a section by keyboard on desktop', async ({
   page,
 }) => {
-  await visit(page, '/engineers/ali-younes', { waitUntil: 'networkidle' })
+  await visit(page, '/engineers/ali-younes')
+  await waitForLayout(page)
   const link = index(page).getByRole('link', { name: 'Experience' })
   await focusOnScreen(link)
   await page.keyboard.press('Enter')
@@ -38,9 +39,8 @@ test('on a phone the jump control opens and moves to a section by keyboard', asy
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await visit(page, '/engineers/david-czartoryski', {
-    waitUntil: 'networkidle',
-  })
+  await visit(page, '/engineers/david-czartoryski')
+  await waitForLayout(page)
   const summary = index(page).locator('summary')
   await expect(summary).toBeVisible()
   await focusOnScreen(summary)
@@ -111,7 +111,7 @@ for (const e of engineers) {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await visit(page, `/engineers/${e.id}`)
-    await page.waitForLoadState('networkidle')
+    await waitForLayout(page)
     const height = await page.evaluate(
       () => document.documentElement.scrollHeight,
     )

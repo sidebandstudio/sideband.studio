@@ -9,7 +9,12 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    trace: process.env.CI ? 'retain-on-failure' : 'on-first-retry',
+    // Keep the DOM, requests and action log. Recording the moving canvas
+    // throughout every passing test is expensive on a software renderer.
+    trace: process.env.CI
+      ? { mode: 'retain-on-failure', screenshots: false }
+      : 'on-first-retry',
+    screenshot: process.env.CI ? 'only-on-failure' : 'off',
   },
   // CI has already run `next build`, so test the production server there. The
   // dev server compiles routes on demand and can do a Fast Refresh full reload

@@ -122,6 +122,10 @@ Known duplications to keep in sync:
 
 What each check guards. All but `check:links` run in CI on every PR.
 
+GitHub builds the site once and prepares the local image sizes in the generated HTML. Four Playwright jobs share that build. The required `checks` job reports their combined result. For a failure, open the failing job and download its `playwright-results-<shard>` artifact for the trace and screenshot.
+
+To reproduce the first group locally, run `npm run build`, `node scripts/prepare-test-images.mjs`, then `CI=1 npx playwright test --shard=1/4`. Change the first number to match the failing group. Omit `--shard` to run the full suite.
+
 - `npm run check:consistency`: counts in prose match `lib/` (see above).
 - `npm run check:copy`: no em dashes or semicolons in user-facing copy (see Copy Style).
 - `tests/videos.spec.ts`: on every page that shows a product, each video has a WebM and an MP4 source and a poster that load, the right aspect frame, muted, looping, inline, no controls and nothing focusable, plays on screen and pauses off screen, shifts no layout, stays a poster under reduced motion (also when it turns on mid-play), downloads nothing before its frame nears the viewport, shows no credit inline, and the footer credits Upflow2x's footage wherever its video appears.
