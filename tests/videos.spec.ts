@@ -352,17 +352,18 @@ test('turning reduced motion on stops a playing video and shows its poster', asy
 })
 
 for (const width of [390, 1440]) {
-  test(`at ${width}px no video downloads before its frame nears the viewport`, async ({
-    page,
-  }) => {
-    test.setTimeout(90000)
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
-    for (const path of [
-      '/',
-      '/products',
-      `/products/${productsByRank()[3].id}`,
-      `/engineers/${engineers[0].id}`,
-    ]) {
+  // Each route needs a fresh page. A video on the previous document can
+  // still request another byte range while the next navigation starts.
+  for (const path of [
+    '/',
+    '/products',
+    `/products/${productsByRank()[3].id}`,
+    `/engineers/${engineers[0].id}`,
+  ]) {
+    test(`${path} at ${width}px no video downloads before its frame nears the viewport`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
       const media: string[] = []
       const log = (r: { url(): string }) => {
         if (/\.(webm|mp4)(\?|$)/.test(r.url()))
@@ -393,8 +394,8 @@ for (const width of [390, 1440]) {
       for (const url of media) expect(allowed, `${path}: ${url}`).toContain(url)
       if (path === '/')
         expect(media, 'the home page before scrolling').toEqual([])
-    }
-  })
+    })
+  }
 }
 
 test('below md a hero video sits in a 4:3 frame', async ({ page }) => {

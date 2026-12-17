@@ -241,6 +241,7 @@ test('open source lists exactly the OSI-licensed product repos', async ({
 }) => {
   await visit(page, '/')
   const open = ranked.filter((p) => productLicense(p).openSource)
+  expect(open.length).toBeGreaterThan(0)
   const list = page.getByRole('list', { name: 'Open-source repositories' })
   const hrefs = await list
     .getByRole('link')
@@ -489,59 +490,51 @@ async function repositoryRow(page: Page, label: string) {
   return text!.replace(/\s+/g, ' ').trim()
 }
 
-test('release and last-push dates read the same on the home page and the product page', async ({
-  page,
-}) => {
-  const open = ranked.filter((p) => productLicense(p).openSource)
-  const latest = ranked
-    .filter((p) => productRepo(p).latestRelease)
-    .sort((a, b) =>
-      productRepo(b).latestRelease!.date.localeCompare(
-        productRepo(a).latestRelease!.date,
-      ),
-    )[0]
-  const checked = ranked.filter(
-    (p) =>
-      open.includes(p) ||
-      p === latest ||
-      (ranked.indexOf(p) < 3 && productRepo(p).latestRelease),
-  )
-  expect(checked.length).toBeGreaterThan(0)
+const latest = ranked
+  .filter((p) => productRepo(p).latestRelease)
+  .sort((a, b) =>
+    productRepo(b).latestRelease!.date.localeCompare(
+      productRepo(a).latestRelease!.date,
+    ),
+  )[0]
 
-  const shown = new Map<string, { release: string | null; push: string }>()
-  for (const p of checked) {
+for (const p of ranked) {
+  const repo = productRepo(p)
+  const open = productLicense(p).openSource
+  const featured = ranked.indexOf(p) < 3 && repo.latestRelease
+  if (!open && p !== latest && !featured) continue
+
+  test(`release and last-push dates match the home page for ${p.id}`, async ({
+    page,
+  }) => {
     await visit(page, `/products/${p.id}`)
-    const release = productRepo(p).latestRelease
+    const release = repo.latestRelease
       ? (await repositoryRow(page, 'Latest release')).replace(/^.*?, /, '')
       : null
-    shown.set(p.id, { release, push: await repositoryRow(page, 'Last push') })
-  }
+    const push = await repositoryRow(page, 'Last push')
 
-  await visit(page, '/')
-  await page.locator('#open-source summary').click()
-  const main = page.getByRole('main')
-  for (const p of checked) {
-    const { release, push } = shown.get(p.id)!
-    const tag = productRepo(p).latestRelease?.tag
-    if (ranked.indexOf(p) < 3 && release)
+    await visit(page, '/')
+    if (featured)
       await expect(
         page
           .locator('#products article')
           .filter({ has: page.locator(`a[href="/products/${p.id}"]`) }),
-      ).toContainText(`${tag} released ${release}`)
-    if (p === latest)
-      await expect(main).toContainText(
+      ).toContainText(`${featured.tag} released ${release}`)
+    if (p === latest) {
+      await page.locator('#open-source summary').click()
+      await expect(page.getByRole('main')).toContainText(
         `Latest release, ${p.name} on ${release}`,
       )
-    if (open.includes(p)) {
+    }
+    if (open) {
       const row = page
         .getByRole('list', { name: 'Open-source repositories' })
-        .locator(`a[href="${productRepo(p).url}"]`)
+        .locator(`a[href="${repo.url}"]`)
       await expect(row).toContainText(`Last push ${push}`)
       // The same commit count the product page and the ranking read.
       await expect(row).toContainText(
-        `${productRepo(p).commits.toLocaleString('en-US')} commits`,
+        `${repo.commits.toLocaleString('en-US')} commits`,
       )
     }
-  }
-})
+  })
+}
