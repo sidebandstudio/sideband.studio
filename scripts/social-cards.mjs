@@ -18,7 +18,7 @@ const type = uri(
 const cards = [
   [
     'studio',
-    'Hi, we’re<br>Sideband',
+    'Built by<br>Sideband',
     'An indie software studio in Boston.',
     'cassette',
   ],
