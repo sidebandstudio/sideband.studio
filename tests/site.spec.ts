@@ -37,6 +37,10 @@ const ROUTES = [
 
 const WIDTHS = [390, 1440]
 
+const PRIVATE_REPOS = products
+  .filter((product) => product.repoPrivate)
+  .map((product) => `github.com/${product.repo}`.toLowerCase())
+
 /** The site URL a route should claim as canonical. */
 const canonical = (route: string) => (route === '/' ? SITE : SITE + route)
 
@@ -128,6 +132,13 @@ for (const route of ROUTES) {
       await page.evaluate(() => document.fonts.ready)
 
       await expect(page.locator('h1')).toHaveCount(1)
+
+      // Check the entire rendered page, including recommendations, while
+      // each route is already loaded at phone and desktop widths.
+      const html = (await page.content()).toLowerCase()
+      for (const repo of PRIVATE_REPOS) {
+        expect(html, route).not.toContain(repo)
+      }
 
       // The footer ends with the media credits, closed until opened, and they
       // list the Upflow2x footage credit with its license.

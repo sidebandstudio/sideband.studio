@@ -36,7 +36,7 @@ test('products index lists every product in ranked order', async ({ page }) => {
 })
 
 for (const product of products) {
-  test(`${product.id}: page returns 200 with its name and valid actions`, async ({
+  test(`${product.id}: page returns 200 with its name, client credit and valid actions`, async ({
     page,
     request,
   }) => {
@@ -45,6 +45,21 @@ for (const product of products) {
     await expect(
       page.getByRole('heading', { level: 1, name: product.name }),
     ).toBeVisible()
+
+    const line = page.locator('[data-product-client]')
+    if (product.client) {
+      await expect(line).toBeVisible()
+      await expect(line).toHaveText(
+        `Built for ${product.client.name} in ${product.client.location}.`,
+      )
+      await expect(line.getByRole('link')).toHaveAttribute(
+        'href',
+        product.client.url!,
+      )
+    } else {
+      await expect(page.getByText(/^Client app for /)).toHaveCount(0)
+      await expect(line).toHaveCount(0)
+    }
 
     const hrefs = await page
       .locator('[data-product-actions] a')
@@ -104,7 +119,7 @@ test('About counts client apps apart from Sideband’s own software', async ({
   ).toBeVisible()
 })
 
-test('a private repo is never linked, and its pages say the source is private', async ({
+test('a private repo has no public action and its pages say the source is private', async ({
   page,
 }) => {
   // repoPrivate follows the snapshot, so a repo made private (or public)
@@ -119,21 +134,6 @@ test('a private repo is never linked, and its pages say the source is private', 
 
   for (const product of hidden) {
     expect(product.links.repo).toBeUndefined()
-    const repoUrl = new RegExp(`github\\.com/${product.repo}`, 'i')
-    const pages = [
-      '/',
-      '/products',
-      `/products/${product.id}`,
-      '/about',
-      '/engineers',
-      ...product.engineers.map((id) => `/engineers/${id}`),
-      // Pages whose "More from Sideband" may show it.
-      ...products.map((p) => `/products/${p.id}`),
-    ]
-    for (const path of pages.filter((p, i) => pages.indexOf(p) === i)) {
-      await visit(page, path)
-      expect(await page.content(), path).not.toMatch(repoUrl)
-    }
 
     await visit(page, `/products/${product.id}`)
     await expect(page.locator('[data-product-actions]')).toContainText(
@@ -167,7 +167,7 @@ test('a private repo is never linked, and its pages say the source is private', 
   }
 })
 
-test('client apps carry a client badge and say who they were built for', async ({
+test('only client apps carry a client badge on the project index', async ({
   page,
 }) => {
   const clients = products.filter((p) => p.client)
@@ -176,25 +176,6 @@ test('client apps carry a client badge and say who they were built for', async (
     'signature-cuts',
   ])
 
-  for (const product of products) {
-    await visit(page, `/products/${product.id}`)
-    const line = page.locator('[data-product-client]')
-    if (!product.client) {
-      await expect(page.getByText(/^Client app for /)).toHaveCount(0)
-      await expect(line).toHaveCount(0)
-      continue
-    }
-    await expect(line).toBeVisible()
-    await expect(line).toHaveText(
-      `Built for ${product.client.name} in ${product.client.location}.`,
-    )
-    await expect(line.getByRole('link')).toHaveAttribute(
-      'href',
-      product.client.url!,
-    )
-  }
-
-  // On the index the badge sits beside the status of each client app only.
   await visit(page, '/products')
   for (const product of products) {
     const entry = page.locator(`article[data-rank]`, {
@@ -204,6 +185,7 @@ test('client apps carry a client badge and say who they were built for', async (
         exact: true,
       }),
     })
+    await expect(entry).toHaveCount(1)
     await expect(entry.getByText(/^Client app for /)).toHaveCount(
       product.client ? 1 : 0,
     )
