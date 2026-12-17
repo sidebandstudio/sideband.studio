@@ -50,6 +50,45 @@ p {
   text-wrap: pretty;
 }
 
+/* The still artwork also covers the time before the first canvas draw. */
+canvas[data-signal]:not([data-ready]) {
+  background: url('/assets/sideband/signal.svg') center / 100% 100% no-repeat;
+  opacity: 0.35;
+}
+
+/* Two soft edges let the strands climb around copy and behind artwork.
+   They only change on a resize or a new route. */
+canvas[data-signal][data-ready] {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      #0002 calc(var(--wave-floor) - 12px),
+      #000 calc(var(--wave-floor) + 22px)
+    ),
+    linear-gradient(
+      to right,
+      #000b,
+      transparent 6%,
+      transparent var(--wave-side),
+      #000 calc(var(--wave-side) + 12%)
+    );
+}
+canvas[data-signal='running'] {
+  transition: opacity 360ms ease-out;
+}
+canvas[data-signal][data-reading] {
+  opacity: 0.44;
+}
+canvas[data-signal='still'][data-reading] {
+  opacity: 0.19;
+}
+
+@media print {
+  canvas[data-signal] {
+    display: none;
+  }
+}
+
 /* Film grain as one tiled 256px texture, never a live filter over the page. */
 body::after {
   content: '';

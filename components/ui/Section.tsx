@@ -41,7 +41,7 @@ export default function Section({
       className={cx(
         'relative isolate',
         backdrop ? 'overflow-hidden' : null,
-        tone === 'surface' ? 'bg-sideband-surface' : 'bg-sideband-black',
+        tone === 'surface' && 'bg-sideband-surface/80',
         SPACING[spacing],
         className,
       )}

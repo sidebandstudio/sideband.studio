@@ -264,6 +264,13 @@ for (const route of ROUTES) {
       await page.setViewportSize({ width, height: 900 })
       await visit(page, route)
 
+      const wave = page.locator('canvas[data-signal][data-ready]')
+      await expect(wave).toHaveAttribute('data-signal', 'still')
+      await expect(page.locator('main [data-wave]')).toHaveCount(1)
+      await expect(
+        page.getByRole('button', { name: /background wave/ }),
+      ).toBeHidden()
+
       // Entrances and loops are off: no CSS or Web Animation is running.
       await expect
         .poll(() =>

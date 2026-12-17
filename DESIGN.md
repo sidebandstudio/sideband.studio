@@ -10,15 +10,22 @@ the same site. Tokens live in `tailwind.config.ts` (colours, type, spacing, radi
 A dark room with lit exhibits. The page is a near-black graphite ground. The things Sideband made
 (real screenshots, and silent product videos made from them) are the pictures, set one tone up with a
 large radius. Type is one grotesk, set large and quiet. Colour is held back: neutral ink and white pill
-buttons, the brand magenta on one or two things per screen. The Sideband mark's two offset tiles
-(magenta above, violet below) are the system's only ornament: the eyebrow glyph and the `bands`
-backdrop. Motion is short entrances and slow loops that follow the product, never decoration for its
-own sake.
+buttons, the brand magenta on one or two things per screen. The two colours of the Sideband mark
+appear in the eyebrow glyph, the `bands` backdrop and the pink and violet wave behind every page.
+It moves around the artwork and softens behind body copy.
 
 Taste Skill (`taste-skill/SKILL.md`) house rules apply, with four deliberate exceptions the brief
 or the brand requires: eyebrows exist (sentence case, with the band glyph, never tracked caps), the
 navbar blurs once scrolled, violet appears because it is half of the mark, and three cheap
 backdrops exist (grid, spotlight, bands), each used at most once per page.
+
+## Studio identity
+
+The home page introduces the people and the work together. The six keys on the receiver switch the screen between real project previews. Keep project names, actions and release information in the HTML so visitors can navigate with a keyboard or screen reader. The project list opens with the work. Its ranking method and GitHub figures can be expanded.
+
+Use the transparent renders in `public/assets/sideband/studio/` for the other pages. The disk stack goes with Projects, the cassette with Studio, the plus keys with Join us and the return key with Say hello. The lineup uses real portraits and each person’s specialty. Follow the shared order in `lib/engineers.ts`.
+
+State plainly that Sideband is an unfunded indie studio and that the current invitation is unpaid. Put this before applicants are asked to write anything, and repeat the terms near submission.
 
 ## Type
 
@@ -38,10 +45,11 @@ Five sizes. Nothing else on new pages.
 | `text-small`   | 14px               | 1.45                 | Labels, badges, nav, footer, captions            |
 
 Headlines fit in two lines at every width. Author the line break (`<br />`) when it matters.
-One exception to the 44px floor: the home headline (`h1.title` in `components/home/Hero.module.css`)
-shrinks with the viewport below about 400px, to about 35px at 320px, so it stays on two lines.
+The home headline (`h1.title` in `components/home/Hero.module.css`) shares the first screen with
+the product preview. It scales from about 33px on a 320px phone to 74px on a large desktop.
 `tests/home.spec.ts` checks two lines from 320 to 1920px.
-Left-aligned by default. Centre at most one moment per page (usually the closing call to action).
+Left-aligned by default. The closing call to action is centred. On the home page the introduction
+also centres when it stacks above the preview.
 Numbers that align get `tabular-nums`.
 
 ## Colour
@@ -61,7 +69,7 @@ Tailwind scale `sideband-*`, also emitted as `--sideband-*` CSS variables by the
 | Line       | `sideband-border` / `-strong`     | white 8% / 14%              | Form fields and product UI only                                |
 | Accent     | `sideband-accent`                 | #f931ab                     | Focus ring, selection, active dot, one word or mark per screen |
 | Accent dim | `sideband-accent-dim`             | magenta 14%                 | Tinted fills behind an accent glyph                            |
-| Violet     | `sideband-violet`                 | #7f46f5                     | The mark's lower tile only (band glyph, bands backdrop)        |
+| Violet     | `sideband-violet`                 | #7f46f5                     | The mark's lower tile, bands backdrop and shared wave          |
 | Status     | `sideband-ok` / `warn` / `danger` | #4ade80 / #f5b83d / #f87171 | Status dots and form states                                    |
 
 Rules: buttons are neutral (white primary). Headlines are ink, never accent. No gradients on text or
@@ -83,14 +91,16 @@ or primary buttons.
   section is always smaller than the gap between sections.
 - Grid: CSS grid inside the container. Columns 1 → 2 (`sm`) → 3 (`lg`) for collections, with
   `gap-x-6 gap-y-12`. Two-column splits use `lg:grid-cols-2 gap-16`. Heading to content: `mt-14`.
-- Nav height: `h-nav` / `top-nav` (64px). The navbar is fixed, so a page's first section starts with
-  at least `pt-32`.
-- Breakpoints are Tailwind's defaults. Design at 390 and 1440 and check 768.
+- The fixed nav is `h-nav` / `top-nav` (64px). Start with `pt-32` on desktop. On small phones the
+  home introduction sits closer to the nav to keep the product keys in view.
+- Use Tailwind's default breakpoints. The home preview stacks below 960px and its controls size
+  to the width of the receiver. Design at 390 and 1440 and check 768.
 
 ## Radii, borders and elevation
 
 - `rounded-panel` (20px) for panels, product videos and screenshots. `rounded-inner` (12px) for media or
-  controls inside a panel. `rounded-full` for buttons, badges and nav pills. Nothing else.
+  controls inside a panel. `rounded-full` for buttons, badges and nav pills. The home receiver's
+  screen and keys follow the curves of the rendered parts in `public/assets/sideband/receiver/`.
 - Surfaces separate by tone steps, never by outlines. Do not nest a surface inside a surface.
 - Borders (`sideband-border`) only on form fields and inside product UI fragments.
 - Shadows only on things that float: a product window over a backdrop
@@ -117,21 +127,26 @@ Easings: `ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for entrances and lifts, `ea
 - **Scroll entrances.** Everything below the fold: `<Reveal delay={i * 70}>` rises 24px with opacity,
   once, staggered 70ms per sibling (`<SectionHeading>` does this for you). Content above the fold, with
   script off, or under reduced motion is simply visible.
-- **Ambient loops.** Only the product videos and the `bands` backdrop. Use `useAmbient(ref)` from
+- The product videos, wave and `bands` backdrop use `useAmbient(ref)` from
   `components/ui/motion.ts`: it sets `data-play="on"` only while part of the element is in the viewport
   (no margin), the tab is visible and motion is allowed. CSS loops use `animation-play-state: var(--play, paused)`; script
-  loops read the returned boolean. Periods 6–20s, amplitudes small.
-- **Home preview.** The one other loop: the hero window (`components/home/HeroPreview.tsx`)
-  pages to the next product every 6s while it is on screen, the tab is visible and motion is
-  allowed. Hover or focus holds it, picking a tab stops it, and a visible Pause button stops and
-  restarts it. Under reduced motion it never pages and the button is not shown.
+  loops read the returned boolean.
+- The wave lives in `components/layout/SiteSignal.tsx` and `signal.ts`. Place `data-wave` on
+  each page's introduction. This lets the same canvas follow the artwork and leave room for text
+  as the layout changes. Pointer movement bends the strands. A tap or a change of project on the
+  receiver sends out a ripple. The navigation has a separate pause button for the wave. It saves
+  the choice locally. Reduced motion keeps the canvas still and hides that control.
+- **Home preview.** The receiver (`components/home/HeroPreview.tsx`) advances every 6s while
+  on screen with the tab visible and motion allowed. The screen links to the selected product.
+  Hover or focus holds it. Choosing a key stops playback until the visitor presses Play.
+  Under reduced motion the keys still work and the playback button is hidden.
 - **Hover and press.** Buttons scale to 0.97 on press. Linked cards lift their picture 4px
   (`group-hover:-translate-y-1`). Arrows step 4px (`ArrowLink`). Surfaces lift one tone. Never
   change font weight on hover.
 - **Reduced motion.** `prefers-reduced-motion: reduce` turns every animation and transition off
   (global rule at the end of `globals.css`) and every element ends visible and complete. Count-ups
   show the final value. Test it.
-- Transform and opacity only. No layout-affecting animation, no scroll-jacking, no custom cursor,
+- Animate DOM elements with transform and opacity only. No layout-affecting animation, no scroll-jacking, no custom cursor,
   no live SVG noise filter (the grain is one tiled `body::after` texture).
 
 ## Components (`components/ui/`)
@@ -155,8 +170,8 @@ Easings: `ease-out` (cubic-bezier(0.16, 1, 0.3, 1)) for entrances and lifts, `ea
 | `cx`                   | Class joiner.                                                                                                                                                                                                                                           |
 
 Shell (`components/layout/`): `Navbar` (fixed, transparent at the top and blurred once scrolled,
-Products / Engineers / About / Careers with `aria-current`, white Contact pill, a full-screen mobile menu with
-focus trap, Escape, focus return and scroll lock) and `Footer` (Products and Engineers columns derived
+Projects / People / Studio / Join us with `aria-current`, white Say hello pill, a full-screen mobile menu with
+focus trap, Escape, focus return and scroll lock) and `Footer` (Projects and People columns derived
 from `lib/`, Studio pages, Contact, copyright year, then Credits). `app/layout.tsx` adds the skip link
 to `#main`.
 
@@ -203,9 +218,8 @@ render them: `media/product-videos/README.md`). `lib/products.ts` records each c
 `<ProductVideo video cut priority? sizes? lift? link? />` in
 `components/products/ProductVideo.tsx` is the only way to show one.
 
-- **Where.** The hero cut on the product page's hero, the home showcase's first product and the
-  /products rank-1 entry. The card cut everywhere else: the home showcase cards, the other /products
-  entries, "More from Sideband" and the engineers' project cards.
+- **Where.** The first project on the home page and each individual project page use the hero cut.
+  The rest of the home showcase, the project list, “More from Sideband” and the profile cards use the card cut.
 - **Frame.** `rounded-panel bg-sideband-surface`, `overflow-hidden`. card: 4:3 at every width. hero:
   4:3 below `md` (the hero cut's centre 4:3 carries its story), 16:10 from `md`. The frame's size
   never depends on the video, so nothing shifts.
