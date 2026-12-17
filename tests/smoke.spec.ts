@@ -15,7 +15,7 @@ test('homepage renders and primary navigation reaches products', async ({
   await visit(page, '/')
 
   await expect(
-    page.getByRole('heading', { name: /Hi, we’re\s*Sideband/i }),
+    page.getByRole('heading', { name: 'Built by Sideband.', exact: true }),
   ).toBeVisible()
 
   await page.getByRole('link', { name: /Explore projects/i }).click()

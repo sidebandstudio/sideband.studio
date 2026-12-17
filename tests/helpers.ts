@@ -54,6 +54,12 @@ export async function nextFrame(page: Page) {
   )
 }
 
+/** Measure after fonts and layout settle, even if video is still streaming. */
+export async function waitForLayout(page: Page) {
+  await page.evaluate(() => document.fonts.ready)
+  await nextFrame(page)
+}
+
 /**
  * How far the page is wider than its viewport, and the elements that reach
  * past its right edge, so a failing check names what overflows. Only the

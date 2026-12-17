@@ -3,6 +3,7 @@ import {
   expect,
   type Page,
   type APIRequestContext,
+  type Response,
 } from '@playwright/test'
 import { engineers } from '../lib/engineers'
 import { products } from '../lib/products'
@@ -11,6 +12,7 @@ import {
   horizontalOverflow,
   nextFrame,
   visit,
+  waitForLayout,
 } from './helpers'
 
 /**
@@ -385,27 +387,31 @@ for (const route of [
           if (!e.hadRecentInput) w.shift += e.value
       }).observe({ type: 'layout-shift', buffered: true })
     })
-    const images: { url: string; bytes: number }[] = []
-    const scripts: Promise<string>[] = []
+    const images: Response[] = []
+    const scripts: Response[] = []
     page.on('response', (r) => {
       const type = r.headers()['content-type'] ?? ''
-      if (type.startsWith('image/'))
-        r.body()
-          .then((b) => images.push({ url: r.url(), bytes: b.length }))
-          .catch(() => {})
-      if (type.includes('javascript')) scripts.push(r.text().catch(() => ''))
+      if (type.startsWith('image/')) images.push(r)
+      if (type.includes('javascript')) scripts.push(r)
     })
     await visit(page, route)
 
     // Scroll the whole page so every lazy image and entrance has its turn.
-    const height = await page.evaluate(() => document.body.scrollHeight)
-    for (let y = 0; y < height; y += 600) {
-      await page.evaluate((top) => window.scrollTo(0, top), y)
-      await page.evaluate(
-        () => new Promise((r) => requestAnimationFrame(() => r(null))),
-      )
-    }
-    await page.waitForLoadState('networkidle')
+    await page.evaluate(async () => {
+      const height = document.body.scrollHeight
+      for (let top = 0; top < height; top += 600) {
+        window.scrollTo({ top, behavior: 'instant' })
+        await new Promise(requestAnimationFrame)
+      }
+    })
+    // Video range requests can keep the network busy indefinitely. Wait for
+    // the images we scrolled into view and their byte counts instead.
+    await page.waitForFunction(() =>
+      Array.from(document.images).every(
+        (img) => !img.getClientRects().length || img.complete,
+      ),
+    )
+    await waitForLayout(page)
 
     const shift = await page.evaluate(
       () => (window as unknown as { shift: number }).shift,
@@ -413,10 +419,12 @@ for (const route of [
     expect(shift, 'cumulative layout shift').toBeLessThanOrEqual(0.1)
     expect(images.length).toBeGreaterThan(0)
     for (const img of images)
-      expect(img.bytes, img.url).toBeLessThanOrEqual(500 * 1024)
+      expect((await img.body()).length, img.url()).toBeLessThanOrEqual(
+        500 * 1024,
+      )
     // lib/data/github.json stays on the server. Bundled JSON keeps its quoted
     // keys, so its calendar field would show up in a client script.
-    for (const js of await Promise.all(scripts))
-      expect(js).not.toContain('"firstDay"')
+    for (const js of scripts)
+      expect(await js.text(), js.url()).not.toContain('"firstDay"')
   })
 }

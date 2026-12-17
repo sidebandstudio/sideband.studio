@@ -4,7 +4,7 @@ import { formatDate } from '../lib/format'
 import { duration } from '../lib/engineers-view'
 import { getGithubUser } from '../lib/github'
 import { productRepo, products, productsByRank } from '../lib/products'
-import { horizontalOverflow, visit } from './helpers'
+import { horizontalOverflow, visit, waitForLayout } from './helpers'
 
 const CONTACT_API = '**/api/contact'
 const fmt = (n: number) => n.toLocaleString('en-US')
@@ -456,20 +456,24 @@ const PAGES = [
 
 for (const width of [390, 768, 1440, 1920]) {
   test(`no console errors or sideways scroll at ${width}px`, async ({
-    page,
+    context,
   }) => {
     test.setTimeout(120_000)
-    await page.setViewportSize({ width, height: 900 })
-    const errors: string[] = []
-    page.on('console', (m) => {
-      if (m.type() === 'error') errors.push(`${page.url()}: ${m.text()}`)
-    })
-    page.on('pageerror', (e) => errors.push(`${page.url()}: ${e.message}`))
     for (const path of PAGES) {
-      await visit(page, path, { waitUntil: 'networkidle' })
+      // Navigating away can cancel a prefetch and log it on the next page.
+      const page = await context.newPage()
+      await page.setViewportSize({ width, height: 900 })
+      const errors: string[] = []
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text())
+      })
+      page.on('pageerror', (e) => errors.push(e.message))
+      await visit(page, path)
+      await waitForLayout(page)
       const { overflow, culprits } = await horizontalOverflow(page)
       expect(overflow, [path, ...culprits].join('\n')).toBeLessThanOrEqual(0)
+      expect(errors, path).toEqual([])
+      await page.close()
     }
-    expect(errors).toEqual([])
   })
 }

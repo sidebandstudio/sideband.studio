@@ -16,7 +16,11 @@ test('hero calls to action reach products and engineers', async ({ page }) => {
   await visit(page, '/')
   const hero = page.locator('section[aria-labelledby="hero-title"]')
   await expect(
-    hero.getByRole('heading', { level: 1, name: /Hi, we’re\s*Sideband/ }),
+    hero.getByRole('heading', {
+      level: 1,
+      name: 'Built by Sideband.',
+      exact: true,
+    }),
   ).toBeVisible()
 
   await hero.getByRole('link', { name: 'Explore projects' }).click()
@@ -149,7 +153,7 @@ for (const product of ranked) {
       .locator(`#products a[href="/products/${product.id}"]`)
       .first()
     await link.click()
-    await expect(page).toHaveURL(new RegExp(`/products/${product.id}$`))
+    await page.waitForURL(`/products/${product.id}`, { waitUntil: 'commit' })
     await expect(
       page.getByRole('heading', { level: 1, name: product.name }),
     ).toBeVisible()

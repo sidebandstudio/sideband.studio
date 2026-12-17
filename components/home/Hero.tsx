@@ -20,7 +20,7 @@ export default function Hero({
           </Reveal>
           <Reveal trigger="mount" delay={70}>
             <h1 id="hero-title" className={`text-display ${styles.title}`}>
-              Hi, we’re
+              Built by
               <br /> Sideband<span className="text-sideband-accent">.</span>
             </h1>
           </Reveal>
@@ -28,8 +28,8 @@ export default function Hero({
             <p
               className={`text-lead text-sideband-text-secondary ${styles.lede}`}
             >
-              There are {countWord(engineerCount)} of us. We make tools for
-              writing code, editing video and sharing music with friends.
+              The {countWord(engineerCount)} of us make tools for writing code,
+              editing video and sharing music with friends.
             </p>
           </Reveal>
           <Reveal trigger="mount" delay={210} className={styles.actions}>

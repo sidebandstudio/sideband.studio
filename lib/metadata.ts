@@ -25,7 +25,7 @@ function card(name: string, alt: string): SocialImage {
 
 export const STUDIO_IMAGE = card(
   'studio',
-  'Hi, we’re Sideband. An indie software studio in Boston.',
+  'Built by Sideband. An indie software studio in Boston.',
 )
 
 const pageImages: Record<string, SocialImage> = {
