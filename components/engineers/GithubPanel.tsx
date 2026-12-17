@@ -75,7 +75,9 @@ function LanguageBar({
               className="block h-2.5 w-2.5 shrink-0 rounded-full"
               style={{ background: shade(i) }}
             />
-            <span className="truncate text-sideband-text">{l.name}</span>
+            <span className="min-w-0 break-words text-sideband-text">
+              {l.name}
+            </span>
             <span className="ml-auto tabular-nums text-sideband-muted">
               {pct(l.share)}
             </span>
@@ -274,7 +276,9 @@ export default function GithubPanel({ gh, accent, first }: GithubPanelProps) {
                     className="group flex h-full flex-col rounded-inner bg-sideband-surface-2 p-5 transition-colors duration-hover ease-standard hover:bg-sideband-surface-3"
                   >
                     <span className="flex items-center gap-2 text-small font-medium text-sideband-text">
-                      <span className="truncate">{repo.nameWithOwner}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
+                        {repo.nameWithOwner}
+                      </span>
                     </span>
                     {repo.description && (
                       <span className="mt-2 text-small text-sideband-text-secondary">

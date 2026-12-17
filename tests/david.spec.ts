@@ -13,7 +13,7 @@ test('/engineers/david-czartoryski returns 200 and names David Czartoryski', asy
   await expect(page.getByRole('img', { name: 'Sideband logo' })).toBeVisible()
 })
 
-test('/engineers lists all five founding engineers', async ({ page }) => {
+test('/engineers lists all five studio members', async ({ page }) => {
   expect(engineers).toHaveLength(5)
   await visit(page, '/engineers')
 

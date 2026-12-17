@@ -125,8 +125,7 @@ export default function ApplicationForm() {
           </Button>
         }
       >
-        Your application is on its way to one of the founding engineers. Any
-        reply goes to{' '}
+        Your introduction is on its way to the team. We’ll send any reply to{' '}
         <span className="text-sideband-text">{v.email.trim()}</span>.
       </SentPanel>
     )
@@ -139,14 +138,14 @@ export default function ApplicationForm() {
       noValidate
       onSubmit={onSubmit}
       aria-labelledby="form-title"
+      aria-describedby="funding-note"
       className="rounded-panel bg-sideband-surface p-6 md:p-10"
     >
       <h2 id="form-title" className="text-lead font-medium text-sideband-text">
-        Send an application
+        Introduce yourself
       </h2>
       <p className="mt-2 text-small text-sideband-muted">
-        Every field is required, except for links and files. Either one is
-        enough.
+        Fill in the details below and include a link, a file or both.
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -259,8 +258,19 @@ export default function ApplicationForm() {
         </div>
       )}
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <Button type="submit" size="lg" disabled={sending}>
+      <p
+        id="unpaid-reminder"
+        className="mt-7 text-small text-sideband-text-secondary"
+      >
+        This is an unpaid collaboration.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={sending}
+          aria-describedby="unpaid-reminder"
+        >
           {sending ? 'Sending…' : 'Send application'}
         </Button>
         <p aria-live="polite" className="text-small text-sideband-muted">

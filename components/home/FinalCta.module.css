@@ -1,0 +1,4 @@
+section.contact {
+  text-align: center;
+  padding-bottom: clamp(7rem, 12vw, 12rem);
+}

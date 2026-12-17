@@ -1,6 +1,6 @@
 # Ali Tleis
 
-**Founding Engineer · Sideband**
+**Video & graphics · Sideband**
 
 > "Outside work I build tools for problems I hit myself. Eternal2x [now Upflow2x] exists because every interpolator I tried smeared the held frames in my anime edits."
 
@@ -22,7 +22,7 @@ Portfolio: https://alitleis.dev · GitHub: [@Alitleis123](https://github.com/Ali
 ## Now
 
 - **Web Application Developer (AI Integration) Co-op at MIT Lincoln Laboratory**, Jun 2026 – Jan 2027
-- **Founding Engineer at Sideband** since Jan 2026
+- **Video & graphics at Sideband** since Jan 2026
 - B.S. Computer Science & Sociology at **Northeastern University**, expected Aug 2028
 - Security Clearance: DoD Investigation in Progress
 - Based in **Greater Boston, MA**
@@ -43,15 +43,15 @@ Seven-month co-op. Owns the Laboratory's internal AI search, used by 4,500+ engi
 - Search results and generated answers keep the source documents' access controls, with permission-aware retrieval tied to the lab's identity services
 - Incremental ingestion from SharePoint and internal docs with Norconex. Runs in Docker on Kubernetes with Helm and GitLab CI/CD, monitored with Prometheus and Grafana.
 
-### Sideband · Founding Engineer
+### Sideband · Video & graphics
 
 **Boston, MA · Jan 2026 – Present**
 
-One of five founding engineers at an independent software studio.
+Builds Upflow2x, works on Clawtrate and GitHub Reskin, and handles AMD graphics support in EternalMonitor.
 
 - Owns the studio site and product pages, built with the Next.js App Router, strict TypeScript and Tailwind CSS
 - Builds the Python and Lua pipeline behind Upflow2x, a DaVinci Resolve plugin, and contributes to Eternal Summary and EternalMonitor
-- Built the engineer roster from structured data, with a profile for each founding engineer and links between products and the people who build them
+- Connected each person’s profile to the projects they work on
 - Added Playwright checks and a shared copy-style check in CI, and helped move the live site and product links through the 2026 rebrand from Eternal Reverse to Sideband
 
 ### Top Choice Realty · Frontend Developer Intern
@@ -87,6 +87,9 @@ Activities: Video Editing Club · Arab Student Association
 ---
 
 ## Projects
+
+- **[Clawtrate](/products/clawtrate)** · A Mac app for working with Claude Code and Codex across machines.
+- **[GitHub Reskin](/products/github-reskin)** · Custom colors and themes for GitHub and Gist.
 
 - **[Upflow2x](/products/upflow2x)** · DaVinci Resolve Studio plugin for hand-drawn animation. It finds the real drawings behind duplicated frames, then draws the missing in-betweens with the RIFE network on ONNX Runtime.
 - **[Eternal Summary](/products/eternal-summary)** · Chrome extension that summarizes the page you are reading, explains what you highlight, and answers follow-ups in a rail beside the article.

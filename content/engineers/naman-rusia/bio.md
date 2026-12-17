@@ -1,6 +1,6 @@
 # Naman Rusia
 
-**Founding Engineer · Sideband**
+**Developer tools · Sideband**
 
 > "I like Building, Iterating and shipping software to effect impact"
 
@@ -20,7 +20,7 @@ Portfolio: https://www.namanrusia.dev · GitHub: [@naman0r](https://github.com/n
 
 ## Now
 
-- **Founding Engineer at Sideband** since Aug 2026
+- **Developer tools at Sideband** since Aug 2026
 - **Director of Software, TAMID at Northeastern** since Jul 2026
 - **Software Developer, Code4Community** on Blue Hill Observatory since Sep 2026
 - B.S. Computer Science & Business Administration at **Northeastern University**, expected May 2028
@@ -31,7 +31,7 @@ Portfolio: https://www.namanrusia.dev · GitHub: [@naman0r](https://github.com/n
 
 ## Experience
 
-### Sideband · Founding Engineer
+### Sideband · Developer tools
 
 **Boston, MA · Aug 2026 – Present**
 
@@ -118,6 +118,9 @@ Coursework: Foundations of Artificial Intelligence · Object-Oriented Design · 
 ---
 
 ## Projects
+
+- **[Gossip](/products/gossip)** · A shared workspace for a team and its coding agents.
+- **[Clawtrate](/products/clawtrate)** · A Mac app for working with Claude Code and Codex across machines.
 
 - **[TandemCode](/products/tandemcode)** · Practice coding interview problems with a partner in one Yjs-synced editor, judged against hidden tests in gVisor sandboxes. FastAPI and Postgres on AWS Lightsail, React 19 frontend.
 - **[Dockmaster](https://trydockmaster.vercel.app/)** · Know what's running on your Mac and your homelab: stray dev servers, repos, worktrees and coding agents.

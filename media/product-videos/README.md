@@ -29,13 +29,21 @@ under the video.
 ## Render and encode
 
 Run from a copy of the project outside the repo (the CLI writes `.hyperframes/`
-and `renders/`). Node and FFmpeg are required.
+and `renders/`). Node and FFmpeg are required. Copy through the card’s asset link so both cuts work in a renderer that only serves files inside its own directory. Clawtrate, EternalRichPresence, GitHub Reskin and Gossip use the CLI pinned in their `package.json` (0.10.36). Earlier projects use 0.8.208.
 
 ```bash
-cp -R media/product-videos/<id> /tmp/<id> && cd /tmp/<id>
-npx --yes hyperframes@0.8.208 check --strict           # hero
-npx --yes hyperframes@0.8.208 render -o renders/hero.mp4
-(cd card && npx --yes hyperframes@0.8.208 check --strict && npx --yes hyperframes@0.8.208 render -o ../renders/card.mp4)
+id=clawtrate
+temp=$(mktemp -d)
+cp -RL "media/product-videos/$id" "$temp/$id"
+cd "$temp/$id"
+version=0.8.208
+case "$id" in
+  clawtrate|eternal-rich-presence|github-reskin|gossip) version=0.10.36 ;;
+esac
+mkdir -p renders
+npx --yes "hyperframes@$version" check
+npx --yes "hyperframes@$version" render -o renders/hero.mp4
+(cd card && npx --yes "hyperframes@$version" check && npx --yes "hyperframes@$version" render -o ../renders/card.mp4)
 ```
 
 Encode each master render to the site's files, at the lowest CRF that fits the

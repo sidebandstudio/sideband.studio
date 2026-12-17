@@ -3,6 +3,7 @@
 .tall {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: flex-start;
   gap: 3rem 1.5rem;
 }
@@ -42,5 +43,11 @@
   .tall > .tall-none,
   .tall > .tall-desktop {
     flex-basis: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .tall > .tall-mobile:only-child {
+    flex-basis: min(100%, 15rem);
   }
 }

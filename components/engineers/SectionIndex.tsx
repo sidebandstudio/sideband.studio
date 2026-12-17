@@ -69,7 +69,7 @@ export default function SectionIndex({ items }: { items: IndexItem[] }) {
 
   return (
     <nav
-      aria-label="Sections of this dossier"
+      aria-label="Profile sections"
       className="sticky top-nav z-40 bg-sideband-black py-2"
     >
       <Container>

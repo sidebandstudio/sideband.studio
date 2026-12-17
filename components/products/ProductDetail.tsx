@@ -10,7 +10,6 @@ import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Stat from '@/components/ui/Stat'
-import ClientBadge from '@/components/ui/ClientBadge'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { cx } from '@/components/ui/cx'
 import { productAccentStyle } from '@/components/products/accent'
@@ -65,7 +64,7 @@ export default function ProductDetail({
   return (
     <div style={productAccentStyle(product.accentColor)}>
       <ImageViewerProvider images={product.images} productName={product.name}>
-        <Hero ranked={ranked} total={total} actions={actions} story={story} />
+        <Hero product={product} actions={actions} story={story} />
         <Overview product={product} />
         <Story product={product} story={story} />
         {story.rest.length > 0 && (
@@ -81,17 +80,14 @@ export default function ProductDetail({
 }
 
 function Hero({
-  ranked,
-  total,
+  product,
   actions,
   story,
 }: {
-  ranked: RankedProduct
-  total: number
+  product: Product
   actions: ProductAction[]
   story: ProductStory
 }) {
-  const { product } = ranked
   const [primary, ...rest] = actions
   const buttons = rest.filter((a) => a.kind === 'store' || a.kind === 'site')
   const links = rest.filter((a) => !buttons.includes(a))
@@ -100,7 +96,7 @@ function Hero({
     <Section
       labelledBy="product-title"
       spacing="none"
-      className="pb-[calc(theme(spacing.section)/2)] pt-32 md:pt-40"
+      className="pb-10 pt-24 md:pt-28"
       backdrop={
         <Backdrop
           variant="spotlight"
@@ -117,43 +113,67 @@ function Hero({
                 href="/products"
                 className="transition-colors duration-hover hover:text-sideband-text"
               >
-                Products
+                Projects
               </Link>
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-sideband-text-secondary">
-              {product.name}
+              <ProductName name={product.name} />
             </li>
           </ol>
         </nav>
       </Reveal>
 
-      <Reveal trigger="mount" delay={70} className="mt-10">
-        <p className="text-small font-medium text-sideband-text-secondary">
-          {product.category}
-        </p>
-      </Reveal>
-      {/* The name gets the full width on its own row, so nothing can sit
-          beside it, and wraps only between the words of a camel-case name. */}
-      <Reveal trigger="mount" delay={140}>
-        <h1 id="product-title" className="mt-4 text-display text-sideband-text">
-          <ProductName name={product.name} />
-        </h1>
-      </Reveal>
+      <div
+        data-wave="product"
+        className="mt-8 grid items-center gap-10 md:mt-12 lg:grid-cols-[.91fr_1.09fr] lg:gap-12 xl:gap-16"
+      >
+        <Reveal trigger="mount" delay={70} className="min-w-0">
+          <div className="flex items-center gap-4">
+            {product.icon && (
+              <Image
+                src={product.icon.src}
+                alt=""
+                width={136}
+                height={136}
+                className="h-14 w-14 shrink-0 rounded-[22%] object-contain sm:h-[4.25rem] sm:w-[4.25rem]"
+                priority
+              />
+            )}
+            <div>
+              <p className="text-small font-medium text-sideband-text-secondary">
+                {product.category}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <StatusBadge
+                  status={product.status}
+                  edition={product.edition}
+                />
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <Reveal
-          trigger="mount"
-          delay={210}
-          className="flex flex-col gap-8 lg:col-span-5"
-        >
-          <p className="max-w-prose text-lead text-sideband-text-secondary">
-            {product.tagline}
+                {product.version && <Badge>{product.version}</Badge>}
+              </div>
+            </div>
+          </div>
+          <h1
+            id="product-title"
+            className={cx(
+              'mt-6 text-balance font-medium leading-[1.01] tracking-[-0.045em] text-sideband-text',
+              product.name.length > 16
+                ? 'text-[clamp(2rem,9.7vw,4.75rem)] lg:text-[clamp(2.5rem,4.2vw,3.75rem)]'
+                : product.name.length > 11
+                  ? 'text-[clamp(2.2rem,11.8vw,5rem)] lg:text-[clamp(3rem,5.4vw,4.875rem)]'
+                  : 'text-[clamp(2.55rem,13vw,6rem)] lg:text-[clamp(3.5rem,6.2vw,5.625rem)]',
+            )}
+          >
+            <ProductName name={product.name} />
+          </h1>
+          <p className="mt-5 max-w-prose text-lead text-sideband-text-secondary">
+            {product.description}
           </p>
           {product.client && (
             <p
               data-product-client=""
-              className="-mt-4 max-w-prose text-body text-sideband-text"
+              className="mt-4 max-w-prose text-body text-sideband-text"
             >
               Built for{' '}
               {product.client.url ? (
@@ -171,32 +191,12 @@ function Hero({
               {product.client.location && ` in ${product.client.location}`}.
             </p>
           )}
-          <ul className="flex flex-wrap gap-2">
-            <li>
-              <StatusBadge status={product.status} />
-            </li>
-            {product.client && (
-              <li>
-                <ClientBadge client={product.client} />
-              </li>
-            )}
-            {product.version && (
-              <li>
-                <Badge>{product.version}</Badge>
-              </li>
-            )}
-            <li>
-              <Badge>
-                <Link
-                  href="/products#ranking"
-                  className="underline decoration-transparent underline-offset-4 transition-colors duration-hover hover:decoration-current"
-                >
-                  Ranked {ranked.rank} of {total}
-                </Link>
-              </Badge>
-            </li>
-          </ul>
-          <div data-product-actions="" className="flex flex-col gap-6">
+          {product.releaseNote && (
+            <p className="mt-4 max-w-prose text-body text-sideband-text-secondary">
+              {product.releaseNote}
+            </p>
+          )}
+          <div data-product-actions="" className="mt-7 flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-3">
               {primary && (
                 <Button
@@ -244,7 +244,7 @@ function Hero({
           video={product.video.hero}
           cut="hero"
           priority
-          className="lg:col-span-7"
+          className="min-w-0"
         />
       </div>
 
@@ -269,7 +269,7 @@ function Lead({ product, story }: { product: Product; story: ProductStory }) {
 
   if (wide && image.width >= FULL_WIDTH_LEAD) {
     return (
-      <div data-lead="" className="mt-16 md:mt-24">
+      <div data-lead="" className="mt-16 md:mt-20">
         <Reveal>
           <ViewableImage
             index={story.lead}
@@ -293,7 +293,7 @@ function Lead({ product, story }: { product: Product; story: ProductStory }) {
   return (
     <div
       data-lead=""
-      className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-12 md:gap-12"
+      className="mt-16 grid items-center gap-10 md:mt-20 md:grid-cols-12 md:gap-12"
     >
       <Reveal
         className={cx(
@@ -335,20 +335,22 @@ function Lead({ product, story }: { product: Product; story: ProductStory }) {
 function Overview({ product }: { product: Product }) {
   const team = productEngineers(product)
   return (
-    <Section labelledBy="overview-title">
-      <div className="grid gap-16 lg:grid-cols-12">
+    <Section labelledBy="overview-title" spacing="tight">
+      <div className="grid items-start gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <SectionHeading id="overview-title" title="Overview" />
-          <div className="mt-10 flex max-w-prose flex-col gap-6">
+          <SectionHeading id="overview-title" title="The idea" />
+          <div className="mt-7 flex max-w-prose flex-col gap-5">
             {product.overview.map((paragraph, i) => (
               <Reveal key={i} delay={i * 70}>
-                <p className="text-body text-sideband-text">{paragraph}</p>
+                <p className="text-lead text-sideband-text-secondary">
+                  {paragraph}
+                </p>
               </Reveal>
             ))}
           </div>
         </div>
         <Reveal className="lg:col-span-5" delay={140}>
-          <aside
+          <section
             aria-labelledby="glance-title"
             className="rounded-panel bg-sideband-surface p-6 md:p-8"
           >
@@ -375,7 +377,7 @@ function Overview({ product }: { product: Product }) {
                   ))}
                 </ul>
               </Fact>
-              <Fact label={team.length === 1 ? 'Engineer' : 'Engineers'}>
+              <Fact label="Made by">
                 <ul className="flex flex-col gap-3">
                   {team.map((engineer) => (
                     <li key={engineer.id}>
@@ -433,7 +435,7 @@ function Overview({ product }: { product: Product }) {
                 </Fact>
               )}
             </dl>
-          </aside>
+          </section>
         </Reveal>
       </div>
     </Section>
@@ -448,10 +450,10 @@ function Overview({ product }: { product: Product }) {
 function Story({ product, story }: { product: Product; story: ProductStory }) {
   const { rows, plain } = story
   return (
-    <Section labelledBy="story-title">
+    <Section labelledBy="story-title" spacing="tight">
       <SectionHeading id="story-title" title="What it does" />
       {rows.length > 0 && (
-        <ul className="mt-14 flex flex-col gap-20 md:gap-28">
+        <ul className="mt-12 flex flex-col gap-14 md:gap-20">
           {rows.map((row, i) => (
             <StoryRowItem
               key={row.feature.title}
@@ -463,7 +465,7 @@ function Story({ product, story }: { product: Product; story: ProductStory }) {
         </ul>
       )}
       {plain.length > 0 && (
-        <div className={rows.length > 0 ? 'mt-24 md:mt-32' : 'mt-14'}>
+        <div className={rows.length > 0 ? 'mt-16 md:mt-20' : 'mt-12'}>
           {rows.length > 0 && (
             <Reveal>
               <h3 className="text-lead font-medium text-sideband-text">
@@ -581,19 +583,24 @@ function MoreImages({
   indexes: number[]
 }) {
   const images = indexes.map((i) => product.images[i])
-  const title = imageSetTitle(images)
+  const portraits =
+    images.length <= 2 && images.every((image) => !isWideImage(image))
+  const single = images.length === 1 && images[0].device === 'mobile'
+  const heading = single ? 'Mobile preview' : imageSetTitle(images)
   return (
-    <Section labelledBy="images-title">
-      <SectionHeading
-        id="images-title"
-        title={`More ${title.charAt(0).toLowerCase()}${title.slice(1)}`}
-        lede={`${imageSetCount(images)} of ${product.name}.`}
-      />
-      <div className="mt-14">
+    <Section labelledBy="images-title" spacing="tight" className="mb-10">
+      <div
+        className={cx(
+          'grid gap-10 border-t border-sideband-border pt-12',
+          portraits &&
+            'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center',
+        )}
+      >
+        <SectionHeading id="images-title" title={heading} />
         <ImageGrid
           images={product.images}
           indexes={indexes}
-          label={`More images of ${product.name}`}
+          label={imageSetCount(images)}
         />
       </div>
     </Section>
@@ -634,8 +641,12 @@ function Numbers({
       : `From ${product.name}’s private repo on GitHub, synced ${syncedLabel}. The source is private, so only these figures are shown.`
 
   return (
-    <Section labelledBy="numbers-title" tone="surface">
-      <SectionHeading id="numbers-title" title="By the numbers" lede={source} />
+    <Section labelledBy="numbers-title" tone="surface" spacing="tight">
+      <SectionHeading
+        id="numbers-title"
+        title="By the numbers"
+        lede={<span className="[overflow-wrap:anywhere]">{source}</span>}
+      />
 
       <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 xl:grid-cols-6">
         <Stat value={formatCount(facts.stars)} label="Stars" countUp />
@@ -704,7 +715,7 @@ function Numbers({
                   {...(c.internal
                     ? {}
                     : { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="group flex items-center gap-3"
+                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-3"
                 >
                   <Image
                     src={`${c.avatarUrl}&s=80`}
@@ -712,12 +723,12 @@ function Numbers({
                     width={40}
                     height={40}
                     unoptimized
-                    className="h-10 w-10 shrink-0 rounded-full bg-sideband-surface-3"
+                    className="row-span-2 h-10 w-10 rounded-full bg-sideband-surface-3"
                   />
-                  <span className="text-sideband-text underline decoration-transparent underline-offset-4 transition-colors duration-hover group-hover:decoration-sideband-text">
+                  <span className="[overflow-wrap:anywhere] text-sideband-text underline decoration-transparent underline-offset-4 transition-colors duration-hover group-hover:decoration-sideband-text">
                     {c.login}
                   </span>
-                  <span className="ml-auto text-small tabular-nums text-sideband-text-secondary">
+                  <span className="text-small tabular-nums text-sideband-text-secondary">
                     {formatCount(c.contributions)}{' '}
                     {c.contributions === 1 ? 'commit' : 'commits'}
                   </span>
@@ -822,8 +833,8 @@ function Neighbours({
   next: RankedProduct | null
 }) {
   const items = [
-    previous && { r: previous, label: 'Previous by rank' },
-    next && { r: next, label: 'Next by rank' },
+    previous && { r: previous, label: 'Previous project' },
+    next && { r: next, label: 'Next project' },
   ].filter(Boolean) as { r: RankedProduct; label: string }[]
 
   return (
@@ -831,7 +842,7 @@ function Neighbours({
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading id="more-title" title="More from Sideband" />
         <Reveal delay={70}>
-          <ArrowLink href="/products">All products</ArrowLink>
+          <ArrowLink href="/products">All projects</ArrowLink>
         </Reveal>
       </div>
       <ul className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2">
@@ -859,7 +870,7 @@ function Neighbours({
                 />
                 <span className="flex flex-col gap-2">
                   <span className="text-small text-sideband-muted">
-                    {label}, ranked {r.rank}
+                    {label}
                   </span>
                   <span className="text-lead font-medium text-sideband-text">
                     <ProductName name={r.product.name} />

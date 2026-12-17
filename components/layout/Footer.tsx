@@ -17,7 +17,7 @@ interface FooterLink {
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
-    title: 'Products',
+    title: 'Projects',
     // In rank order, as on the products page. A server component, so the
     // GitHub snapshot the ranking reads stays out of the browser.
     links: productsByRank().map((p) => ({
@@ -26,17 +26,17 @@ const columns: { title: string; links: FooterLink[] }[] = [
     })),
   },
   {
-    title: 'Studio',
+    title: 'Sideband',
     links: [
-      { href: '/products', label: 'All products' },
-      { href: '/engineers', label: 'Engineers' },
-      { href: '/about', label: 'About' },
-      { href: '/careers', label: 'Careers' },
-      { href: '/contact', label: 'Contact' },
+      { href: '/products', label: 'All projects' },
+      { href: '/engineers', label: 'People' },
+      { href: '/about', label: 'Studio' },
+      { href: '/careers', label: 'Join us' },
+      { href: '/contact', label: 'Say hello' },
     ],
   },
   {
-    title: 'Engineers',
+    title: 'People',
     links: engineers.map((e) => ({
       href: `/engineers/${e.id}`,
       label: e.name,
@@ -81,9 +81,9 @@ const CREDIT_LINK =
 
 export default function Footer() {
   return (
-    <footer className="bg-sideband-surface pb-[max(2rem,env(safe-area-inset-bottom))] pt-20 md:pt-24">
+    <footer className="bg-sideband-surface/80 pb-[max(2rem,env(safe-area-inset-bottom))] pt-20 md:pt-24">
       <Container>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid grid-cols-2 gap-x-7 gap-y-12 lg:grid-cols-[1.15fr_2.3fr_.73fr_1fr_1.1fr]">
           <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
             <Link
               href="/"
@@ -102,18 +102,30 @@ export default function Footer() {
               </span>
             </Link>
             <p className="max-w-[18rem] text-small text-sideband-text-secondary">
-              An independent software studio in Boston, MA.
+              An indie software studio based in Boston.
             </p>
           </div>
 
           {columns.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
+            <nav
+              key={col.title}
+              aria-label={col.title}
+              className={
+                col.title === 'Projects'
+                  ? 'col-span-2 lg:col-span-1'
+                  : undefined
+              }
+            >
               <h2 className="mb-3 text-small font-medium text-sideband-text">
                 {col.title}
               </h2>
-              <ul className="flex flex-col">
+              <ul
+                className={
+                  col.title === 'Projects' ? 'columns-2 gap-4' : 'flex flex-col'
+                }
+              >
                 {col.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.href} className="break-inside-avoid">
                     {l.href.startsWith('/') ? (
                       <Link href={l.href} className={LINK}>
                         {l.label}

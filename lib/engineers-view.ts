@@ -236,8 +236,8 @@ export function isOwnVenture(project: FeaturedProject): boolean {
  * Splits a person's projects: Sideband products first, then their featured
  * work, their own ventures, then the rest. The Sideband products are the ones
  * whose `engineers` credit the person, in rank order, so the dossier, the
- * engineers index and /about always agree. Each needs a project card, and no
- * card may point at a product that does not credit them.
+ * people index and /about always agree. A personal write-up can add details
+ * about one person's contribution. Otherwise use the shared project copy.
  */
 export function groupProjects(engineer: Engineer): ProjectGroups {
   const projects = engineer.projects ?? []
@@ -249,11 +249,17 @@ export function groupProjects(engineer: Engineer): ProjectGroups {
       )
   }
   const studio = credited.map((product) => {
-    const project = projects.find((p) => p.productId === product.id)
-    if (!project)
-      throw new Error(
-        `${product.id} credits ${engineer.id}, so their projects in lib/engineers.ts need a card with productId '${product.id}'.`,
-      )
+    const project: FeaturedProject = projects.find(
+      (p) => p.productId === product.id,
+    ) ?? {
+      productId: product.id,
+      name: product.name,
+      blurb: product.description,
+      href: `/products/${product.id}`,
+      internal: true,
+      repo: product.links.repo,
+      tech: product.stack,
+    }
     return { project, product }
   })
   const inStudio = new Set(studio.map((s) => s.project))

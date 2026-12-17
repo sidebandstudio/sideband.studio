@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { engineers } from '../lib/engineers'
 import { formatDate } from '../lib/format'
+import { duration } from '../lib/engineers-view'
 import { getGithubUser } from '../lib/github'
 import { productRepo, products, productsByRank } from '../lib/products'
 import { horizontalOverflow, visit } from './helpers'
@@ -183,6 +184,7 @@ test('the engineers index shows each GitHub signal and the team graph', async ({
   for (const e of engineers) {
     const user = getGithubUser(e.githubLogin)!
     const card = main.locator('article').filter({ hasText: e.name })
+    await card.locator('summary').click()
     await expect(stat(card, 'Contributions')).toHaveText(
       fmt(user.contributions.total),
     )
@@ -193,7 +195,7 @@ test('the engineers index shows each GitHub signal and the team graph', async ({
     if (built.length > 0) {
       const stars = built.reduce((n, p) => n + productRepo(p).stars, 0)
       await expect(card).toContainText(
-        `Builds at Sideband · ${fmt(stars)} ${stars === 1 ? 'star' : 'stars'} on these products' repos`,
+        `${fmt(stars)} ${stars === 1 ? 'star' : 'stars'} across these Sideband projects`,
       )
     }
   }
@@ -218,7 +220,7 @@ test('the about timeline dates every engineer from their Sideband role', async (
     role: e.experience!.find((x) => x.company === 'Sideband')!,
   }))
   for (const { engineer, role } of roles) {
-    // Every Sideband role is a founding role, so its title is never typed out on the page.
+    // Use the same specialty on a person’s card and in their studio history.
     expect(role.role).toBe(engineer.role)
     const year = role.startDate.match(/\d{4}/)![0]
     const yearBlock = history
@@ -227,10 +229,8 @@ test('the about timeline dates every engineer from their Sideband role', async (
     await expect(yearBlock).toContainText(engineer.name)
   }
   const joined = roles.filter((r) => r.engineer.id !== 'ali-younes')
-  for (const { engineer, role } of joined)
-    await expect(history).toContainText(
-      `${engineer.name} joins as ${role.role}.`,
-    )
+  for (const { engineer } of joined)
+    await expect(history).toContainText(`${engineer.name} joins the studio.`)
   await expect(history).not.toContainText(/co-?found/i)
   // Projects begun before their builder joined are theirs, not studio work.
   await expect(history).toContainText(
@@ -256,10 +256,12 @@ test('the about page quotes Ali Younes on why EternalMonitor exists', async ({
   page,
 }) => {
   await visit(page, '/about')
-  await expect(
-    page.locator('section[aria-labelledby="how-title"]'),
-  ).toContainText(
-    'In Ali Younes’s words: “I refused to pay $40 for an iPad-as-second-display app that lagged. So I wrote my own.”',
+  const quote = page
+    .locator('main figure')
+    .filter({ has: page.locator('blockquote') })
+  await expect(quote.locator('figcaption')).toContainText('Ali Younes')
+  await expect(quote.locator('blockquote')).toHaveText(
+    '“I refused to pay $40 for an iPad-as-second-display app that lagged. So I wrote my own.”',
   )
 })
 
@@ -272,7 +274,9 @@ test('a role held in two stints is measured per stint, and roles group by organi
   const philips = groups.filter({
     has: page.getByRole('heading', { name: 'Philips', exact: true }),
   })
-  await expect(philips).toContainText('Aug 2026 – Present · 4 mos · Part-time')
+  await expect(philips).toContainText(
+    `Aug 2026 – Present · ${duration('Aug 2026', 'Present')} · Part-time`,
+  )
   await expect(philips).toContainText('Jan 2026 – Jun 2026 · 6 mos · Co-op')
   // Never one length across the gap between the co-op and the return.
   await expect(philips).not.toContainText('Jan 2026 – Present')

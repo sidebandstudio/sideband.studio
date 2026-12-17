@@ -68,7 +68,7 @@ export const APPLICATION_FIELDS = [
     label: 'What you want to work on',
     type: 'text',
     wide: true,
-    hint: 'A role, a product or the work you do best.',
+    hint: 'A project, an idea or a skill you’d like to share.',
   },
   {
     id: 'links',
@@ -82,7 +82,7 @@ export const APPLICATION_FIELDS = [
     label: 'About you',
     rows: 6,
     wide: true,
-    hint: `What you have built and why Sideband. At least ${MIN_MESSAGE} characters.`,
+    hint: `What have you made? What brought you here? Use at least ${MIN_MESSAGE} characters.`,
   },
 ] as const
 

@@ -12,12 +12,36 @@ export interface SocialImage {
   alt: string
 }
 
-/** The studio icon (app/icon.png), for pages without a picture of their own. */
-export const STUDIO_IMAGE: SocialImage = {
-  url: '/icon.png',
-  width: 256,
-  height: 256,
-  alt: 'The Sideband mark',
+// Render the studio link previews with scripts/social-cards.mjs. Project
+// pages and profiles supply their own screenshot or portrait.
+function card(name: string, alt: string): SocialImage {
+  return {
+    url: '/assets/sideband/social/' + name + '.jpg',
+    width: 1200,
+    height: 630,
+    alt,
+  }
+}
+
+export const STUDIO_IMAGE = card(
+  'studio',
+  'Hi, we’re Sideband. An indie software studio in Boston.',
+)
+
+const pageImages: Record<string, SocialImage> = {
+  '/products': card(
+    'projects',
+    'Our projects. Apps, developer tools and the occasional Minecraft mod.',
+  ),
+  '/engineers': card(
+    'people',
+    'Meet the team. Ali Younes, Naman Rusia, Ali Tleis, David Czartoryski and Karan Anand.',
+  ),
+  '/careers': card(
+    'join',
+    'Unpaid collaboration. We’re an unfunded indie studio. We can’t offer paid roles right now.',
+  ),
+  '/contact': card('contact', 'Say hello. hello@sideband.studio'),
 }
 
 /**
@@ -31,7 +55,7 @@ export function pageMetadata({
   description,
   path,
   socialTitle = title,
-  image = STUDIO_IMAGE,
+  image = pageImages[path] ?? STUDIO_IMAGE,
   type = 'website',
 }: {
   title: string
@@ -42,8 +66,7 @@ export function pageMetadata({
   image?: SocialImage
   type?: 'website' | 'profile'
 }): Metadata {
-  // A wide picture gets the large card. The square icon and portraits read
-  // better small.
+  // A wide picture gets the large card. Portraits read better small.
   const large = image.width / image.height > 1.2
   return {
     title,
@@ -61,7 +84,7 @@ export function pageMetadata({
       card: large ? 'summary_large_image' : 'summary',
       title: socialTitle,
       description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
   }
 }

@@ -144,16 +144,38 @@ const REPO_FIELDS = `
   languages(first: 50) { edges { size node { name } } }
   defaultBranchRef { name target { ... on Commit { history { totalCount } } } }
   latestRelease { tagName publishedAt url }
-  releases(first: 100, orderBy: { field: CREATED_AT, direction: DESC }) {
-    totalCount
-    nodes {
-      tagName
-      publishedAt
-      url
-      releaseAssets(first: 100) { totalCount nodes { downloadCount } }
-    }
-  }
 `
+
+// Listing a hundred releases and a hundred assets per repo in the same
+// GraphQL query exceeds GitHub's resource limit as the catalog grows. REST
+// paginates releases and includes the assets for each one. Only count
+// published builds, including prereleases available to visitors.
+async function publishedReleases(key, stableRelease) {
+  const releases = (await rest(`/repos/${key}/releases`))
+    .filter((r) => !r.draft && r.published_at)
+    .sort((a, b) => b.published_at.localeCompare(a.published_at))
+  const newest = releases[0]
+  return {
+    downloads: releases
+      .flatMap((r) => r.assets)
+      .reduce((sum, a) => sum + a.download_count, 0),
+    // Prefer the project’s designated release over a more recent nightly.
+    latestRelease: stableRelease
+      ? {
+          date: stableRelease.publishedAt,
+          tag: stableRelease.tagName,
+          url: stableRelease.url,
+        }
+      : newest
+        ? {
+            date: newest.published_at,
+            tag: newest.tag_name,
+            url: newest.html_url,
+          }
+        : null,
+    releases: releases.length,
+  }
+}
 
 async function syncRepos(keys) {
   const parts = keys.map((key, i) => {
@@ -166,13 +188,12 @@ async function syncRepos(keys) {
   for (const [i, key] of keys.entries()) {
     const r = data[`r${i}`]
     if (!r) fail(`repository ${key} not found or not visible to this token`)
-    if (
-      r.releases.totalCount > 100 ||
-      r.releases.nodes.some((n) => n.releaseAssets.totalCount > 100)
-    ) {
-      fail(`${key} has more than 100 releases or assets. Add pagination.`)
-    }
-    const contributors = (await rest(`/repos/${key}/contributors`))
+    const [authors, releases, license] = await Promise.all([
+      rest(`/repos/${key}/contributors`),
+      publishedReleases(key, r.latestRelease),
+      licenseFile(key),
+    ])
+    const contributors = authors
       .filter((c) => c.type === 'User')
       .map((c) => ({
         avatarUrl: c.avatar_url,
@@ -183,16 +204,13 @@ async function syncRepos(keys) {
         (a, b) =>
           b.contributions - a.contributions || a.login.localeCompare(b.login),
       )
-    const newest = r.latestRelease ?? r.releases.nodes[0] ?? null
     repos[key] = {
+      ...releases,
       commits: r.defaultBranchRef?.target?.history?.totalCount ?? 0,
       contributors,
       createdAt: r.createdAt,
       defaultBranch: r.defaultBranchRef?.name ?? null,
       description: r.description ?? '',
-      downloads: r.releases.nodes
-        .flatMap((n) => n.releaseAssets.nodes)
-        .reduce((sum, a) => sum + a.downloadCount, 0),
       forks: r.forkCount,
       homepage: r.homepageUrl || null,
       isFork: r.isFork,
@@ -200,18 +218,14 @@ async function syncRepos(keys) {
       languages: r.languages.edges
         .map((e) => ({ bytes: e.size, name: e.node.name }))
         .sort(byBytes),
-      latestRelease: newest
-        ? { date: newest.publishedAt, tag: newest.tagName, url: newest.url }
-        : null,
       license: r.licenseInfo?.spdxId ?? null,
-      licenseFile: await licenseFile(key),
+      licenseFile: license,
       licenseName: r.licenseInfo?.name ?? null,
       name: r.name,
       openIssues: r.issues.totalCount,
       parent: r.parent?.nameWithOwner ?? null,
       primaryLanguage: r.primaryLanguage?.name ?? null,
       pushedAt: r.pushedAt,
-      releases: r.releases.totalCount,
       stars: r.stargazerCount,
       topics: r.repositoryTopics.nodes.map((n) => n.topic.name).sort(),
       // A private repo's page is not public, so its link is not kept.

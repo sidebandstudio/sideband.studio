@@ -1,20 +1,18 @@
 // Everything the home page shows, derived at build time from lib/products.ts,
 // lib/engineers.ts and the GitHub snapshot. Server-only: it reads the snapshot,
 // so call it from app/page.tsx and pass the plain results to client components.
-import { engineers, type OwnCompany } from '@/lib/engineers'
+import { engineers } from '@/lib/engineers'
 import { formatDate } from '@/lib/format'
-import { getGithubUser, githubOrg, githubSyncedAt } from '@/lib/github'
+import { githubOrg, githubSyncedAt } from '@/lib/github'
 import {
   productLicense,
   productRepo,
   productsByRank,
   type Product,
   type ProductImage,
-  type ProductImageKind,
   type ProductClient,
   type ProductStatus,
 } from '@/lib/products'
-import { rankingMethod } from '@/lib/products-view'
 
 const WORDS = [
   'zero',
@@ -40,53 +38,28 @@ export function countWord(n: number, capital = false) {
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-export interface Figure {
-  value: string
-  label: string
+function releaseLabel(product: Product) {
+  const release = productRepo(product).latestRelease
+  if (release) return `${release.tag} released ${formatDate(release.date)}`
+  return product.version ? `Version ${product.version}` : null
 }
 
-/**
- * The one number that says most about a product: stars when people have
- * starred it, else release downloads, else how many platforms it ships on,
- * else its version, else its commits. Read from the repo the ranking reads.
- */
-export function keyFigure(product: Product): Figure {
-  const repo = productRepo(product)
-  if (repo.stars > 0)
-    return {
-      value: fmt(repo.stars),
-      label: repo.stars === 1 ? 'GitHub star' : 'GitHub stars',
-    }
-  if (repo.downloads > 0)
-    return { value: fmt(repo.downloads), label: 'release downloads' }
-  if (product.platforms.length > 1)
-    return { value: String(product.platforms.length), label: 'platforms' }
-  if (product.version) return { value: product.version, label: 'version' }
-  return { value: fmt(repo.commits), label: 'commits' }
+// These views show what the app is doing even at the size of a phone.
+const PREVIEW_SHOTS: Record<string, string> = {
+  'eternal-monitor': 'devices.webp',
+  'eternal-rich-presence': 'listening.webp',
+  gpubridge: 'simulate-two-islands.webp',
 }
 
-/** Up to three short facts for a featured product, strongest first. */
-function productFacts(product: Product): string[] {
-  const repo = productRepo(product)
-  const facts: string[] = []
-  if (repo.stars > 0) facts.push(`${fmt(repo.stars)} GitHub stars`)
-  if (repo.downloads > 0) facts.push(`${fmt(repo.downloads)} downloads`)
-  if (repo.latestRelease)
-    facts.push(
-      `${repo.latestRelease.tag} released ${formatDate(repo.latestRelease.date)}`,
-    )
-  else if (product.version) facts.push(`Version ${product.version}`)
-  if (facts.length < 3) facts.push(`${fmt(repo.commits)} commits`)
-  return facts.slice(0, 3)
-}
-
-/** The image a product is previewed with: its first desktop screenshot. */
 function previewShot(product: Product): ProductImage {
+  const preferred = PREVIEW_SHOTS[product.id]
   return (
+    (preferred &&
+      product.images.find((img) => img.src.endsWith(`/${preferred}`))) ||
     product.images.find(
       (img) => img.kind === 'screenshot' && img.device === 'desktop',
-    ) ??
-    product.images.find((img) => img.kind === 'screenshot') ??
+    ) ||
+    product.images.find((img) => img.kind === 'screenshot') ||
     product.images[0]
   )
 }
@@ -100,23 +73,12 @@ function siteLabel(url: string) {
 export interface HeroItem {
   id: string
   name: string
-  category: string
+  tagline: string
   status: ProductStatus
+  edition?: string
   client: ProductClient | null
   icon: string
-  shot: {
-    src: string
-    alt: string
-    width: number
-    height: number
-    kind: ProductImageKind
-  }
-  figure: Figure
-}
-
-export interface HeroStat {
-  value: string
-  label: string
+  shot: Pick<ProductImage, 'src' | 'alt'>
 }
 
 // ---- Products ----
@@ -124,62 +86,22 @@ export interface HeroStat {
 export interface ShowcaseProduct {
   id: string
   name: string
-  category: string
   tagline: string
-  description: string
   status: ProductStatus
+  edition?: string
   client: ProductClient | null
-  icon: string | null
-  platforms: string[]
-  facts: string[]
-  figure: Figure
+  release: string | null
   site: { href: string; label: string } | null
   video: Product['video']
 }
 
-/** A product after the featured three: enough for a chip that links to it. */
-export interface MoreProduct {
-  id: string
-  name: string
-  icon: string | null
+/** The same app icon links to the product in the catalogue and the team. */
+function productLink(p: Product) {
+  return { id: p.id, name: p.name, icon: p.icon?.src ?? null }
 }
 
 /** How many ranked products the home page features with their videos. */
 const FEATURED = 3
-
-// ---- Team ----
-
-export interface TeamMember {
-  id: string
-  name: string
-  role: string
-  ownCompany: OwnCompany | null
-  portrait: { src: string; width: number; height: number } | null
-  initials: string
-  builds: string
-  products: { id: string; name: string }[]
-  joined: string | null
-  contributions: number | null
-  github: string
-}
-
-/**
- * What each person builds, in one line. Each line restates a fact from that
- * person's entry in lib/engineers.ts (longBio or an experience entry). It is
- * their Sideband work where the data names any, and says so when it is not.
- */
-const BUILDS: Record<string, string> = {
-  'ali-younes':
-    'Wrote the Rust host and Swift iPad client behind EternalMonitor, and the SwiftUI app and Node API behind Exerly Fitness.',
-  'ali-tleis':
-    'Builds the Python and Lua pipeline behind Upflow2x and owns AMD GPU support on EternalMonitor.',
-  'karan-anand':
-    'Works on systems design: architecture and technical planning for the product lineup.',
-  'naman-rusia':
-    'Built TandemCode, a pair-programming interview tool with a shared editor and a sandboxed judge.',
-  'david-czartoryski':
-    'Built gpubridge, which runs one PyTorch training job across NVIDIA and AMD GPUs, and researches cross-vendor GPU training at Northeastern’s HPC Research Lab.',
-}
 
 // ---- Open source ----
 
@@ -195,12 +117,6 @@ export interface OpenRepo {
   pushedOn: string
 }
 
-export interface StudioFact {
-  value: string
-  text: string
-  href?: string
-}
-
 export function getHomeData() {
   const ranked = productsByRank()
   const repos = ranked.map(productRepo)
@@ -208,23 +124,18 @@ export function getHomeData() {
     repos.reduce((total, repo) => total + repo[key], 0)
 
   const live = ranked.filter((p) => p.status === 'LIVE').length
-  const teamContributions = engineers.reduce(
-    (total, e) =>
-      total + (getGithubUser(e.githubLogin)?.contributions.total ?? 0),
-    0,
-  )
-
-  const stats: HeroStat[] = [
-    { value: fmt(sum('stars')), label: 'GitHub stars on our product repos' },
+  const released = repos.filter((repo) => repo.releases > 0).length
+  const stats = [
+    { value: fmt(sum('stars')), label: 'GitHub stars' },
     { value: fmt(sum('downloads')), label: 'Release downloads' },
     {
       value: String(live),
-      label: `Products live, out of ${ranked.length} built`,
+      label: `Live out of ${ranked.length} products`,
     },
-    { value: fmt(sum('commits')), label: 'Commits across product repos' },
+    { value: fmt(sum('commits')), label: 'Commits' },
     {
-      value: fmt(teamContributions),
-      label: 'GitHub contributions by the team in the last year',
+      value: fmt(sum('releases')),
+      label: `Releases across ${released} products`,
     },
   ]
 
@@ -236,57 +147,31 @@ export function getHomeData() {
       return {
         id: p.id,
         name: p.name,
-        category: p.category,
+        tagline: p.tagline,
         status: p.status,
+        edition: p.edition,
         client: p.client ?? null,
         icon: p.icon!.src,
         shot: {
           src: shot.src,
-          alt: shot.alt,
-          width: shot.width,
-          height: shot.height,
-          kind: shot.kind,
+          alt: `${shot.kind[0].toUpperCase()}${shot.kind.slice(1)}. ${shot.alt}`,
         },
-        figure: keyFigure(p),
       }
     })
 
   const showcase: ShowcaseProduct[] = ranked.slice(0, FEATURED).map((p) => ({
     id: p.id,
     name: p.name,
-    category: p.category,
     tagline: p.tagline,
-    description: p.description,
     status: p.status,
+    edition: p.edition,
     client: p.client ?? null,
-    icon: p.icon?.src ?? null,
-    platforms: p.platforms,
-    facts: productFacts(p),
-    figure: keyFigure(p),
+    release: releaseLabel(p),
     site: p.links.site
       ? { href: p.links.site, label: siteLabel(p.links.site) }
       : null,
     video: p.video,
   }))
-
-  const team: TeamMember[] = engineers.map((e) => {
-    const sideband = e.experience?.find((x) => x.company === 'Sideband')
-    return {
-      id: e.id,
-      name: e.name,
-      role: e.role,
-      ownCompany: e.ownCompany ?? null,
-      portrait: e.portrait ?? null,
-      initials: e.initials,
-      builds: BUILDS[e.id] ?? e.shortBio,
-      products: ranked
-        .filter((p) => p.engineers.includes(e.id))
-        .map((p) => ({ id: p.id, name: p.name })),
-      joined: sideband?.startDate ?? null,
-      contributions: getGithubUser(e.githubLogin)?.contributions.total ?? null,
-      github: e.contact.github ?? `https://github.com/${e.githubLogin}`,
-    }
-  })
 
   // Each row names, links and counts one repo: the one the product's numbers
   // are read from (the ranking's repo), as the product page's Repository
@@ -310,56 +195,23 @@ export function getHomeData() {
     ]
   })
 
-  const released = ranked.filter((p) => productRepo(p).releases > 0)
   const latest = ranked
-    .map((p) => ({ product: p, release: productRepo(p).latestRelease }))
-    .filter((r) => r.release)
-    .sort((a, b) => b.release!.date.localeCompare(a.release!.date))[0]
-  const allPublic = ranked.every((p) => !productRepo(p).isPrivate)
-
-  const studioFacts: StudioFact[] = [
-    ...(allPublic
-      ? [
-          {
-            value: String(ranked.length),
-            text: 'Products, every one developed in a public repo on GitHub',
-          },
-        ]
-      : []),
-    {
-      value: String(sum('releases')),
-      text: `Releases published on GitHub, across ${released.length} products`,
-    },
-    ...(latest
-      ? [
-          {
-            value: latest.release!.tag,
-            text: `Latest release, ${latest.product.name} on ${formatDate(latest.release!.date)}`,
-            href: latest.release!.url,
-          },
-        ]
-      : []),
-  ]
+    .flatMap((p) => {
+      const release = productRepo(p).latestRelease
+      return release && !p.repoPrivate ? [{ ...release, product: p.name }] : []
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))[0]
 
   return {
     syncedOn: formatDate(githubSyncedAt),
     engineerCount: engineers.length,
-    productCount: ranked.length,
     stats,
     hero,
     showcase,
-    more: ranked.slice(FEATURED).map(
-      (p): MoreProduct => ({
-        id: p.id,
-        name: p.name,
-        icon: p.icon?.src ?? null,
-      }),
-    ),
-    team,
+    more: ranked.slice(FEATURED).map(productLink),
     openRepos,
-    studioFacts,
+    latest,
     org: { url: githubOrg.url, login: githubOrg.login },
-    ranking: rankingMethod,
   }
 }
 
