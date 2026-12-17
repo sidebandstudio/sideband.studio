@@ -34,13 +34,18 @@ await page.goto(BASE_URL, { waitUntil: 'networkidle' })
 await page.waitForTimeout(1800)
 await shot('01-hero')
 
-try {
-  await page.getByRole('tab', { name: 'Exerly Fitness' }).click()
-  await page.waitForTimeout(900)
-  await shot('02-preview-tab')
-} catch {
-  console.warn('preview tab not found, skipping 02-preview-tab')
-}
+// The lineup can change. Show a different project and require the image
+// that the PR comment always links to.
+const projects = page.getByRole('tablist', { name: 'Projects' })
+await projects.getByRole('tab', { selected: false }).first().click()
+await page.mouse.move(0, 0)
+await page
+  .getByRole('tabpanel')
+  .locator('img')
+  .first()
+  .evaluate((img) => img.decode())
+await page.waitForTimeout(900)
+await shot('02-preview-tab')
 
 for (const [name, id] of [
   ['03-products', 'products'],
@@ -52,6 +57,17 @@ for (const [name, id] of [
   await shot(name)
 }
 
+// Fit the whole contact section and footer below the fixed navigation.
+const height = await page
+  .locator('section[aria-labelledby="cta-title"]')
+  .evaluate((section) =>
+    Math.ceil(
+      document.documentElement.scrollHeight -
+        section.getBoundingClientRect().top -
+        window.scrollY,
+    ),
+  )
+await page.setViewportSize({ width: page.viewportSize().width, height })
 await page.evaluate(() =>
   window.scrollTo(0, document.documentElement.scrollHeight),
 )
