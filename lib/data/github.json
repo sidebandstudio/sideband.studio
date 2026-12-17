@@ -4,6 +4,11 @@
     "login": "sidebandstudio",
     "members": [
       {
+        "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?u=3567178a714548ed93442b0d0b00026cdf07887d&v=4",
+        "login": "Alitleis123",
+        "name": "Ali Tleis"
+      },
+      {
         "avatarUrl": "https://avatars.githubusercontent.com/u/170224224?u=1b35178d3f85037573dffb44d27a25888d6a04c9&v=4",
         "login": "naman0r",
         "name": "Naman Rusia"
@@ -15,12 +20,12 @@
       }
     ],
     "name": "Sideband Studio",
-    "publicRepos": 15,
+    "publicRepos": 17,
     "url": "https://github.com/sidebandstudio"
   },
   "repos": {
     "naman0r/tandemcode": {
-      "commits": 117,
+      "commits": 118,
       "contributors": [
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/170224224?v=4",
@@ -78,10 +83,10 @@
       },
       "licenseName": "Apache License 2.0",
       "name": "tandemcode",
-      "openIssues": 2,
+      "openIssues": 1,
       "parent": null,
       "primaryLanguage": "Python",
-      "pushedAt": "2026-11-01T09:13:40Z",
+      "pushedAt": "2026-12-02T06:12:40Z",
       "releases": 0,
       "stars": 0,
       "topics": [],
@@ -89,11 +94,11 @@
       "watchers": 0
     },
     "sidebandstudio/Better-Canvas": {
-      "commits": 187,
+      "commits": 266,
       "contributors": [
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?v=4",
-          "contributions": 187,
+          "contributions": 266,
           "login": "Alitleis123"
         }
       ],
@@ -107,7 +112,7 @@
       "isPrivate": false,
       "languages": [
         {
-          "bytes": 1179308,
+          "bytes": 1271155,
           "name": "JavaScript"
         },
         {
@@ -131,7 +136,7 @@
       "openIssues": 0,
       "parent": null,
       "primaryLanguage": "JavaScript",
-      "pushedAt": "2026-10-28T22:56:56Z",
+      "pushedAt": "2026-11-05T23:19:20Z",
       "releases": 0,
       "stars": 0,
       "topics": [
@@ -146,29 +151,29 @@
       "watchers": 0
     },
     "sidebandstudio/Eternal-Rich-Presence": {
-      "commits": 42,
+      "commits": 167,
       "contributors": [
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
-          "contributions": 42,
+          "contributions": 167,
           "login": "whoisaldo"
         }
       ],
       "createdAt": "2026-02-22T23:27:25Z",
       "defaultBranch": "main",
       "description": "Discord Rich Presence bridge for Apple Music and Spotify with live cover art and a cross-platform \"Listen Along\" sync feature.",
-      "downloads": 357,
+      "downloads": 448,
       "forks": 1,
       "homepage": "https://eternalrichpresence.dev",
       "isFork": false,
       "isPrivate": false,
       "languages": [
         {
-          "bytes": 179298,
+          "bytes": 500809,
           "name": "Python"
         },
         {
-          "bytes": 7443,
+          "bytes": 9325,
           "name": "PowerShell"
         }
       ],
@@ -187,9 +192,9 @@
       "openIssues": 1,
       "parent": null,
       "primaryLanguage": "Python",
-      "pushedAt": "2026-10-27T00:35:08Z",
+      "pushedAt": "2026-12-16T10:24:29Z",
       "releases": 1,
-      "stars": 24,
+      "stars": 21,
       "topics": [
         "discord",
         "discord-py",
@@ -267,7 +272,7 @@
       "createdAt": "2026-07-08T20:28:03Z",
       "defaultBranch": "main",
       "description": "Equivalent-exchange alchemy for Fabric (MC 1.21.1): EMC values for everything, transmutation, condensers, collectors, matter tools & gem armor. An EternalReverse.dev project.",
-      "downloads": 43,
+      "downloads": 64,
       "forks": 0,
       "homepage": "https://eternalexchangemod.com",
       "isFork": false,
@@ -309,46 +314,51 @@
       "watchers": 0
     },
     "sidebandstudio/EternalMonitor": {
-      "commits": 1072,
+      "commits": 1508,
       "contributors": [
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
-          "contributions": 1036,
+          "contributions": 1471,
           "login": "whoisaldo"
         },
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?v=4",
           "contributions": 36,
           "login": "Alitleis123"
+        },
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/154849305?v=4",
+          "contributions": 1,
+          "login": "Duresa7"
         }
       ],
       "createdAt": "2026-04-02T23:43:30Z",
       "defaultBranch": "main",
       "description": "Use your iPad as a second screen for Windows. Mirror or extend over Wi-Fi or USB, with touch, keyboard, Apple Pencil and PC audio.",
-      "downloads": 2445,
-      "forks": 10,
+      "downloads": 6247,
+      "forks": 17,
       "homepage": "https://eternalmonitor.dev/",
       "isFork": false,
       "isPrivate": false,
       "languages": [
         {
-          "bytes": 3828885,
+          "bytes": 5610239,
           "name": "Rust"
         },
         {
-          "bytes": 1237525,
+          "bytes": 1645147,
           "name": "Swift"
         },
         {
-          "bytes": 505311,
+          "bytes": 580571,
           "name": "Python"
         },
         {
-          "bytes": 164260,
+          "bytes": 183968,
           "name": "PowerShell"
         },
         {
-          "bytes": 71987,
+          "bytes": 97902,
           "name": "Shell"
         },
         {
@@ -356,34 +366,38 @@
           "name": "HTML"
         },
         {
-          "bytes": 42193,
-          "name": "Inno Setup"
+          "bytes": 50015,
+          "name": "JavaScript"
         },
         {
-          "bytes": 40944,
-          "name": "JavaScript"
+          "bytes": 45424,
+          "name": "Inno Setup"
         },
         {
           "bytes": 14222,
           "name": "CSS"
         },
         {
+          "bytes": 4250,
+          "name": "Metal"
+        },
+        {
           "bytes": 3719,
           "name": "Objective-C"
         },
         {
-          "bytes": 2656,
-          "name": "Metal"
+          "bytes": 1885,
+          "name": "C"
         },
         {
-          "bytes": 642,
-          "name": "C"
+          "bytes": 64,
+          "name": "Standard ML"
         }
       ],
       "latestRelease": {
-        "date": "2026-11-03T21:51:41Z",
-        "tag": "v0.3.4",
-        "url": "https://github.com/sidebandstudio/EternalMonitor/releases/tag/v0.3.4"
+        "date": "2026-11-25T23:46:14Z",
+        "tag": "v0.3.6",
+        "url": "https://github.com/sidebandstudio/EternalMonitor/releases/tag/v0.3.6"
       },
       "license": "MIT",
       "licenseFile": {
@@ -392,12 +406,12 @@
       },
       "licenseName": "MIT License",
       "name": "EternalMonitor",
-      "openIssues": 0,
+      "openIssues": 19,
       "parent": null,
       "primaryLanguage": "Rust",
-      "pushedAt": "2026-11-03T23:16:37Z",
-      "releases": 19,
-      "stars": 191,
+      "pushedAt": "2026-12-15T19:38:26Z",
+      "releases": 21,
+      "stars": 216,
       "topics": [
         "apple-pencil",
         "extended-display",
@@ -480,7 +494,7 @@
       "openIssues": 5,
       "parent": null,
       "primaryLanguage": "Swift",
-      "pushedAt": "2026-10-28T07:46:12Z",
+      "pushedAt": "2026-12-02T07:46:17Z",
       "releases": 0,
       "stars": 0,
       "topics": [],
@@ -551,6 +565,72 @@
       "stars": 0,
       "topics": [],
       "url": null,
+      "watchers": 0
+    },
+    "sidebandstudio/GitHub-Reskin": {
+      "commits": 333,
+      "contributors": [
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
+          "contributions": 198,
+          "login": "whoisaldo"
+        },
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?v=4",
+          "contributions": 135,
+          "login": "Alitleis123"
+        }
+      ],
+      "createdAt": "2026-10-31T07:18:47Z",
+      "defaultBranch": "main",
+      "description": "Themes for GitHub with a color picker, plus your contribution graph in any color for your profile README.",
+      "downloads": 0,
+      "forks": 1,
+      "homepage": null,
+      "isFork": false,
+      "isPrivate": false,
+      "languages": [
+        {
+          "bytes": 6612161,
+          "name": "JavaScript"
+        },
+        {
+          "bytes": 138025,
+          "name": "HTML"
+        },
+        {
+          "bytes": 69732,
+          "name": "CSS"
+        },
+        {
+          "bytes": 57141,
+          "name": "Astro"
+        },
+        {
+          "bytes": 17041,
+          "name": "TypeScript"
+        },
+        {
+          "bytes": 9762,
+          "name": "Python"
+        }
+      ],
+      "latestRelease": null,
+      "license": "MIT",
+      "licenseFile": {
+        "path": "LICENSE",
+        "url": "https://github.com/sidebandstudio/GitHub-Reskin/blob/main/LICENSE"
+      },
+      "licenseName": "MIT License",
+      "name": "GitHub-Reskin",
+      "openIssues": 1,
+      "parent": null,
+      "primaryLanguage": "JavaScript",
+      "pushedAt": "2026-11-19T04:28:58Z",
+      "releases": 0,
+      "stars": 0,
+      "topics": [],
+      "url": "https://github.com/sidebandstudio/GitHub-Reskin",
       "watchers": 0
     },
     "sidebandstudio/TandemCode": {
@@ -628,29 +708,29 @@
       "watchers": 0
     },
     "sidebandstudio/Upflow2x": {
-      "commits": 411,
+      "commits": 515,
       "contributors": [
         {
           "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?v=4",
-          "contributions": 400,
+          "contributions": 502,
           "login": "Alitleis123"
         }
       ],
       "createdAt": "2026-02-03T00:04:09Z",
       "defaultBranch": "main",
       "description": "DaVinci Resolve Studio plugin that upscales anime 2x and draws the frames between the drawings.",
-      "downloads": 212,
+      "downloads": 170,
       "forks": 0,
       "homepage": "https://upflow2x.com",
       "isFork": false,
       "isPrivate": false,
       "languages": [
         {
-          "bytes": 895812,
+          "bytes": 1275957,
           "name": "Python"
         },
         {
-          "bytes": 300604,
+          "bytes": 438452,
           "name": "Lua"
         },
         {
@@ -663,9 +743,9 @@
         }
       ],
       "latestRelease": {
-        "date": "2026-10-31T08:04:37Z",
-        "tag": "v0.5.0",
-        "url": "https://github.com/sidebandstudio/Upflow2x/releases/tag/v0.5.0"
+        "date": "2026-12-05T09:31:05Z",
+        "tag": "v0.5.2",
+        "url": "https://github.com/sidebandstudio/Upflow2x/releases/tag/v0.5.2"
       },
       "license": "NOASSERTION",
       "licenseFile": {
@@ -677,9 +757,9 @@
       "openIssues": 0,
       "parent": null,
       "primaryLanguage": "Python",
-      "pushedAt": "2026-10-31T18:49:33Z",
-      "releases": 7,
-      "stars": 15,
+      "pushedAt": "2026-12-05T09:31:09Z",
+      "releases": 3,
+      "stars": 5,
       "topics": [
         "amv",
         "animation",
@@ -702,88 +782,165 @@
       "url": "https://github.com/sidebandstudio/Upflow2x",
       "watchers": 0
     },
-    "sidebandstudio/gpubridge": {
-      "commits": 490,
+    "sidebandstudio/clawtrate": {
+      "commits": 2413,
       "contributors": [
         {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/143339550?v=4",
-          "contributions": 392,
-          "login": "DavidCzartoryski"
+          "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
+          "contributions": 1907,
+          "login": "whoisaldo"
         },
         {
-          "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
-          "contributions": 98,
-          "login": "whoisaldo"
+          "avatarUrl": "https://avatars.githubusercontent.com/u/170224224?v=4",
+          "contributions": 432,
+          "login": "naman0r"
+        },
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?v=4",
+          "contributions": 61,
+          "login": "Alitleis123"
         }
       ],
-      "createdAt": "2026-10-06T15:09:46Z",
+      "createdAt": "2026-11-16T21:18:08Z",
       "defaultBranch": "main",
-      "description": "Run one PyTorch training job across NVIDIA and AMD GPUs at once: native NCCL/RCCL per vendor, joined by a CPU bridge.",
-      "downloads": 0,
+      "description": "Your OpenClaw agents, orchestrated.",
+      "downloads": 68156,
       "forks": 1,
-      "homepage": null,
+      "homepage": "https://clawtrate.dev/",
       "isFork": false,
       "isPrivate": false,
       "languages": [
         {
-          "bytes": 1869583,
-          "name": "Python"
+          "bytes": 39873101,
+          "name": "TypeScript"
         },
         {
-          "bytes": 655030,
-          "name": "Rust"
+          "bytes": 675077,
+          "name": "CSS"
         },
         {
-          "bytes": 169838,
+          "bytes": 485764,
+          "name": "HTML"
+        },
+        {
+          "bytes": 151781,
+          "name": "JavaScript"
+        },
+        {
+          "bytes": 80304,
+          "name": "Swift"
+        },
+        {
+          "bytes": 38908,
           "name": "Shell"
         },
         {
-          "bytes": 47778,
-          "name": "C"
+          "bytes": 30187,
+          "name": "Objective-C"
         },
         {
-          "bytes": 36114,
-          "name": "Jupyter Notebook"
+          "bytes": 9335,
+          "name": "AppleScript"
         },
         {
-          "bytes": 15687,
-          "name": "C++"
+          "bytes": 7269,
+          "name": "Python"
         },
         {
-          "bytes": 3908,
+          "bytes": 5096,
+          "name": "Ruby"
+        },
+        {
+          "bytes": 4056,
           "name": "Dockerfile"
+        },
+        {
+          "bytes": 1277,
+          "name": "NSIS"
         }
       ],
       "latestRelease": {
-        "date": "2026-10-13T19:55:15Z",
-        "tag": "v0.4.0-alpha",
-        "url": "https://github.com/sidebandstudio/gpubridge/releases/tag/v0.4.0-alpha"
+        "date": "2026-12-17T02:39:57Z",
+        "tag": "v0.2.80",
+        "url": "https://github.com/sidebandstudio/clawtrate/releases/tag/v0.2.80"
       },
       "license": "MIT",
       "licenseFile": {
         "path": "LICENSE",
-        "url": "https://github.com/sidebandstudio/gpubridge/blob/main/LICENSE"
+        "url": "https://github.com/sidebandstudio/clawtrate/blob/main/LICENSE"
       },
       "licenseName": "MIT License",
-      "name": "gpubridge",
+      "name": "clawtrate",
+      "openIssues": 482,
+      "parent": null,
+      "primaryLanguage": "TypeScript",
+      "pushedAt": "2026-12-17T03:56:59Z",
+      "releases": 348,
+      "stars": 39,
+      "topics": [],
+      "url": "https://github.com/sidebandstudio/clawtrate",
+      "watchers": 0
+    },
+    "sidebandstudio/gossip": {
+      "commits": 86,
+      "contributors": [
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/170224224?v=4",
+          "contributions": 79,
+          "login": "naman0r"
+        },
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/159104116?v=4",
+          "contributions": 7,
+          "login": "whoisaldo"
+        }
+      ],
+      "createdAt": "2026-12-13T04:14:23Z",
+      "defaultBranch": "main",
+      "description": "novel way to unblock your and your teammate's agents",
+      "downloads": 0,
+      "forks": 0,
+      "homepage": "https://getgossip.vercel.app/",
+      "isFork": false,
+      "isPrivate": false,
+      "languages": [
+        {
+          "bytes": 497181,
+          "name": "TypeScript"
+        },
+        {
+          "bytes": 112711,
+          "name": "CSS"
+        },
+        {
+          "bytes": 92183,
+          "name": "JavaScript"
+        },
+        {
+          "bytes": 28540,
+          "name": "HTML"
+        },
+        {
+          "bytes": 579,
+          "name": "Dockerfile"
+        }
+      ],
+      "latestRelease": null,
+      "license": "MIT",
+      "licenseFile": {
+        "path": "LICENSE",
+        "url": "https://github.com/sidebandstudio/gossip/blob/main/LICENSE"
+      },
+      "licenseName": "MIT License",
+      "name": "gossip",
       "openIssues": 0,
       "parent": null,
-      "primaryLanguage": "Python",
-      "pushedAt": "2026-10-21T15:34:14Z",
-      "releases": 4,
-      "stars": 0,
-      "topics": [
-        "cuda",
-        "distributed-training",
-        "gpu",
-        "hpc",
-        "multi-vendor",
-        "nccl",
-        "pytorch",
-        "rccl",
-        "rocm"
-      ],
-      "url": "https://github.com/sidebandstudio/gpubridge",
+      "primaryLanguage": "TypeScript",
+      "pushedAt": "2026-12-16T17:20:08Z",
+      "releases": 0,
+      "stars": 2,
+      "topics": [],
+      "url": "https://github.com/sidebandstudio/gossip",
       "watchers": 0
     },
     "sidebandstudio/hushtype": {
@@ -965,9 +1122,66 @@
       "topics": [],
       "url": "https://github.com/whoisaldo/SignatureCuts",
       "watchers": 0
+    },
+    "whoisaldo/gpubridge": {
+      "commits": 198,
+      "contributors": [
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/143339550?v=4",
+          "contributions": 198,
+          "login": "DavidCzartoryski"
+        }
+      ],
+      "createdAt": "2026-10-15T01:35:32Z",
+      "defaultBranch": "main",
+      "description": "Run one PyTorch training job across NVIDIA and AMD GPUs at once: native NCCL/RCCL per vendor, joined by a CPU bridge.",
+      "downloads": 0,
+      "forks": 0,
+      "homepage": null,
+      "isFork": false,
+      "isPrivate": false,
+      "languages": [
+        {
+          "bytes": 1062526,
+          "name": "Python"
+        },
+        {
+          "bytes": 114824,
+          "name": "Shell"
+        },
+        {
+          "bytes": 36114,
+          "name": "Jupyter Notebook"
+        },
+        {
+          "bytes": 15687,
+          "name": "C++"
+        },
+        {
+          "bytes": 2964,
+          "name": "Dockerfile"
+        }
+      ],
+      "latestRelease": null,
+      "license": "MIT",
+      "licenseFile": {
+        "path": "LICENSE",
+        "url": "https://github.com/whoisaldo/gpubridge/blob/main/LICENSE"
+      },
+      "licenseName": "MIT License",
+      "name": "gpubridge",
+      "openIssues": 0,
+      "parent": null,
+      "primaryLanguage": "Python",
+      "pushedAt": "2026-10-20T16:20:48Z",
+      "releases": 0,
+      "stars": 0,
+      "topics": [],
+      "url": "https://github.com/whoisaldo/gpubridge",
+      "watchers": 0
     }
   },
-  "syncedAt": "2026-11-04T00:57:15.841Z",
+  "syncedAt": "2026-12-17T03:59:12.017Z",
   "users": {
     "Alitleis123": {
       "avatarUrl": "https://avatars.githubusercontent.com/u/194432566?u=3567178a714548ed93442b0d0b00026cdf07887d&v=4",
@@ -975,248 +1189,8 @@
       "blog": "alitleis.dev",
       "company": null,
       "contributions": {
-        "total": 1479,
+        "total": 2966,
         "weeks": [
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-04",
-                "level": "NONE"
-              },
-              {
-                "count": 3,
-                "date": "2025-11-05",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-06",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-08",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-02"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-13",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-14",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-15",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-09"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-16",
-                "level": "NONE"
-              },
-              {
-                "count": 4,
-                "date": "2025-11-17",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-18",
-                "level": "NONE"
-              },
-              {
-                "count": 1,
-                "date": "2025-11-19",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 1,
-                "date": "2025-11-20",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-21",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-22",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-16"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-23",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-24",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-25",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-26",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-27",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-28",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-29",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-23"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-30",
-                "level": "NONE"
-              },
-              {
-                "count": 1,
-                "date": "2025-12-01",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-02",
-                "level": "NONE"
-              },
-              {
-                "count": 2,
-                "date": "2025-12-03",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 1,
-                "date": "2025-12-04",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 1,
-                "date": "2025-12-05",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 2,
-                "date": "2025-12-06",
-                "level": "FIRST_QUARTILE"
-              }
-            ],
-            "firstDay": "2025-11-30"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-12-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-08",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-13",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-12-07"
-          },
           {
             "days": [
               {
@@ -2962,7 +2936,7 @@
               {
                 "count": 112,
                 "date": "2026-10-15",
-                "level": "FOURTH_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 0,
@@ -2997,22 +2971,22 @@
               {
                 "count": 41,
                 "date": "2026-10-21",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 77,
                 "date": "2026-10-22",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 90,
                 "date": "2026-10-23",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 46,
                 "date": "2026-10-24",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-18"
@@ -3020,24 +2994,24 @@
           {
             "days": [
               {
-                "count": 27,
+                "count": 29,
                 "date": "2026-10-25",
                 "level": "FIRST_QUARTILE"
               },
               {
                 "count": 105,
                 "date": "2026-10-26",
-                "level": "FOURTH_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 122,
                 "date": "2026-10-27",
-                "level": "FOURTH_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 128,
                 "date": "2026-10-28",
-                "level": "FOURTH_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 5,
@@ -3052,7 +3026,7 @@
               {
                 "count": 33,
                 "date": "2026-10-31",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-25"
@@ -3065,43 +3039,288 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 24,
                 "date": "2026-11-02",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 11,
+                "count": 13,
                 "date": "2026-11-03",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-11-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-11-05",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 7,
+                "date": "2026-11-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 20,
+                "date": "2026-11-07",
                 "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-11-01"
+          },
+          {
+            "days": [
+              {
+                "count": 58,
+                "date": "2026-11-08",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 44,
+                "date": "2026-11-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 201,
+                "date": "2026-11-10",
+                "level": "FOURTH_QUARTILE"
+              },
+              {
+                "count": 87,
+                "date": "2026-11-11",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 12,
+                "date": "2026-11-12",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 36,
+                "date": "2026-11-13",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 46,
+                "date": "2026-11-14",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-08"
+          },
+          {
+            "days": [
+              {
+                "count": 36,
+                "date": "2026-11-15",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 51,
+                "date": "2026-11-16",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 32,
+                "date": "2026-11-17",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 54,
+                "date": "2026-11-18",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 17,
+                "date": "2026-11-19",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 5,
+                "date": "2026-11-20",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 21,
+                "date": "2026-11-21",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-15"
+          },
+          {
+            "days": [
+              {
+                "count": 13,
+                "date": "2026-11-22",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 37,
+                "date": "2026-11-23",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 24,
+                "date": "2026-11-24",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 19,
+                "date": "2026-11-25",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 16,
+                "date": "2026-11-26",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-11-27",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 26,
+                "date": "2026-11-28",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-22"
+          },
+          {
+            "days": [
+              {
+                "count": 24,
+                "date": "2026-11-29",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 13,
+                "date": "2026-11-30",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 34,
+                "date": "2026-12-01",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-12-02",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 35,
+                "date": "2026-12-03",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 4,
+                "date": "2026-12-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 45,
+                "date": "2026-12-05",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-29"
+          },
+          {
+            "days": [
+              {
+                "count": 11,
+                "date": "2026-12-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 16,
+                "date": "2026-12-07",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 16,
+                "date": "2026-12-08",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 9,
+                "date": "2026-12-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 8,
+                "date": "2026-12-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-12-11",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 113,
+                "date": "2026-12-12",
+                "level": "THIRD_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-06"
+          },
+          {
+            "days": [
+              {
+                "count": 30,
+                "date": "2026-12-13",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 25,
+                "date": "2026-12-14",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 24,
+                "date": "2026-12-15",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 62,
+                "date": "2026-12-16",
+                "level": "SECOND_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-13"
           }
         ]
       },
       "createdAt": "2025-01-09T21:34:48Z",
-      "followers": 3,
+      "followers": 4,
       "following": 4,
       "languages": [
         {
-          "bytes": 474896,
+          "bytes": 242656,
           "name": "TypeScript"
         },
         {
-          "bytes": 162180,
+          "bytes": 128629,
           "name": "JavaScript"
         },
         {
-          "bytes": 121603,
+          "bytes": 121867,
           "name": "Python"
+        },
+        {
+          "bytes": 81530,
+          "name": "CSS"
         },
         {
           "bytes": 72891,
           "name": "C++"
-        },
-        {
-          "bytes": 59861,
-          "name": "CSS"
         },
         {
           "bytes": 5141,
@@ -3115,7 +3334,14 @@
       "location": "Greater Boston MA",
       "login": "Alitleis123",
       "name": "Ali Tleis",
-      "organizations": [],
+      "organizations": [
+        {
+          "avatarUrl": "https://avatars.githubusercontent.com/u/322977961?v=4",
+          "login": "sidebandstudio",
+          "name": "Sideband Studio",
+          "url": "https://github.com/sidebandstudio"
+        }
+      ],
       "pinned": [
         {
           "description": "Personal portfolio built with Next.js, TypeScript, and Tailwind",
@@ -3130,7 +3356,7 @@
           "language": "Rust",
           "name": "EternalMonitor",
           "nameWithOwner": "sidebandstudio/EternalMonitor",
-          "stars": 191,
+          "stars": 216,
           "url": "https://github.com/sidebandstudio/EternalMonitor"
         },
         {
@@ -3138,7 +3364,7 @@
           "language": "Python",
           "name": "Upflow2x",
           "nameWithOwner": "sidebandstudio/Upflow2x",
-          "stars": 15,
+          "stars": 5,
           "url": "https://github.com/sidebandstudio/Upflow2x"
         },
         {
@@ -3172,253 +3398,13 @@
       "url": "https://github.com/Alitleis123"
     },
     "DavidCzartoryski": {
-      "avatarUrl": "https://avatars.githubusercontent.com/u/143339550?u=fc79cd10955423813aa054fd3c5680b9c3fafb9f&v=4",
-      "bio": "I am a Computer Science & Business Administration Dual Major at Northeastern University ",
-      "blog": null,
-      "company": null,
+      "avatarUrl": "https://avatars.githubusercontent.com/u/143339550?u=07c6e393ed7e5cf968409b5a0ed7ef3d40c00313&v=4",
+      "bio": "Co-Founder of YovaSense YC W27",
+      "blog": "https://yovasense.com/",
+      "company": "YovaSense",
       "contributions": {
-        "total": 2491,
+        "total": 5733,
         "weeks": [
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-04",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-05",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-06",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-08",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-02"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-13",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-14",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-15",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-09"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-16",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-17",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-18",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-19",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-20",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-21",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-22",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-16"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-23",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-24",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-25",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-26",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-27",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-28",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-29",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-23"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-30",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-01",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-04",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-05",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-06",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-30"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-12-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-08",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-13",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-12-07"
-          },
           {
             "days": [
               {
@@ -3567,9 +3553,9 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-01-09",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3592,9 +3578,9 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-01-13",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3602,9 +3588,9 @@
                 "level": "NONE"
               },
               {
-                "count": 8,
+                "count": 0,
                 "date": "2026-01-15",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3647,9 +3633,9 @@
                 "level": "NONE"
               },
               {
-                "count": 6,
+                "count": 0,
                 "date": "2026-01-23",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3667,24 +3653,24 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-01-26",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-01-27",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-01-28",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-01-29",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3707,9 +3693,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-02",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3752,9 +3738,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-10",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3827,9 +3813,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-23",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3837,9 +3823,9 @@
                 "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 0,
                 "date": "2026-02-25",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3947,7 +3933,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 4,
+                "count": 3,
                 "date": "2026-03-16",
                 "level": "FIRST_QUARTILE"
               },
@@ -3962,14 +3948,14 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 2,
                 "date": "2026-03-19",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-03-20",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -3987,9 +3973,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-03-23",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 20,
@@ -4002,9 +3988,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-03-26",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -4027,9 +4013,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-03-30",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -4067,9 +4053,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-04-06",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -4082,9 +4068,9 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-04-09",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -4122,7 +4108,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 5,
+                "count": 2,
                 "date": "2026-04-16",
                 "level": "FIRST_QUARTILE"
               },
@@ -4147,9 +4133,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-04-20",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -5117,22 +5103,22 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 27,
+                "count": 33,
                 "date": "2026-10-07",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 17,
+                "count": 20,
                 "date": "2026-10-08",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 17,
+                "count": 19,
                 "date": "2026-10-09",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 74,
+                "count": 93,
                 "date": "2026-10-10",
                 "level": "FIRST_QUARTILE"
               }
@@ -5142,37 +5128,37 @@
           {
             "days": [
               {
-                "count": 76,
+                "count": 78,
                 "date": "2026-10-11",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 87,
+                "count": 114,
                 "date": "2026-10-12",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 172,
+                "count": 266,
                 "date": "2026-10-13",
                 "level": "SECOND_QUARTILE"
               },
               {
-                "count": 117,
+                "count": 140,
                 "date": "2026-10-14",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
-                "count": 111,
+                "count": 129,
                 "date": "2026-10-15",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
-                "count": 36,
+                "count": 49,
                 "date": "2026-10-16",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 62,
+                "count": 116,
                 "date": "2026-10-17",
                 "level": "FIRST_QUARTILE"
               }
@@ -5182,37 +5168,37 @@
           {
             "days": [
               {
-                "count": 91,
+                "count": 135,
                 "date": "2026-10-18",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 87,
+                "count": 155,
                 "date": "2026-10-19",
-                "level": "FIRST_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
-                "count": 92,
+                "count": 175,
                 "date": "2026-10-20",
-                "level": "FIRST_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
-                "count": 145,
+                "count": 249,
                 "date": "2026-10-21",
                 "level": "SECOND_QUARTILE"
               },
               {
-                "count": 73,
+                "count": 139,
                 "date": "2026-10-22",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 17,
+                "count": 26,
                 "date": "2026-10-23",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 8,
+                "count": 11,
                 "date": "2026-10-24",
                 "level": "FIRST_QUARTILE"
               }
@@ -5222,37 +5208,37 @@
           {
             "days": [
               {
-                "count": 26,
+                "count": 34,
                 "date": "2026-10-25",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 32,
+                "count": 47,
                 "date": "2026-10-26",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 37,
+                "count": 59,
                 "date": "2026-10-27",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 59,
+                "count": 79,
                 "date": "2026-10-28",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 98,
+                "count": 191,
                 "date": "2026-10-29",
                 "level": "SECOND_QUARTILE"
               },
               {
-                "count": 381,
+                "count": 749,
                 "date": "2026-10-30",
                 "level": "FOURTH_QUARTILE"
               },
               {
-                "count": 55,
+                "count": 109,
                 "date": "2026-10-31",
                 "level": "FIRST_QUARTILE"
               }
@@ -5262,27 +5248,272 @@
           {
             "days": [
               {
-                "count": 88,
+                "count": 168,
                 "date": "2026-11-01",
-                "level": "FIRST_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
-                "count": 6,
+                "count": 8,
                 "date": "2026-11-02",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 0,
+                "count": 38,
                 "date": "2026-11-03",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 37,
+                "date": "2026-11-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 40,
+                "date": "2026-11-05",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 87,
+                "date": "2026-11-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-07",
                 "level": "NONE"
               }
             ],
             "firstDay": "2026-11-01"
+          },
+          {
+            "days": [
+              {
+                "count": 47,
+                "date": "2026-11-08",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 176,
+                "date": "2026-11-09",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 593,
+                "date": "2026-11-10",
+                "level": "FOURTH_QUARTILE"
+              },
+              {
+                "count": 81,
+                "date": "2026-11-11",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 26,
+                "date": "2026-11-12",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 42,
+                "date": "2026-11-13",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 31,
+                "date": "2026-11-14",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-08"
+          },
+          {
+            "days": [
+              {
+                "count": 43,
+                "date": "2026-11-15",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 45,
+                "date": "2026-11-16",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 40,
+                "date": "2026-11-17",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 50,
+                "date": "2026-11-18",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 48,
+                "date": "2026-11-19",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 48,
+                "date": "2026-11-20",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 23,
+                "date": "2026-11-21",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-15"
+          },
+          {
+            "days": [
+              {
+                "count": 37,
+                "date": "2026-11-22",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 14,
+                "date": "2026-11-23",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 10,
+                "date": "2026-11-24",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 22,
+                "date": "2026-11-25",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 13,
+                "date": "2026-11-26",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 10,
+                "date": "2026-11-27",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 3,
+                "date": "2026-11-28",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-22"
+          },
+          {
+            "days": [
+              {
+                "count": 7,
+                "date": "2026-11-29",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 4,
+                "date": "2026-11-30",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 13,
+                "date": "2026-12-01",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 8,
+                "date": "2026-12-02",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-03",
+                "level": "NONE"
+              },
+              {
+                "count": 4,
+                "date": "2026-12-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-05",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-11-29"
+          },
+          {
+            "days": [
+              {
+                "count": 8,
+                "date": "2026-12-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 242,
+                "date": "2026-12-07",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 84,
+                "date": "2026-12-08",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-09",
+                "level": "NONE"
+              },
+              {
+                "count": 6,
+                "date": "2026-12-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 1,
+                "date": "2026-12-11",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-12",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-12-06"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-12-13",
+                "level": "NONE"
+              },
+              {
+                "count": 5,
+                "date": "2026-12-14",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 6,
+                "date": "2026-12-15",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-16",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-12-13"
           }
         ]
       },
       "createdAt": "2023-08-27T15:14:48Z",
-      "followers": 3,
+      "followers": 4,
       "following": 2,
       "languages": [
         {
@@ -5294,11 +5525,15 @@
           "name": "Python"
         },
         {
-          "bytes": 262310,
+          "bytes": 312976,
           "name": "JavaScript"
         },
         {
-          "bytes": 67287,
+          "bytes": 139545,
+          "name": "HTML"
+        },
+        {
+          "bytes": 112280,
           "name": "CSS"
         },
         {
@@ -5306,20 +5541,16 @@
           "name": "Java"
         },
         {
-          "bytes": 21240,
-          "name": "HTML"
-        },
-        {
           "bytes": 491,
           "name": "Shell"
         }
       ],
-      "location": "Boston MA",
+      "location": "San Francisco",
       "login": "DavidCzartoryski",
       "name": "David Czartoryski",
       "organizations": [],
       "pinned": [],
-      "publicRepos": 5,
+      "publicRepos": 6,
       "stars": 0,
       "twitter": null,
       "url": "https://github.com/DavidCzartoryski"
@@ -5330,248 +5561,8 @@
       "blog": null,
       "company": null,
       "contributions": {
-        "total": 124,
+        "total": 178,
         "weeks": [
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-04",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-05",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-06",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-08",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-02"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-13",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-14",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-15",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-09"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-16",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-17",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-18",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-19",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-20",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-21",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-22",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-16"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-23",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-24",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-25",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-26",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-27",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-28",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-29",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-23"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-30",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-01",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-04",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-05",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-06",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-30"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-12-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-08",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-13",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-12-07"
-          },
           {
             "days": [
               {
@@ -5977,7 +5968,7 @@
               {
                 "count": 5,
                 "date": "2026-02-22",
-                "level": "SECOND_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 0,
@@ -6622,7 +6613,7 @@
               {
                 "count": 7,
                 "date": "2026-06-15",
-                "level": "THIRD_QUARTILE"
+                "level": "FOURTH_QUARTILE"
               },
               {
                 "count": 3,
@@ -6997,7 +6988,7 @@
               {
                 "count": 7,
                 "date": "2026-08-20",
-                "level": "THIRD_QUARTILE"
+                "level": "FOURTH_QUARTILE"
               },
               {
                 "count": 2,
@@ -7042,7 +7033,7 @@
               {
                 "count": 5,
                 "date": "2026-08-28",
-                "level": "SECOND_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 0,
@@ -7060,9 +7051,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-08-31",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -7077,7 +7068,7 @@
               {
                 "count": 5,
                 "date": "2026-09-03",
-                "level": "SECOND_QUARTILE"
+                "level": "THIRD_QUARTILE"
               },
               {
                 "count": 0,
@@ -7428,9 +7419,254 @@
                 "count": 0,
                 "date": "2026-11-03",
                 "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-04",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-05",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-06",
+                "level": "NONE"
+              },
+              {
+                "count": 1,
+                "date": "2026-11-07",
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-11-01"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-08",
+                "level": "NONE"
+              },
+              {
+                "count": 2,
+                "date": "2026-11-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 1,
+                "date": "2026-11-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 1,
+                "date": "2026-11-11",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-12",
+                "level": "NONE"
+              },
+              {
+                "count": 19,
+                "date": "2026-11-13",
+                "level": "FOURTH_QUARTILE"
+              },
+              {
+                "count": 30,
+                "date": "2026-11-14",
+                "level": "FOURTH_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-08"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-15",
+                "level": "NONE"
+              },
+              {
+                "count": 1,
+                "date": "2026-11-16",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-17",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-18",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-19",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-20",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-21",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-11-15"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-22",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-23",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-24",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-25",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-26",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-27",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-28",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-11-22"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-29",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-30",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-01",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-02",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-03",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-04",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-05",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-11-29"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-12-06",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-07",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-08",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-09",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-10",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-11",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-12",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-12-06"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-12-13",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-14",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-15",
+                "level": "NONE"
+              },
+              {
+                "count": 0,
+                "date": "2026-12-16",
+                "level": "NONE"
+              }
+            ],
+            "firstDay": "2026-12-13"
           }
         ]
       },
@@ -7484,252 +7720,12 @@
     },
     "naman0r": {
       "avatarUrl": "https://avatars.githubusercontent.com/u/170224224?u=1b35178d3f85037573dffb44d27a25888d6a04c9&v=4",
-      "bio": "cool coding stuff | cs + finance \r\n@northeastern",
+      "bio": "cool coding stuff | cs\r\n@northeastern",
       "blog": "www.namanrusia.dev",
       "company": null,
       "contributions": {
-        "total": 1042,
+        "total": 2689,
         "weeks": [
-          {
-            "days": [
-              {
-                "count": 7,
-                "date": "2025-11-02",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-04",
-                "level": "NONE"
-              },
-              {
-                "count": 6,
-                "date": "2025-11-05",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 9,
-                "date": "2025-11-06",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 4,
-                "date": "2025-11-07",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-08",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-02"
-          },
-          {
-            "days": [
-              {
-                "count": 4,
-                "date": "2025-11-09",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-10",
-                "level": "NONE"
-              },
-              {
-                "count": 12,
-                "date": "2025-11-11",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 5,
-                "date": "2025-11-12",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 2,
-                "date": "2025-11-13",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-14",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-15",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-09"
-          },
-          {
-            "days": [
-              {
-                "count": 1,
-                "date": "2025-11-16",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-17",
-                "level": "NONE"
-              },
-              {
-                "count": 2,
-                "date": "2025-11-18",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-19",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-20",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-21",
-                "level": "NONE"
-              },
-              {
-                "count": 2,
-                "date": "2025-11-22",
-                "level": "FIRST_QUARTILE"
-              }
-            ],
-            "firstDay": "2025-11-16"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-23",
-                "level": "NONE"
-              },
-              {
-                "count": 3,
-                "date": "2025-11-24",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-25",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-26",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-27",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-28",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-29",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-23"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-30",
-                "level": "NONE"
-              },
-              {
-                "count": 4,
-                "date": "2025-12-01",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 6,
-                "date": "2025-12-02",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-03",
-                "level": "NONE"
-              },
-              {
-                "count": 6,
-                "date": "2025-12-04",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-05",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-06",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-30"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-12-07",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-08",
-                "level": "NONE"
-              },
-              {
-                "count": 2,
-                "date": "2025-12-09",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 3,
-                "date": "2025-12-10",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 5,
-                "date": "2025-12-11",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-13",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-12-07"
-          },
           {
             "days": [
               {
@@ -7903,7 +7899,7 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 1,
                 "date": "2026-01-13",
                 "level": "FIRST_QUARTILE"
               },
@@ -7993,9 +7989,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-01-29",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 8,
@@ -8018,9 +8014,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-02",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8033,14 +8029,14 @@
                 "level": "NONE"
               },
               {
-                "count": 9,
+                "count": 8,
                 "date": "2026-02-05",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-06",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8068,14 +8064,14 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 5,
+                "count": 0,
                 "date": "2026-02-11",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-12",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 1,
@@ -8098,19 +8094,19 @@
                 "level": "NONE"
               },
               {
-                "count": 8,
+                "count": 3,
                 "date": "2026-02-16",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-02-17",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-02-18",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 2,
@@ -8138,12 +8134,12 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-02-23",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 2,
                 "date": "2026-02-24",
                 "level": "FIRST_QUARTILE"
               },
@@ -8153,9 +8149,9 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-02-26",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8178,9 +8174,9 @@
                 "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 0,
                 "date": "2026-03-02",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 3,
@@ -8193,12 +8189,12 @@
                 "level": "NONE"
               },
               {
-                "count": 10,
+                "count": 8,
                 "date": "2026-03-05",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 2,
                 "date": "2026-03-06",
                 "level": "FIRST_QUARTILE"
               },
@@ -8218,9 +8214,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-03-09",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8238,7 +8234,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 1,
                 "date": "2026-03-13",
                 "level": "FIRST_QUARTILE"
               },
@@ -8268,7 +8264,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 2,
                 "date": "2026-03-18",
                 "level": "FIRST_QUARTILE"
               },
@@ -8278,9 +8274,9 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-03-20",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8308,19 +8304,19 @@
                 "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 0,
                 "date": "2026-03-25",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 12,
+                "count": 2,
                 "date": "2026-03-26",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-03-27",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8338,14 +8334,14 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-03-30",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-03-31",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8383,12 +8379,12 @@
                 "level": "NONE"
               },
               {
-                "count": 5,
+                "count": 2,
                 "date": "2026-04-07",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 5,
+                "count": 3,
                 "date": "2026-04-08",
                 "level": "FIRST_QUARTILE"
               },
@@ -8418,12 +8414,12 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 4,
+                "count": 0,
                 "date": "2026-04-13",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 12,
+                "count": 11,
                 "date": "2026-04-14",
                 "level": "FIRST_QUARTILE"
               },
@@ -8438,9 +8434,9 @@
                 "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 0,
                 "date": "2026-04-17",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8458,24 +8454,24 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 0,
                 "date": "2026-04-20",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-04-21",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 1,
                 "date": "2026-04-22",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-04-23",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8498,9 +8494,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-04-27",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8508,7 +8504,7 @@
                 "level": "NONE"
               },
               {
-                "count": 14,
+                "count": 13,
                 "date": "2026-04-29",
                 "level": "FIRST_QUARTILE"
               },
@@ -8543,19 +8539,19 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-05",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-06",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-07",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 1,
@@ -8583,24 +8579,24 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-12",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-13",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-14",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-15",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8618,14 +8614,14 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-18",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 6,
+                "count": 0,
                 "date": "2026-05-19",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8633,9 +8629,9 @@
                 "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-21",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -8668,14 +8664,14 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-27",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
-                "count": 2,
+                "count": 0,
                 "date": "2026-05-28",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -9180,7 +9176,7 @@
               {
                 "count": 27,
                 "date": "2026-08-24",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 0,
@@ -9235,7 +9231,7 @@
               {
                 "count": 19,
                 "date": "2026-09-03",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 3,
@@ -9270,7 +9266,7 @@
               {
                 "count": 18,
                 "date": "2026-09-09",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 1,
@@ -9280,7 +9276,7 @@
               {
                 "count": 21,
                 "date": "2026-09-11",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 14,
@@ -9300,7 +9296,7 @@
               {
                 "count": 17,
                 "date": "2026-09-14",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 2,
@@ -9335,7 +9331,7 @@
               {
                 "count": 18,
                 "date": "2026-09-20",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 0,
@@ -9345,17 +9341,17 @@
               {
                 "count": 60,
                 "date": "2026-09-22",
-                "level": "FOURTH_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 52,
                 "date": "2026-09-23",
-                "level": "FOURTH_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 28,
                 "date": "2026-09-24",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 5,
@@ -9380,7 +9376,7 @@
               {
                 "count": 21,
                 "date": "2026-09-28",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 4,
@@ -9395,7 +9391,7 @@
               {
                 "count": 19,
                 "date": "2026-10-01",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 2,
@@ -9483,9 +9479,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 0,
+                "count": 1,
                 "date": "2026-10-17",
-                "level": "NONE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-11"
@@ -9505,7 +9501,7 @@
               {
                 "count": 62,
                 "date": "2026-10-20",
-                "level": "FOURTH_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 0,
@@ -9533,12 +9529,12 @@
           {
             "days": [
               {
-                "count": 4,
+                "count": 5,
                 "date": "2026-10-25",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 6,
+                "count": 7,
                 "date": "2026-10-26",
                 "level": "FIRST_QUARTILE"
               },
@@ -9583,21 +9579,266 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 6,
                 "date": "2026-11-03",
                 "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 2,
+                "date": "2026-11-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 17,
+                "date": "2026-11-05",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 2,
+                "date": "2026-11-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 0,
+                "date": "2026-11-07",
+                "level": "NONE"
               }
             ],
             "firstDay": "2026-11-01"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-08",
+                "level": "NONE"
+              },
+              {
+                "count": 15,
+                "date": "2026-11-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 34,
+                "date": "2026-11-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 78,
+                "date": "2026-11-11",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 6,
+                "date": "2026-11-12",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 77,
+                "date": "2026-11-13",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 19,
+                "date": "2026-11-14",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-08"
+          },
+          {
+            "days": [
+              {
+                "count": 0,
+                "date": "2026-11-15",
+                "level": "NONE"
+              },
+              {
+                "count": 3,
+                "date": "2026-11-16",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 7,
+                "date": "2026-11-17",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 16,
+                "date": "2026-11-18",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-11-19",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 43,
+                "date": "2026-11-20",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 59,
+                "date": "2026-11-21",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-15"
+          },
+          {
+            "days": [
+              {
+                "count": 43,
+                "date": "2026-11-22",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 38,
+                "date": "2026-11-23",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 29,
+                "date": "2026-11-24",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 32,
+                "date": "2026-11-25",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 6,
+                "date": "2026-11-26",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 63,
+                "date": "2026-11-27",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 50,
+                "date": "2026-11-28",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-22"
+          },
+          {
+            "days": [
+              {
+                "count": 26,
+                "date": "2026-11-29",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 35,
+                "date": "2026-11-30",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 7,
+                "date": "2026-12-01",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 27,
+                "date": "2026-12-02",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 5,
+                "date": "2026-12-03",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 1,
+                "date": "2026-12-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 38,
+                "date": "2026-12-05",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-29"
+          },
+          {
+            "days": [
+              {
+                "count": 67,
+                "date": "2026-12-06",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 80,
+                "date": "2026-12-07",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 17,
+                "date": "2026-12-08",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 3,
+                "date": "2026-12-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 37,
+                "date": "2026-12-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 106,
+                "date": "2026-12-11",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 92,
+                "date": "2026-12-12",
+                "level": "SECOND_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-06"
+          },
+          {
+            "days": [
+              {
+                "count": 152,
+                "date": "2026-12-13",
+                "level": "THIRD_QUARTILE"
+              },
+              {
+                "count": 162,
+                "date": "2026-12-14",
+                "level": "THIRD_QUARTILE"
+              },
+              {
+                "count": 244,
+                "date": "2026-12-15",
+                "level": "FOURTH_QUARTILE"
+              },
+              {
+                "count": 65,
+                "date": "2026-12-16",
+                "level": "SECOND_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-13"
           }
         ]
       },
       "createdAt": "2024-05-19T06:04:51Z",
-      "followers": 17,
-      "following": 15,
+      "followers": 16,
+      "following": 17,
       "languages": [
         {
-          "bytes": 1737755,
+          "bytes": 1914023,
           "name": "TypeScript"
         },
         {
@@ -9621,7 +9862,7 @@
           "name": "Jupyter Notebook"
         },
         {
-          "bytes": 62120,
+          "bytes": 77826,
           "name": "HTML"
         },
         {
@@ -9633,7 +9874,7 @@
           "name": "TeX"
         },
         {
-          "bytes": 9219,
+          "bytes": 10060,
           "name": "Ruby"
         },
         {
@@ -9698,12 +9939,28 @@
       ],
       "pinned": [
         {
-          "description": "Real time intelligence for Hotels. In development. TAMID at Northeastern Tech Consulting track Fall 2025",
-          "language": "Python",
-          "name": "Foresight",
-          "nameWithOwner": "TamidNu/Foresight",
-          "stars": 4,
-          "url": "https://github.com/TamidNu/Foresight"
+          "description": "Your OpenClaw agents, orchestrated.",
+          "language": "TypeScript",
+          "name": "clawtrate",
+          "nameWithOwner": "sidebandstudio/clawtrate",
+          "stars": 39,
+          "url": "https://github.com/sidebandstudio/clawtrate"
+        },
+        {
+          "description": "CI-based autograder, Q&A and CourseOps platform",
+          "language": "TypeScript",
+          "name": "platform",
+          "nameWithOwner": "pawtograder/platform",
+          "stars": 22,
+          "url": "https://github.com/pawtograder/platform"
+        },
+        {
+          "description": "Blue Hill Observatory Repo",
+          "language": "TypeScript",
+          "name": "bho",
+          "nameWithOwner": "Code-4-Community/bho",
+          "stars": 2,
+          "url": "https://github.com/Code-4-Community/bho"
         },
         {
           "description": "A tech collaborative interview preparation tool made using python, WebSockets, AWS and React. Pair-program interview problems in one Yjs-synced editor, judged against hidden tests in gVisor sandboxes.",
@@ -9714,14 +9971,6 @@
           "url": "https://github.com/naman0r/tandemcode"
         },
         {
-          "description": "Mental Health and productivity web app integrated with a Google Chrome Extension. Deployed. ",
-          "language": "JavaScript",
-          "name": "MindfulMomentum",
-          "nameWithOwner": "naman0r/MindfulMomentum",
-          "stars": 2,
-          "url": "https://github.com/naman0r/MindfulMomentum"
-        },
-        {
           "description": "Portfolio Website that houses all of my cool cs stuff",
           "language": "TypeScript",
           "name": "namanrusia.dev",
@@ -9730,23 +9979,15 @@
           "url": "https://github.com/naman0r/namanrusia.dev"
         },
         {
-          "description": "memory for my AI systems; integration with obsedian",
+          "description": "Real time intelligence for Hotels. In development. TAMID at Northeastern Tech Consulting track Fall 2025",
           "language": "Python",
-          "name": "open-brain-mcp",
-          "nameWithOwner": "naman0r/open-brain-mcp",
-          "stars": 0,
-          "url": "https://github.com/naman0r/open-brain-mcp"
-        },
-        {
-          "description": "local, nextjs dev dashboard",
-          "language": "TypeScript",
-          "name": "dockmaster",
-          "nameWithOwner": "naman0r/dockmaster",
-          "stars": 1,
-          "url": "https://github.com/naman0r/dockmaster"
+          "name": "Foresight",
+          "nameWithOwner": "TamidNu/Foresight",
+          "stars": 3,
+          "url": "https://github.com/TamidNu/Foresight"
         }
       ],
-      "publicRepos": 51,
+      "publicRepos": 55,
       "stars": 9,
       "twitter": "namanrusia1",
       "url": "https://github.com/naman0r"
@@ -9757,248 +9998,8 @@
       "blog": "https://aliyounes.dev",
       "company": "@aws",
       "contributions": {
-        "total": 5033,
+        "total": 12166,
         "weeks": [
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-04",
-                "level": "NONE"
-              },
-              {
-                "count": 3,
-                "date": "2025-11-05",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-06",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-07",
-                "level": "NONE"
-              },
-              {
-                "count": 5,
-                "date": "2025-11-08",
-                "level": "FIRST_QUARTILE"
-              }
-            ],
-            "firstDay": "2025-11-02"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-13",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-14",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-15",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-09"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-16",
-                "level": "NONE"
-              },
-              {
-                "count": 5,
-                "date": "2025-11-17",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-18",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-19",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-20",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-21",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-22",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-11-16"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-23",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-24",
-                "level": "NONE"
-              },
-              {
-                "count": 2,
-                "date": "2025-11-25",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 4,
-                "date": "2025-11-26",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-27",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-11-28",
-                "level": "NONE"
-              },
-              {
-                "count": 1,
-                "date": "2025-11-29",
-                "level": "FIRST_QUARTILE"
-              }
-            ],
-            "firstDay": "2025-11-23"
-          },
-          {
-            "days": [
-              {
-                "count": 0,
-                "date": "2025-11-30",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-01",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-02",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-03",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-04",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-05",
-                "level": "NONE"
-              },
-              {
-                "count": 5,
-                "date": "2025-12-06",
-                "level": "FIRST_QUARTILE"
-              }
-            ],
-            "firstDay": "2025-11-30"
-          },
-          {
-            "days": [
-              {
-                "count": 1,
-                "date": "2025-12-07",
-                "level": "FIRST_QUARTILE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-08",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-09",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-10",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-11",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-12",
-                "level": "NONE"
-              },
-              {
-                "count": 0,
-                "date": "2025-12-13",
-                "level": "NONE"
-              }
-            ],
-            "firstDay": "2025-12-07"
-          },
           {
             "days": [
               {
@@ -10062,7 +10063,7 @@
                 "level": "NONE"
               },
               {
-                "count": 15,
+                "count": 7,
                 "date": "2025-12-25",
                 "level": "FIRST_QUARTILE"
               },
@@ -10162,9 +10163,9 @@
           {
             "days": [
               {
-                "count": 7,
+                "count": 0,
                 "date": "2026-01-11",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -10172,9 +10173,9 @@
                 "level": "NONE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-01-13",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -10587,9 +10588,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-03-27",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 3,
@@ -10607,7 +10608,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 8,
+                "count": 7,
                 "date": "2026-03-30",
                 "level": "FIRST_QUARTILE"
               },
@@ -10627,7 +10628,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 65,
+                "count": 63,
                 "date": "2026-04-03",
                 "level": "FIRST_QUARTILE"
               },
@@ -10647,7 +10648,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 9,
+                "count": 8,
                 "date": "2026-04-06",
                 "level": "FIRST_QUARTILE"
               },
@@ -10662,7 +10663,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 2,
+                "count": 1,
                 "date": "2026-04-09",
                 "level": "FIRST_QUARTILE"
               },
@@ -10687,9 +10688,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-04-13",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 1,
@@ -10767,7 +10768,7 @@
                 "level": "NONE"
               },
               {
-                "count": 9,
+                "count": 8,
                 "date": "2026-04-27",
                 "level": "FIRST_QUARTILE"
               },
@@ -10817,14 +10818,14 @@
                 "level": "NONE"
               },
               {
-                "count": 4,
+                "count": 3,
                 "date": "2026-05-06",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 1,
+                "count": 0,
                 "date": "2026-05-07",
-                "level": "FIRST_QUARTILE"
+                "level": "NONE"
               },
               {
                 "count": 0,
@@ -10892,7 +10893,7 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 2,
                 "date": "2026-05-19",
                 "level": "FIRST_QUARTILE"
               },
@@ -10902,7 +10903,7 @@
                 "level": "NONE"
               },
               {
-                "count": 7,
+                "count": 5,
                 "date": "2026-05-21",
                 "level": "FIRST_QUARTILE"
               },
@@ -11287,7 +11288,7 @@
                 "level": "NONE"
               },
               {
-                "count": 3,
+                "count": 2,
                 "date": "2026-07-27",
                 "level": "FIRST_QUARTILE"
               },
@@ -11582,12 +11583,12 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 16,
+                "count": 14,
                 "date": "2026-09-17",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 20,
+                "count": 17,
                 "date": "2026-09-18",
                 "level": "FIRST_QUARTILE"
               },
@@ -11612,7 +11613,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 44,
+                "count": 41,
                 "date": "2026-09-22",
                 "level": "FIRST_QUARTILE"
               },
@@ -11629,7 +11630,7 @@
               {
                 "count": 90,
                 "date": "2026-09-25",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 13,
@@ -11652,9 +11653,9 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 84,
+                "count": 82,
                 "date": "2026-09-29",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 36,
@@ -11672,7 +11673,7 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 3,
+                "count": 1,
                 "date": "2026-10-03",
                 "level": "FIRST_QUARTILE"
               }
@@ -11692,14 +11693,14 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 198,
+                "count": 192,
                 "date": "2026-10-06",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 89,
                 "date": "2026-10-07",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 7,
@@ -11707,14 +11708,14 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 165,
+                "count": 162,
                 "date": "2026-10-09",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 87,
                 "date": "2026-10-10",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-04"
@@ -11722,24 +11723,24 @@
           {
             "days": [
               {
-                "count": 142,
+                "count": 143,
                 "date": "2026-10-11",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 401,
                 "date": "2026-10-12",
-                "level": "FOURTH_QUARTILE"
-              },
-              {
-                "count": 210,
-                "date": "2026-10-13",
                 "level": "THIRD_QUARTILE"
               },
               {
-                "count": 91,
-                "date": "2026-10-14",
+                "count": 209,
+                "date": "2026-10-13",
                 "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 88,
+                "date": "2026-10-14",
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 63,
@@ -11749,12 +11750,12 @@
               {
                 "count": 133,
                 "date": "2026-10-16",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 145,
                 "date": "2026-10-17",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-11"
@@ -11769,27 +11770,27 @@
               {
                 "count": 261,
                 "date": "2026-10-19",
-                "level": "FOURTH_QUARTILE"
-              },
-              {
-                "count": 111,
-                "date": "2026-10-20",
                 "level": "SECOND_QUARTILE"
               },
               {
-                "count": 220,
+                "count": 109,
+                "date": "2026-10-20",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 217,
                 "date": "2026-10-21",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 92,
+                "date": "2026-10-22",
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 96,
-                "date": "2026-10-22",
-                "level": "SECOND_QUARTILE"
-              },
-              {
-                "count": 101,
                 "date": "2026-10-23",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 3,
@@ -11807,14 +11808,14 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 133,
+                "count": 135,
                 "date": "2026-10-26",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               },
               {
                 "count": 205,
                 "date": "2026-10-27",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 59,
@@ -11824,17 +11825,17 @@
               {
                 "count": 294,
                 "date": "2026-10-29",
-                "level": "FOURTH_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
                 "count": 162,
                 "date": "2026-10-30",
-                "level": "THIRD_QUARTILE"
+                "level": "SECOND_QUARTILE"
               },
               {
-                "count": 109,
+                "count": 124,
                 "date": "2026-10-31",
-                "level": "SECOND_QUARTILE"
+                "level": "FIRST_QUARTILE"
               }
             ],
             "firstDay": "2026-10-25"
@@ -11847,51 +11848,304 @@
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 47,
+                "count": 46,
                 "date": "2026-11-02",
                 "level": "FIRST_QUARTILE"
               },
               {
-                "count": 36,
+                "count": 59,
                 "date": "2026-11-03",
                 "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 18,
+                "date": "2026-11-04",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 12,
+                "date": "2026-11-05",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 134,
+                "date": "2026-11-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 342,
+                "date": "2026-11-07",
+                "level": "THIRD_QUARTILE"
               }
             ],
             "firstDay": "2026-11-01"
+          },
+          {
+            "days": [
+              {
+                "count": 453,
+                "date": "2026-11-08",
+                "level": "THIRD_QUARTILE"
+              },
+              {
+                "count": 180,
+                "date": "2026-11-09",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 41,
+                "date": "2026-11-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 20,
+                "date": "2026-11-11",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 25,
+                "date": "2026-11-12",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 43,
+                "date": "2026-11-13",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 39,
+                "date": "2026-11-14",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-08"
+          },
+          {
+            "days": [
+              {
+                "count": 48,
+                "date": "2026-11-15",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 203,
+                "date": "2026-11-16",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 643,
+                "date": "2026-11-17",
+                "level": "FOURTH_QUARTILE"
+              },
+              {
+                "count": 232,
+                "date": "2026-11-18",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 105,
+                "date": "2026-11-19",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 87,
+                "date": "2026-11-20",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 79,
+                "date": "2026-11-21",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-15"
+          },
+          {
+            "days": [
+              {
+                "count": 118,
+                "date": "2026-11-22",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 146,
+                "date": "2026-11-23",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 141,
+                "date": "2026-11-24",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 219,
+                "date": "2026-11-25",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 207,
+                "date": "2026-11-26",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 260,
+                "date": "2026-11-27",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 424,
+                "date": "2026-11-28",
+                "level": "THIRD_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-22"
+          },
+          {
+            "days": [
+              {
+                "count": 204,
+                "date": "2026-11-29",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 205,
+                "date": "2026-11-30",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 176,
+                "date": "2026-12-01",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 130,
+                "date": "2026-12-02",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 196,
+                "date": "2026-12-03",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 336,
+                "date": "2026-12-04",
+                "level": "THIRD_QUARTILE"
+              },
+              {
+                "count": 238,
+                "date": "2026-12-05",
+                "level": "SECOND_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-11-29"
+          },
+          {
+            "days": [
+              {
+                "count": 94,
+                "date": "2026-12-06",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 93,
+                "date": "2026-12-07",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 67,
+                "date": "2026-12-08",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 69,
+                "date": "2026-12-09",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 74,
+                "date": "2026-12-10",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 207,
+                "date": "2026-12-11",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 234,
+                "date": "2026-12-12",
+                "level": "SECOND_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-06"
+          },
+          {
+            "days": [
+              {
+                "count": 239,
+                "date": "2026-12-13",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 80,
+                "date": "2026-12-14",
+                "level": "FIRST_QUARTILE"
+              },
+              {
+                "count": 173,
+                "date": "2026-12-15",
+                "level": "SECOND_QUARTILE"
+              },
+              {
+                "count": 154,
+                "date": "2026-12-16",
+                "level": "FIRST_QUARTILE"
+              }
+            ],
+            "firstDay": "2026-12-13"
           }
         ]
       },
       "createdAt": "2024-02-06T04:56:50Z",
-      "followers": 39,
-      "following": 15,
+      "followers": 41,
+      "following": 16,
       "languages": [
         {
-          "bytes": 4443685,
-          "name": "JavaScript"
-        },
-        {
-          "bytes": 4078062,
+          "bytes": 5915191,
           "name": "Python"
         },
         {
-          "bytes": 2607828,
+          "bytes": 5768123,
+          "name": "JavaScript"
+        },
+        {
+          "bytes": 2670178,
           "name": "HTML"
         },
         {
-          "bytes": 401901,
+          "bytes": 763992,
           "name": "TypeScript"
         },
         {
-          "bytes": 238039,
-          "name": "C++"
-        },
-        {
-          "bytes": 221536,
+          "bytes": 275001,
           "name": "CSS"
         },
         {
-          "bytes": 39708,
+          "bytes": 253726,
+          "name": "C++"
+        },
+        {
+          "bytes": 136087,
+          "name": "Shell"
+        },
+        {
+          "bytes": 64439,
           "name": "Astro"
+        },
+        {
+          "bytes": 36114,
+          "name": "Jupyter Notebook"
         },
         {
           "bytes": 24779,
@@ -11902,20 +12156,24 @@
           "name": "PowerShell"
         },
         {
+          "bytes": 16589,
+          "name": "Rust"
+        },
+        {
           "bytes": 13475,
           "name": "Jinja"
         },
         {
-          "bytes": 9499,
-          "name": "Shell"
-        },
-        {
-          "bytes": 6907,
+          "bytes": 8383,
           "name": "Makefile"
         },
         {
           "bytes": 6076,
           "name": "Lua"
+        },
+        {
+          "bytes": 5232,
+          "name": "Dockerfile"
         },
         {
           "bytes": 388,
@@ -11939,7 +12197,7 @@
           "language": "Rust",
           "name": "EternalMonitor",
           "nameWithOwner": "sidebandstudio/EternalMonitor",
-          "stars": 191,
+          "stars": 216,
           "url": "https://github.com/sidebandstudio/EternalMonitor"
         },
         {
@@ -11947,44 +12205,36 @@
           "language": "Python",
           "name": "Eternal-Rich-Presence",
           "nameWithOwner": "sidebandstudio/Eternal-Rich-Presence",
-          "stars": 24,
+          "stars": 21,
           "url": "https://github.com/sidebandstudio/Eternal-Rich-Presence"
         },
         {
-          "description": "Run one PyTorch training job across NVIDIA and AMD GPUs at once: native NCCL/RCCL per vendor, joined by a CPU bridge.",
-          "language": "Python",
-          "name": "gpubridge",
-          "nameWithOwner": "sidebandstudio/gpubridge",
-          "stars": 0,
-          "url": "https://github.com/sidebandstudio/gpubridge"
-        },
-        {
-          "description": null,
+          "description": "The best way to control Claude Code, Codex and more from any computer or phone",
           "language": "TypeScript",
           "name": "t3code",
           "nameWithOwner": "pingdotgg/t3code",
-          "stars": 44401,
+          "stars": 103114,
           "url": "https://github.com/pingdotgg/t3code"
-        },
-        {
-          "description": "Fitness app for iOS and web: SwiftUI client, Node.js API and a Gemini coach.",
-          "language": "Swift",
-          "name": "Exerly-Fitness",
-          "nameWithOwner": "sidebandstudio/Exerly-Fitness",
-          "stars": 0,
-          "url": "https://github.com/sidebandstudio/Exerly-Fitness"
         },
         {
           "description": "A configurable fleet of machines and AI coding accounts that works like a small dev team: a coordinator agent hands builds and reviews across Claude and Codex, fails over when usage runs out, pages the owner only when blocked, and syncs skills and secrets.",
           "language": "Python",
           "name": "aldos-agentic-workflow",
           "nameWithOwner": "whoisaldo/aldos-agentic-workflow",
-          "stars": 0,
+          "stars": 1,
           "url": "https://github.com/whoisaldo/aldos-agentic-workflow"
+        },
+        {
+          "description": "Your OpenClaw agents, orchestrated.",
+          "language": "TypeScript",
+          "name": "clawtrate",
+          "nameWithOwner": "sidebandstudio/clawtrate",
+          "stars": 39,
+          "url": "https://github.com/sidebandstudio/clawtrate"
         }
       ],
-      "publicRepos": 31,
-      "stars": 3,
+      "publicRepos": 36,
+      "stars": 5,
       "twitter": null,
       "url": "https://github.com/whoisaldo"
     }

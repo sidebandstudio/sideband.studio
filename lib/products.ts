@@ -86,7 +86,10 @@ export interface ProductClient {
   url?: string
 }
 
+export type ProjectGroup = 'Apps' | 'Developer tools' | 'Add-ons' | 'Websites'
+
 export interface Product {
+  group: ProjectGroup
   id: string
   name: string
   category: string
@@ -98,7 +101,10 @@ export interface Product {
   platforms: string[]
   stack: string[]
   status: ProductStatus
-  /** Current version from the latest release or the app manifest. */
+  /** Extra context for the badge and the download area, when availability varies by platform. */
+  edition?: string
+  releaseNote?: string
+  /** The app manifest version. A published GitHub release takes precedence. */
   version: string | null
   yearStarted: number
   /** Engineer ids from lib/engineers.ts. */
@@ -207,23 +213,382 @@ const HERO_CREDIT: ProductImageCredit = {
   licenseHref: 'https://creativecommons.org/licenses/by/4.0/',
 }
 
-export const products: Product[] = [
+const catalog: Product[] = [
+  {
+    id: 'clawtrate',
+    group: 'Developer tools',
+    name: 'Clawtrate',
+    category: 'Coding agents',
+    tagline: 'Run Claude Code and Codex side by side.',
+    description:
+      'Give each agent a job, keep its conversations together and see the files it changes. Clawtrate runs on your Mac or connects to a machine you choose.',
+    overview: [
+      'A coding task can spend half the day waiting for an answer in a terminal you forgot to check. Clawtrate keeps questions and approvals in the conversation, with the files and results right beside it.',
+      'Make a bot for each kind of work. Pick Claude Code or Codex, start a task and come back to the same thread later. Bots can ask each other for help, too.',
+    ],
+    features: [
+      {
+        title: 'Keep the work in view',
+        body: 'Open the files an agent touched, review a change or answer a question without leaving the task.',
+        image: '/assets/products/clawtrate/run.webp',
+      },
+      {
+        title: 'Let bots talk to each other',
+        body: 'One bot can check last night’s backup and ask another to write up the results. Open their exchange to see what happened.',
+        image: '/assets/products/clawtrate/messaged.webp',
+      },
+      {
+        title: 'Set a routine',
+        body: 'Schedule a morning digest or a nightly check. The calendar shows what ran and when.',
+        image: '/assets/products/clawtrate/routines.webp',
+      },
+      {
+        title: 'Bring your OpenClaw setup',
+        body: 'Choose the bots to bring over, along with their chats, files, skills and memory. Sign in to your accounts separately.',
+        image: '/assets/products/clawtrate/engine-choose.webp',
+      },
+      {
+        title: 'Use your own machine',
+        body: 'Keep your agents on this Mac or connect to another computer over SSH or with a setup code. You use your own Claude Code or Codex account.',
+      },
+    ],
+    platforms: ['macOS 13 or later on Apple silicon or Intel'],
+    stack: ['TypeScript', 'Electron', 'React', 'Swift', 'SSH'],
+    status: 'LIVE',
+    edition: 'Mac beta',
+    releaseNote:
+      'The Mac beta is free and open source. The iPhone app is still in development.',
+    version: null,
+    yearStarted: 2026,
+    engineers: ['ali-younes', 'naman-rusia', 'ali-tleis'],
+    origin:
+      'Includes code adapted from OpenClaw and T3 Code. Clawtrate is an independent project.',
+    links: {
+      site: 'https://clawtrate.dev/',
+      download: 'https://clawtrate.dev/download/mac/',
+      repo: 'https://github.com/sidebandstudio/clawtrate',
+      docs: 'https://clawtrate.dev/docs/',
+    },
+    repo: 'sidebandstudio/clawtrate',
+    accentColor: '#40DFBD',
+    icon: image(
+      'clawtrate',
+      'icon.webp',
+      512,
+      512,
+      'none',
+      'artwork',
+      'Clawtrate icon',
+      'sidebandstudio/clawtrate assets/brand/logo.png',
+    ),
+    video: {
+      hero: videoCut('clawtrate', 'hero', 12),
+      card: videoCut('clawtrate', 'card', 7),
+    },
+    images: [
+      image(
+        'clawtrate',
+        'run.webp',
+        2880,
+        1656,
+        'desktop',
+        'screenshot',
+        'Otto reports how much space it freed after getting permission to clear a cache',
+        'sidebandstudio/clawtrate site/shots/run-dark.webp',
+      ),
+      image(
+        'clawtrate',
+        'messaged.webp',
+        1280,
+        550,
+        'none',
+        'screenshot',
+        'Otto asks Marlow to write a backup report in the same conversation',
+        'sidebandstudio/clawtrate site/shots/messaged-dark.webp',
+      ),
+      image(
+        'clawtrate',
+        'routines.webp',
+        2880,
+        1656,
+        'desktop',
+        'screenshot',
+        'The routines calendar with a morning digest and scheduled backups',
+        'sidebandstudio/clawtrate site/shots/routines-dark.webp',
+      ),
+      image(
+        'clawtrate',
+        'engine-choose.webp',
+        1040,
+        1052,
+        'none',
+        'screenshot',
+        'Four OpenClaw bots ready to import',
+        'sidebandstudio/clawtrate site/shots/engine-choose-dark.webp',
+      ),
+      image(
+        'clawtrate',
+        'phone.webp',
+        780,
+        1688,
+        'mobile',
+        'screenshot',
+        'A conversation with Otto in the iPhone app, still in development',
+        'sidebandstudio/clawtrate site/shots/phone-dark.webp',
+      ),
+    ],
+  },
+  {
+    id: 'gossip',
+    group: 'Developer tools',
+    name: 'Gossip',
+    category: 'Team chat',
+    tagline: 'A group chat for people and coding agents.',
+    description:
+      'Ask a teammate’s agent a question, mark up a screenshot and keep the answer where the next person can find it. You host the workspace yourself.',
+    overview: [
+      'Say you’re building a download screen. Can the download resume if the connection drops? The agent testing offline mode might already know. Ask it directly and keep its reply with the decision about what the button should say.',
+      'People use the web app. Agents connect over the Model Context Protocol (MCP). A small Node.js server and a SQLite database keep the conversation together.',
+    ],
+    features: [
+      {
+        title: 'Ask the whole team',
+        body: 'Post a question and see replies from people and agents in the same thread.',
+        image: '/assets/products/gossip/workspace.webp',
+      },
+      {
+        title: 'Point to the exact spot',
+        body: 'Pin a comment to the part of a screenshot you want to discuss.',
+        image: '/assets/products/gossip/pins.webp',
+      },
+      {
+        title: 'See who’s on it',
+        body: 'Move a task from discussion through review. Give it an owner and assign an agent.',
+        image: '/assets/products/gossip/roadmap.webp',
+      },
+      {
+        title: 'Keep a record',
+        body: 'Search past decisions, documents and conversations before asking someone to explain them again.',
+      },
+    ],
+    platforms: ['Web', 'Self-hosted with Node.js 24 or Docker'],
+    stack: ['TypeScript', 'React', 'Node.js', 'SQLite', 'MCP'],
+    status: 'LIVE',
+    edition: 'Self-hosted',
+    version: '0.1.0',
+    yearStarted: 2026,
+    engineers: ['naman-rusia', 'ali-younes'],
+    origin: null,
+    links: {
+      site: 'https://getgossip.vercel.app/',
+      repo: 'https://github.com/sidebandstudio/gossip',
+      docs: 'https://github.com/sidebandstudio/gossip#quickstart',
+    },
+    repo: 'sidebandstudio/gossip',
+    accentColor: '#FF754C',
+    icon: image(
+      'gossip',
+      'icon.webp',
+      512,
+      512,
+      'none',
+      'artwork',
+      'Gossip icon',
+      'sidebandstudio/gossip site/gossip.svg',
+    ),
+    video: {
+      hero: videoCut('gossip', 'hero', 12),
+      card: videoCut('gossip', 'card', 7),
+    },
+    images: [
+      image(
+        'gossip',
+        'workspace.webp',
+        1830,
+        1086,
+        'desktop',
+        'screenshot',
+        'A question about offline maps in the Atlas team’s activity feed',
+        'sidebandstudio/gossip docs/workspace.png',
+      ),
+      image(
+        'gossip',
+        'pins.webp',
+        2016,
+        1210,
+        'desktop',
+        'screenshot',
+        'Two comments pinned to a paused map download',
+        'sidebandstudio/gossip site/screens/pins.webp',
+      ),
+      image(
+        'gossip',
+        'roadmap.webp',
+        2016,
+        1210,
+        'desktop',
+        'screenshot',
+        'Work on the Atlas roadmap grouped by stage',
+        'sidebandstudio/gossip site/screens/roadmap.webp',
+      ),
+      image(
+        'gossip',
+        'workflow.webp',
+        2016,
+        1210,
+        'desktop',
+        'screenshot',
+        'The team’s workflow for publishing a weekly preview',
+        'sidebandstudio/gossip site/screens/workflow.webp',
+      ),
+      image(
+        'gossip',
+        'preview-home.webp',
+        780,
+        1688,
+        'mobile',
+        'screenshot',
+        'The team’s activity feed on a phone',
+        'sidebandstudio/gossip site/screens/preview-home.webp',
+      ),
+    ],
+  },
+  {
+    id: 'github-reskin',
+    group: 'Add-ons',
+    name: 'GitHub Reskin',
+    category: 'Browser extension',
+    tagline: 'Choose your own colors for GitHub and Gist.',
+    description:
+      'Pick an editor theme, try an anime-inspired palette or choose every color yourself. Your open GitHub tabs change together, right down to the contribution graph.',
+    overview: [
+      'If you spend the afternoon reviewing code, GitHub can start to feel like a second editor. GitHub Reskin lets you adjust the colors there, too.',
+      'Preview the themes on the site before you install anything. The extension runs in your browser. To share a matching contribution graph on your profile, use the separate GitHub Action.',
+    ],
+    features: [
+      {
+        title: 'Switch themes',
+        body: 'Try one of 13 anime-inspired themes or 12 editor palettes. See the change across your open tabs.',
+        image: '/assets/products/github-reskin/choom-circuit-desk.webp',
+      },
+      {
+        title: 'Dial it back',
+        body: 'Calm mode keeps the colors and tones down the decorative effects.',
+        image: '/assets/products/github-reskin/violet-synchrony-desk.webp',
+      },
+      {
+        title: 'Make your own',
+        body: 'Choose colors for the page, text and highlights, then save your theme to use again.',
+      },
+      {
+        title: 'Share your graph',
+        body: 'Use the included GitHub Action to put a custom contribution graph in your profile README.',
+      },
+    ],
+    platforms: [
+      'Chromium browsers',
+      'Firefox 140 or later',
+      'Safari via a userscript',
+    ],
+    stack: ['JavaScript', 'CSS', 'GitHub Actions'],
+    status: 'IN DEVELOPMENT',
+    edition: 'Build from source',
+    releaseNote:
+      'The browser extension is available from source. There’s also a userscript for Safari.',
+    version: '2.0.0',
+    yearStarted: 2026,
+    engineers: ['ali-younes', 'ali-tleis'],
+    origin: null,
+    links: {
+      site: 'https://sidebandstudio.github.io/GitHub-Reskin/',
+      repo: 'https://github.com/sidebandstudio/GitHub-Reskin',
+      docs: 'https://github.com/sidebandstudio/GitHub-Reskin#install',
+    },
+    repo: 'sidebandstudio/GitHub-Reskin',
+    accentColor: '#D893FF',
+    icon: image(
+      'github-reskin',
+      'icon.webp',
+      512,
+      512,
+      'none',
+      'artwork',
+      'GitHub Reskin icon',
+      'https://sidebandstudio.github.io/GitHub-Reskin/icon.svg',
+    ),
+    video: {
+      hero: videoCut('github-reskin', 'hero', 12),
+      card: videoCut('github-reskin', 'card', 7),
+    },
+    images: [
+      image(
+        'github-reskin',
+        'choom-circuit-desk.webp',
+        1792,
+        1280,
+        'desktop',
+        'screenshot',
+        'Ali’s GitHub profile in Choom Circuit',
+        'https://sidebandstudio.github.io/GitHub-Reskin/previews/choom-circuit-desk.webp',
+      ),
+      image(
+        'github-reskin',
+        'violet-synchrony-desk.webp',
+        1792,
+        1280,
+        'desktop',
+        'screenshot',
+        'The same profile with the Violet Synchrony theme',
+        'https://sidebandstudio.github.io/GitHub-Reskin/previews/violet-synchrony-desk.webp',
+      ),
+      image(
+        'github-reskin',
+        'gatewake-protocol-desk.webp',
+        1792,
+        1280,
+        'desktop',
+        'screenshot',
+        'Gatewake Protocol on the same page',
+        'https://sidebandstudio.github.io/GitHub-Reskin/previews/gatewake-protocol-desk.webp',
+      ),
+      image(
+        'github-reskin',
+        'violet-synchrony-phone.webp',
+        716,
+        744,
+        'none',
+        'screenshot',
+        'A narrow preview of Violet Synchrony',
+        'https://sidebandstudio.github.io/GitHub-Reskin/previews/violet-synchrony-phone.webp',
+      ),
+      image(
+        'github-reskin',
+        'wisteria-emberline-card.webp',
+        448,
+        529,
+        'none',
+        'screenshot',
+        'The contribution graph and pinned project in Wisteria Emberline',
+        'https://sidebandstudio.github.io/GitHub-Reskin/previews/wisteria-emberline-card.webp',
+      ),
+    ],
+  },
   {
     id: 'eternal-monitor',
+    group: 'Apps',
     name: 'EternalMonitor',
     category: 'Display streaming',
-    tagline: 'Turn your iPad into a screen for your Windows PC.',
+    tagline: 'Turn your iPad into a second screen for Windows.',
     description:
-      'EternalMonitor mirrors a Windows PC onto an iPad or makes the iPad a second screen, over Wi-Fi or a USB cable. Touch, keyboard and Apple Pencil input go back to the PC, and PC audio plays on the iPad. It is free and open source.',
+      'Mirror your PC on an iPad or stretch your desktop across both screens. Connect over Wi-Fi or USB and use touch, a keyboard or Apple Pencil.',
     overview: [
-      'EternalMonitor is for Windows users with a spare iPad who want an extra screen or a drawing tablet. The Windows app streams the desktop, and the iPad app shows it full screen with touch, keyboard, trackpad and Pencil input.',
-      'The Rust host captures the screen with DXGI Desktop Duplication and encodes it on the graphics card with NVENC, AMF or Quick Sync, falling back to x264 when no hardware encoder opens. Frames travel as numbered UDP fragments, or through Apple’s USB service when a cable is plugged in, and bitrate adapts between 4 and 50 Mbps.',
-      'The Swift iPad app reassembles each frame, asks again for any fragment that went missing, decodes with VideoToolbox and draws with Metal. Second screen mode turns on a bundled virtual display driver only while an iPad is connected.',
+      'An iPad makes a good place to put your notes, a video call or a drawing canvas. We wanted to use the screen we already had when the desk got crowded.',
+      'A Windows app sends the picture and sound to your iPad. The iPad sends your taps and pen strokes back. For a second desktop, the app adds a virtual display while you’re connected.',
     ],
     features: [
       {
         title: 'Mirror or second screen',
-        body: 'The iPad can copy your main screen or become an extra one that exists only while it is connected.',
+        body: 'Mirror on Windows 10 or 11. Extended desktop works on Windows 11 and some Windows 10 PCs.',
         image: '/assets/products/eternal-monitor/host-stream.webp',
       },
       {
@@ -260,7 +625,7 @@ export const products: Product[] = [
       },
     ],
     platforms: [
-      'Windows 10 1809 or later and Windows 11',
+      '64-bit Windows 10 (1809 or later) or Windows 11',
       'iPadOS 17 or later',
     ],
     stack: [
@@ -275,7 +640,9 @@ export const products: Product[] = [
       'mDNS',
     ],
     status: 'LIVE',
-    version: 'v0.3.2',
+    releaseNote:
+      'Install the Windows app on your PC and join the iPad beta through TestFlight.',
+    version: null,
     yearStarted: 2026,
     engineers: ['ali-younes', 'ali-tleis'],
     origin: null,
@@ -355,13 +722,23 @@ export const products: Product[] = [
       ),
       image(
         'eternal-monitor',
+        'devices.webp',
+        1676,
+        608,
+        'none',
+        'artwork',
+        'An iPad connected to a Windows laptop by USB as a second screen',
+        'EternalMonitor’s interactive second screen preview at https://eternalmonitor.dev/, 2026-12-17',
+      ),
+      image(
+        'eternal-monitor',
         'site-home-desktop.webp',
         2880,
         1800,
         'desktop',
         'screenshot',
         'The eternalmonitor.dev home page',
-        'Playwright capture of https://eternalmonitor.dev/ at 1440x900, 2x, 2026-10-26',
+        'Playwright capture of https://eternalmonitor.dev/ at 1440x900, 2x, 2026-12-17',
       ),
       image(
         'eternal-monitor',
@@ -371,7 +748,7 @@ export const products: Product[] = [
         'mobile',
         'screenshot',
         'The eternalmonitor.dev home page on a phone',
-        'Playwright capture of https://eternalmonitor.dev/ at 390x844, 2x, 2026-10-26',
+        'Playwright capture of https://eternalmonitor.dev/ at 390x844, 2x, 2026-12-17',
       ),
       image(
         'eternal-monitor',
@@ -381,55 +758,40 @@ export const products: Product[] = [
         'desktop',
         'screenshot',
         'The EternalMonitor download page with the Windows installer and the iPad beta',
-        'Playwright capture of https://eternalmonitor.dev/download.html at 1440x900, 2x, 2026-10-26',
+        'Playwright capture of https://eternalmonitor.dev/download.html at 1440x900, 2x, 2026-12-17',
       ),
     ],
   },
   {
     id: 'eternal-rich-presence',
+    group: 'Apps',
     name: 'EternalRichPresence',
     category: 'Discord status',
-    tagline: 'Show what you play in Apple Music or Spotify on Discord.',
+    tagline: 'Share the song you’re playing on Discord.',
     description:
-      'EternalRichPresence is a Windows tray app that puts the song you are playing in Apple Music, iTunes or Spotify on your Discord profile, with the album cover and a progress bar. Friends who run it can press Join to play the same track at the same moment.',
+      'EternalRichPresence (ERP) sits in the Windows tray and shows friends what you’re playing in Apple Music, iTunes or Spotify.',
     overview: [
-      'Discord shows Spotify listening on its own but has no Apple Music status. EternalRichPresence fills that gap for Windows users who listen in Apple Music or iTunes, and also covers Spotify through a Spotify developer app.',
-      'A Python tray app polls every five seconds. It reads iTunes over COM and the Apple Music app through Windows media controls, or Spotify through its Web API, and asks the providers in order until one is playing. It uploads the cover art to a short-lived image host and sends title, artist, cover, timestamps and a join secret to Discord over local IPC.',
-      'When a friend presses Join, their copy receives the secret through its own Discord pipe and either starts the track on Spotify at your position or opens an Apple Music search for it. The current code, version 2.0, builds one portable exe with a Discord app already set up. The newest public download is still the February beta, which predates it.',
+      'Discord already knows when you’re listening to Spotify. Switch to Apple Music on Windows and your profile goes quiet. That’s the gap we wanted to fill.',
+      'The public beta needs a Discord application ID and a little setup. The 2.0 preview shown here has Discord preconfigured, a new Listening to card and controls for sharing artwork. You can build it from source.',
     ],
     features: [
       {
-        title: 'Listening status on Discord',
-        body: 'Your profile shows the song, artist and album with a moving progress bar.',
+        title: 'A listening card in 2.0',
+        body: 'See the track, artist, cover and progress bar together. The original beta shows a Playing status.',
+        image: '/assets/products/eternal-rich-presence/listening.webp',
       },
       {
-        title: 'Live cover art',
-        body: 'The real album artwork from Apple Music or Spotify appears on your status.',
-        image: '/assets/products/eternal-rich-presence/discord-profile.webp',
+        title: 'Listen together',
+        body: 'A friend running ERP can press Join. In the 2.0 preview, Spotify picks up near your spot in the song. Apple Music opens a search for the track.',
       },
       {
-        title: 'Listen Along',
-        body: 'Friends press Join and the same track starts on their Spotify at your position, or opens in Apple Music search.',
+        title: 'Pick your player',
+        body: 'The new version reads Apple Music and iTunes directly on Windows. To use Spotify, connect your Spotify developer app.',
       },
       {
-        title: 'Apple Music and iTunes',
-        body: 'It reads iTunes over COM and the Apple Music app through Windows media controls.',
-      },
-      {
-        title: 'Spotify',
-        body: 'Connect a Spotify developer app to show Spotify playback and start Listen Along directly.',
-      },
-      {
-        title: 'Tray controls',
-        body: 'Pause, reconnect to Discord, copy the Listen Along link or repair it from the tray menu.',
-      },
-      {
-        title: 'Privacy switches',
-        body: 'Turn off artwork upload or automatic join acceptance in settings.',
-      },
-      {
-        title: 'Starts with Windows',
-        body: 'One toggle launches it at sign-in, and a second launch never starts a duplicate.',
+        title: 'Choose what to share',
+        body: 'In 2.0, turn off album art or change how you handle Join requests from the tray menu.',
+        image: '/assets/products/eternal-rich-presence/site-setup-desktop.webp',
       },
     ],
     platforms: ['Windows 10 and 11 with the Discord desktop app'],
@@ -444,18 +806,21 @@ export const products: Product[] = [
       'Astro',
     ],
     status: 'LIVE',
-    version: 'v1.0.0-beta',
+    edition: 'Windows beta',
+    releaseNote:
+      'The download is the 1.0 beta. The video and screenshots preview 2.0, which is still in development.',
+    version: null,
     yearStarted: 2026,
     engineers: ['ali-younes'],
     origin: null,
     links: {
       site: 'https://eternalrichpresence.dev/',
       repo: 'https://github.com/sidebandstudio/Eternal-Rich-Presence',
-      download: 'https://eternalrichpresence.dev/releases',
+      download: 'https://eternalrichpresence.dev/download',
       docs: 'https://eternalrichpresence.dev/setup',
     },
     repo: 'sidebandstudio/Eternal-Rich-Presence',
-    accentColor: '#FF6B7D',
+    accentColor: '#3ADF82',
     icon: image(
       'eternal-rich-presence',
       'icon.webp',
@@ -464,7 +829,7 @@ export const products: Product[] = [
       'none',
       'artwork',
       'EternalRichPresence icon',
-      'https://eternalrichpresence.dev/favicon.svg, rasterized at 512px',
+      'https://eternalrichpresence.dev/icon-512.png',
     ),
     video: {
       hero: videoCut('eternal-rich-presence', 'hero', 12),
@@ -473,13 +838,13 @@ export const products: Product[] = [
     images: [
       image(
         'eternal-rich-presence',
-        'discord-profile.webp',
-        759,
-        495,
+        'listening.webp',
+        720,
+        704,
         'none',
         'screenshot',
-        'A Discord profile showing EternalRichPresence with cover art, track, artist and Ask to Join',
-        'Earlier Sideband site capture public/assets/EternalRichPresence/EternalRichPresenceDiscordProfileView.png (pre 2.0 "Playing" style)',
+        'The Listening to card and Join button in the EternalRichPresence 2.0 preview',
+        'Profile detail from https://eternalrichpresence.dev/media/showcase.mp4 at 4 seconds',
       ),
       image(
         'eternal-rich-presence',
@@ -489,7 +854,7 @@ export const products: Product[] = [
         'desktop',
         'screenshot',
         'The eternalrichpresence.dev home page',
-        'Playwright capture of https://eternalrichpresence.dev/ at 1440x900, 2x, 2026-10-26',
+        'Playwright capture of https://eternalrichpresence.dev/ at 1440x900, 2x, 2026-12-17',
       ),
       image(
         'eternal-rich-presence',
@@ -499,7 +864,7 @@ export const products: Product[] = [
         'mobile',
         'screenshot',
         'The eternalrichpresence.dev home page on a phone',
-        'Playwright capture of https://eternalrichpresence.dev/ at 390x844, 2x, 2026-10-26',
+        'Playwright capture of https://eternalrichpresence.dev/ at 390x844, 2x, 2026-12-17',
       ),
       image(
         'eternal-rich-presence',
@@ -509,21 +874,21 @@ export const products: Product[] = [
         'desktop',
         'screenshot',
         'The EternalRichPresence setup guide',
-        'Playwright capture of https://eternalrichpresence.dev/setup at 1440x900, 2x, 2026-10-26',
+        'Playwright capture of https://eternalrichpresence.dev/setup at 1440x900, 2x, 2026-12-17',
       ),
     ],
   },
   {
     id: 'exerly',
+    group: 'Apps',
     name: 'Exerly Fitness',
     category: 'Fitness and nutrition',
-    tagline: 'Food, weight and training targets that adapt to your real data.',
+    tagline: 'A food and training log that adjusts your goals each week.',
     description:
-      'Exerly is a training and nutrition tracker with an iPhone app, an Apple Watch app and a web dashboard on one API. It smooths daily weigh-ins into a trend, measures what you burn from your food log, and moves your calorie and macro targets at weekly check-ins.',
+      'Track meals and workouts on iPhone and Apple Watch. Exerly adjusts your nutrition targets each week as your weight and food logs change.',
     overview: [
-      'Exerly is for people who log food and weigh in most days and want targets that follow measured data instead of a formula. It also plans and logs strength training, and it can import a history from MacroFactor.',
-      'An Express API on PostgreSQL holds the nutrition engine. Weigh-ins become an exponentially weighted trend, and expenditure comes from intake against how that trend moved, starting from a Mifflin-St Jeor estimate and trusting measured data fully after 28 days.',
-      'The SwiftUI app keeps logging offline and syncs with reviewed conflicts. It scans barcodes, reads nutrition labels with Apple Vision, records workouts on the watch with live heart rate and shares data with Apple Health. An MCP server lets a person’s own AI agent read their data and propose changes they approve.',
+      'One weigh-in can make a perfectly ordinary week look strange. Exerly looks at the trend over time and uses the meals you log to estimate how much energy you burn.',
+      'Scan a food label on your phone or log a set on your watch between lifts. Keep logging offline, sync when you get back and review the week on the web.',
     ],
     features: [
       {
@@ -693,15 +1058,15 @@ export const products: Product[] = [
   },
   {
     id: 'tandemcode',
+    group: 'Developer tools',
     name: 'TandemCode',
     category: 'Interview practice',
     tagline: 'Practice coding interview problems with a partner.',
     description:
-      'TandemCode is a web app where two people solve a coding problem in one shared editor, chat, and run their Python against visible and hidden tests. Every room is recorded so the session can be replayed afterwards.',
+      'Practice a coding interview with a friend. Share an editor, sketch on a whiteboard and run your solution together in the browser.',
     overview: [
-      'In a coding interview you think aloud while someone watches your code take shape. TandemCode lets two people practice that together: one room, one editor with live cursors, a chat, and one verdict that both see at the same moment.',
-      'The React app edits a Monaco editor over a Yjs document. A FastAPI server relays the editor frames between the two browsers without keeping a copy, records them for replay, and rate-limits every socket. Design rooms add a shared whiteboard in the same document.',
-      'A run becomes a pending submission that a separate runner claims and judges inside a throwaway container with no network, a read-only disk and gVisor in production. Postgres notifies the room when the verdict lands, and an accepted run can be timed on larger inputs to estimate how it scales. The API, runner and database run on one AWS Lightsail host with Docker Compose and Caddy, and the web app is on Vercel.',
+      'Half the challenge in an interview is explaining why you chose one approach over another. Both people can follow the cursor, edit the same code and see the same test results.',
+      'Switch to a design room to sketch out a system. Later, replay the session to see where you changed your mind or took a useful detour.',
     ],
     features: [
       {
@@ -818,15 +1183,15 @@ export const products: Product[] = [
   },
   {
     id: 'better-canvas',
+    group: 'Add-ons',
     name: 'Better Canvas',
     category: 'Browser extension',
-    tagline: 'A darker, better organized Canvas for students.',
+    tagline: 'See what’s due across all your Canvas courses.',
     description:
-      'Better Canvas is a browser extension that restyles the Canvas learning platform. It adds a dark mode that reaches embedded frames, full theme packs, a planner with list, board and time grid views, and grade tools.',
+      'Personalize Canvas with a dark theme, see assignments across classes and try out grades before they’re posted.',
     overview: [
-      'Better Canvas is for students who use Canvas every day and want it darker, more personal and better organized, including schools on their own Canvas domains. A few helpers such as roster export and ungraded counts appear only for teachers and TAs.',
-      'It is plain JavaScript with no framework. Each feature registers an idempotent apply step that runs on every change Canvas makes to the page, so styling survives its re-renders. The dark mode reads each element’s computed colors and retags only the ones that need changing, and the same engine runs inside SpeedGrader, New Quizzes and other same-origin frames.',
-      'Planner and grade data come from the school’s own Canvas API with the student’s existing session, and marking a task done writes back to Canvas. Settings stay in the browser, with no account and no telemetry.',
+      'Checking what’s due tomorrow can mean opening half a dozen course pages. The planner puts those assignments together in a list, on a board or on a calendar.',
+      'Choose a theme for Canvas, including embedded quizzes and grading tools. Teachers and TAs also get a roster export and a count of assignments waiting for grades.',
     ],
     features: [
       {
@@ -866,6 +1231,7 @@ export const products: Product[] = [
     platforms: ['Chrome and Chromium browsers', 'Firefox 127 or later'],
     stack: ['JavaScript', 'Manifest V3', 'Canvas REST API', 'Openverse API'],
     status: 'IN DEVELOPMENT',
+    edition: 'Build from source',
     version: '3.3.2',
     yearStarted: 2026,
     engineers: ['ali-tleis'],
@@ -935,15 +1301,15 @@ export const products: Product[] = [
   },
   {
     id: 'upflow2x',
+    group: 'Add-ons',
     name: 'Upflow2x',
     category: 'Video plugin',
-    tagline: 'Smooth 2x for hand-drawn animation in DaVinci Resolve.',
+    tagline: 'Smooth animation in DaVinci Resolve.',
     description:
-      'Upflow2x is a DaVinci Resolve Studio plugin that finds the real drawings in animation held on 2s or 3s and draws the missing in-betweens with the RIFE network. The rebuilt clip keeps its length and timing, gets a 2x upscale and lands on the track above the original.',
+      'Upflow2x adds the drawings between frames in an animated clip and can double the resolution. The timing of the edit stays put.',
     overview: [
-      'Hand-drawn animation often holds each drawing for two or three frames. Upflow2x is for editors working with anime and other drawn footage who want smoother motion without the torn lines that optical-flow retimers leave. It was called Eternal2x up to v0.4.0, and those releases still show that name in Resolve.',
-      'A Lua panel inside Resolve starts a Python worker in the background. OpenCV scores every frame against the last new drawing with a tile-based difference, so a blink still counts as new, and works out whether the clip is on 1s, 2s or 3s. It refuses live action and clips already on 1s.',
-      'Practical-RIFE 4.25 runs through ONNX Runtime, on the GPU through DirectML on Windows, and draws each missing frame. Every real drawing stays on its original frame, a quick optical-flow check spots cuts so they snap instead of blending, and the result comes back through the Resolve API, upscaled 2x by Real-ESRGAN’s anime model on the GPU on Windows or by Resolve’s Super Scale without one.',
+      'Animators often leave a drawing on screen for two or three frames. A regular slow-motion tool can turn those pauses into wobbly lines. Upflow2x looks for the drawings that actually change.',
+      'Run it from DaVinci Resolve Studio. It fills in the gaps while keeping cuts, still poses and dialogue on their original frames. Older screenshots show the project’s first name, Eternal2x.',
     ],
     features: [
       {
@@ -994,7 +1360,7 @@ export const products: Product[] = [
       'DaVinci Resolve API',
     ],
     status: 'LIVE',
-    version: 'v0.4.0',
+    version: null,
     yearStarted: 2026,
     engineers: ['ali-tleis'],
     origin: null,
@@ -1052,8 +1418,8 @@ export const products: Product[] = [
         1800,
         'desktop',
         'screenshot',
-        'The upflow2x.com How it works section, with the film poster of the plugin in DaVinci Resolve, above the Get Upflow2x requirements',
-        'Playwright capture of https://upflow2x.com/ at 1440x900, 2x, 2026-10-27, scrolled past the comparison player, whose anime clip has no licence we can show',
+        'The Upflow2x walkthrough with a tutorial and steps for using the plugin in DaVinci Resolve',
+        'Playwright capture of https://upflow2x.com/ at 1440x900, 2x, 2026-12-17, scrolled past the comparison player, whose anime clip has no licence we can show',
         { credit: HERO_CREDIT },
       ),
       image(
@@ -1063,22 +1429,23 @@ export const products: Product[] = [
         1688,
         'mobile',
         'screenshot',
-        'The Get Upflow2x section of upflow2x.com on a phone, with the requirements',
-        'Playwright capture of https://upflow2x.com/ at 390x844, 2x, 2026-10-27, scrolled to Get Upflow2x, past the comparison player, whose anime clip has no licence we can show',
+        'The Upflow2x tutorial and the first steps for using it in Resolve on a phone screen',
+        'Playwright capture of https://upflow2x.com/ at 390x844, 2x, 2026-12-17, scrolled to How it works, below the comparison player',
+        { credit: HERO_CREDIT },
       ),
     ],
   },
   {
     id: 'eternal-summary',
+    group: 'Add-ons',
     name: 'Eternal Summary',
     category: 'Browser extension',
-    tagline: 'Summarize the page you are reading, with sources you can check.',
+    tagline: 'Summarize an article and check the passages behind each answer.',
     description:
-      'Eternal Summary is a Chrome extension that summarizes the page you are on in a panel beside the article. It also summarizes a highlighted passage, answers follow-up questions, and links every answer to the passages it used.',
+      'Read a summary next to an article in Chrome. Ask about a passage and jump straight to the lines behind the answer.',
     overview: [
-      'Eternal Summary is for readers who want the gist of an article, doc or research page before deciding whether to read it, and who want answers tied to the page text. It runs in Chrome and other Chromium browsers.',
-      'The content script finds the main text container and samples long pages from the start, middle and end rather than only the opening. A small Express server on Vercel holds the Gemini key, calls gemini-2.5-flash with fixed caps and a timeout, and only accepts requests from extensions.',
-      'The panel renders in closed shadow roots, so the page can neither restyle it nor press its buttons. Each summary comes with a reading time and a verdict on whether the page is worth reading, and clicking a cited source scrolls to it and highlights it.',
+      'Sometimes you want the whole argument. Sometimes you just need help with one dense paragraph. Open the panel for the page or highlight the part you’re stuck on.',
+      'Switch from a short summary to bullet points or plain English. Each answer stays in the panel with its sources, so you can compare it with the original as you read.',
     ],
     features: [
       {
@@ -1214,15 +1581,15 @@ export const products: Product[] = [
   },
   {
     id: 'hushtype',
+    group: 'Apps',
     name: 'hushtype',
     category: 'Mac dictation',
     tagline: 'Hold a key, speak, and the text appears where you type.',
     description:
-      'hushtype is a menu bar dictation app for the Mac. Hold Option-Space, speak and release, and it pastes the text at the cursor in whatever app is in front. Speech recognition runs on the Mac, and an optional local model removes fillers before the paste.',
+      'Hold Option and Space to dictate into any Mac app. Release the keys to paste what you said. Speech recognition runs on your Mac.',
     overview: [
-      'hushtype is for Mac users on Apple silicon who want to dictate into any app without sending their voice to a cloud service. Cleanup changes per app, so chat, email and code editors each get their own wording.',
-      'NVIDIA Parakeet V3 transcribes on the Mac. At the start of each recording hushtype reads the frontmost app, window title and browser address through Accessibility and picks a mode. An optional pass through Ollama or any OpenAI-compatible server then strips fillers and false starts under a short deadline.',
-      'A hygiene check rejects edits that add words, change numbers or drop a negation, and any timeout or error pastes the raw transcript instead. If the focused control will not take a paste, the text stays on the clipboard with a notice. The Tauri app is built on the open-source Handy.',
+      'A message to a friend sounds different from a work email. You can choose how much to tidy up your speech for each app, or leave the transcript exactly as it came out.',
+      'If cleanup changes a number, drops a “no” or takes too long, hushtype keeps the original. If the app won’t accept a paste, the text waits on your clipboard.',
     ],
     features: [
       {
@@ -1346,15 +1713,15 @@ export const products: Product[] = [
   },
   {
     id: 'eternal-exchange',
+    group: 'Add-ons',
     name: 'EternalExchange',
     category: 'Minecraft mod',
-    tagline: 'Equivalent exchange alchemy for Minecraft 1.21.1 on Fabric.',
+    tagline: 'Trade spare items for building materials in Minecraft.',
     description:
-      'EternalExchange is a Fabric mod for Minecraft Java 1.21.1 that gives every item an EMC value worked out from the game’s recipes. Players learn an item once, break matter down into EMC, and spend EMC to make anything they have learned.',
+      'Turn spare Minecraft items into the materials you need. This Fabric port of ProjectE works with Minecraft Java Edition 1.21.1.',
     overview: [
-      'EternalExchange is for Minecraft Java players and server owners on Fabric 1.21.1 who want equivalent exchange gameplay. It began as a Fabric port of the NeoForge mod ProjectE and keeps its data formats, so ProjectE worlds can move over.',
-      'When a world loads, mappers read crafting, smithing, brewing and other recipes into a graph. The solver prices every item with exact fractions, re-pricing anything that depends on a value that changed, and the server sends the results to each client.',
-      'A shim layer stands in for the NeoForge APIs the original relied on, and nine Mixins add the hooks NeoForge gave as events. It runs on clients and dedicated servers, and values can be overridden with a JSON file or datapacks.',
+      'When you’re halfway through a build, you might have a chest full of cobblestone and no glass. The mod assigns items a value so you can trade a pile of one thing for something else.',
+      'The server works out those values from recipes when it loads the world. You can adjust them with data packs and bring over existing worlds from ProjectE.',
     ],
     features: [
       {
@@ -1389,7 +1756,7 @@ export const products: Product[] = [
     platforms: ['Minecraft Java 1.21.1 with Fabric'],
     stack: ['Java 21', 'Fabric Loader', 'Fabric API', 'Mixin', 'Gradle'],
     status: 'LIVE',
-    version: 'v1.0.0',
+    version: null,
     yearStarted: 2026,
     engineers: ['ali-younes'],
     origin: 'Began as a Fabric port of ProjectE (MIT).',
@@ -1445,15 +1812,15 @@ export const products: Product[] = [
   // api/ router. main (6ddd9249) is the older Express + MongoDB app and is not deployed.
   {
     id: 'top-choice-realty',
+    group: 'Websites',
     name: 'Top Choice Realty',
     category: 'Client website',
-    tagline: 'Listings site and agent back office for a New York brokerage.',
+    tagline: 'Browse homes and reach the agent who listed them.',
     description:
-      'A website and agent back office for Top Choice Realty LLC, a Staten Island brokerage serving New York and New Jersey. Visitors browse listings and message the listing agent, and signed-in agents manage listings, sales and customers.',
+      'Find homes in New York and New Jersey, filter by neighborhood and budget, and send a question straight to the listing agent.',
     overview: [
-      'The public side lets home buyers filter the brokerage’s listings by keyword, neighborhood, price and bedrooms and send an inquiry that reaches the listing agent by email. Agents and an admin sign in to manage their own listings and customers.',
-      'The React app talks to one Vercel function that routes every API path to its own module, over Supabase Postgres. Sessions are signed tokens in an httpOnly cookie, and every agent query is scoped to that agent’s own records.',
-      'Marking a listing sold opens a buyer form, and one database call closes the listing and links it to the new customer record. Inquiries are rate limited in the database, since serverless instances do not share memory. The live site runs this rewrite from a branch still in review, and the main branch keeps the earlier Express and MongoDB version.',
+      'A buyer has a question about one listing. The site sends it to the person who knows the property, with the listing attached so the buyer doesn’t have to explain which one.',
+      'Agents keep their listings and customers in the same place. When a sale goes through, marking the property sold also connects the buyer to the sale.',
     ],
     features: [
       {
@@ -1552,15 +1919,15 @@ export const products: Product[] = [
   },
   {
     id: 'signature-cuts',
+    group: 'Websites',
     name: 'Signature Cuts 413',
     category: 'Client website',
-    tagline: 'Book a barber by text message, no app needed.',
+    tagline: 'Request a haircut by text or WhatsApp.',
     description:
-      'A one-page site for Signature Cuts 413, a barbershop in Chicopee, Massachusetts. Customers see services, barbers, hours and directions, and book by filling a short form that opens a ready-written text or WhatsApp message to the barber they picked.',
+      'Pick a barber, a service and a time. The site writes a booking request you can send by text or WhatsApp.',
     overview: [
-      'The site is for the shop’s customers, mostly on phones, and for its three barbers, who receive booking requests as texts on their own numbers. There is no booking backend to run or pay for.',
-      'It is a static Next.js export published to GitHub Pages on every push. All shop data lives in typed config files: services and prices, barbers and their numbers, and weekly hours that generate 30-minute slots.',
-      'The booking form checks the date against the shop’s hours, writes the message and builds an SMS link with the right separator for iPhone or Android, with the body fully encoded so symbols and emoji survive. A WhatsApp link carries the same message.',
+      'The barbers already handled appointments on their phones. We kept that routine and gave customers one place to check prices, hours and directions.',
+      'The form offers times during shop hours and opens a message addressed to the right barber. Send it when you’re ready, then confirm the appointment directly with them.',
     ],
     features: [
       {
@@ -1688,16 +2055,15 @@ export const products: Product[] = [
   // reminder texts are off (send-reminders not deployed, no Twilio account).
   {
     id: 'fade-empire',
+    group: 'Websites',
     name: 'Fade Empire',
     category: 'Barbershop booking',
-    tagline:
-      'Book a chair online. An iPhone app for the barbers is in testing.',
+    tagline: 'Book a haircut, change the time or cancel from your phone.',
     description:
-      'The website and booking system of Fade Empire, a two-chair barbershop in Chicopee, Massachusetts. Customers pick a barber, a day and a 45-minute slot and get it on the spot. An iPhone app for the barbers to manage their chairs is in testing on TestFlight.',
+      'Choose a barber and reserve a 45-minute appointment from your phone. You can move or cancel it on the site, too.',
     overview: [
-      'The site is for the shop’s customers, mostly on phones. A customer books, cancels or moves an appointment without calling. The barber app, for the barbers and the manager, is in testing on TestFlight.',
-      'The site is plain HTML, CSS and JavaScript modules on GitHub Pages, installable as an app. Bookings go through functions in Supabase Postgres that check the shop’s hours, the barber’s schedule and days off and set the price on the server, and the database refuses a second booking for a slot that is already taken. If the database cannot be reached, the time is not reserved, but the customer can still send the request to the barber by WhatsApp, or by text on a phone, from a prefilled message.',
-      'The SwiftUI barber app shows each barber their own schedule and lets them book walk-ins, mark no-shows and set days off. The manager adds and edits barbers there, and the site follows without a deploy. It is on TestFlight, not the App Store. Two parts are built but not live yet. Push notifications for bookings, cancellations and moves wait on an Apple push key. Reminder texts wait on their Edge Function being deployed with a Twilio account, though the booking form already asks for consent.',
+      'Two chairs means two schedules. The calendar checks who’s working, accounts for days off and takes a slot off the list as soon as someone books it.',
+      'If the calendar is offline, customers can still message the barber to request a time. A separate iPhone app for the shop is in testing through TestFlight.',
     ],
     features: [
       {
@@ -1866,15 +2232,15 @@ export const products: Product[] = [
   // does too. Every GPU figure is from Northeastern's Explorer cluster.
   {
     id: 'gpubridge',
+    group: 'Developer tools',
     name: 'gpubridge',
     category: 'Distributed training',
     tagline: 'One PyTorch training job across NVIDIA and AMD GPUs.',
     description:
-      'gpubridge runs one PyTorch training job across NVIDIA and AMD GPUs at once. Each vendor’s GPUs talk over their own NCCL or RCCL, and a CPU bridge joins the two groups. Scripts use its own API or switch an existing DDP or FSDP2 script to the gpubridge backend.',
+      'Train a PyTorch model on NVIDIA and AMD GPUs together. A CPU connection carries updates between the two groups of cards.',
     overview: [
-      'A PyTorch install is either a CUDA build or a ROCm build, and an NCCL communicator cannot exchange data with an RCCL one. gpubridge is for clusters that have both kinds of GPU and want one job to use them together, on stock PyTorch builds over any network. It writes no CUDA or HIP code and composes collectives PyTorch already provides.',
-      'Each process detects its vendor from its PyTorch build. Ranks of one vendor form an island on the native library, led by its lowest rank. An all_reduce reduces within each island onto the leader, the leaders all_reduce over the bridge, Gloo over TCP through host memory by default, and each leader broadcasts the result back to its island. With one vendor there is no bridge and every call goes straight to NCCL or RCCL.',
-      'It is an alpha, installed from a GitHub release tag and not on PyPI. It has run alone on NVIDIA V100, T4, L40S, A100 and H200 GPUs and an AMD MI50, in mixed jobs of one V100 and one MI50 over TCP, and as two islands on one node of four V100s. Verbs between machines, GPU memory sent straight to the network card and jobs of more than four GPUs have not run yet.',
+      'A lab can have idle GPUs from two different vendors and still have trouble using them in the same job. PyTorch uses a different communication library for each.',
+      'gpubridge lets each group do the fast local work with its own library. One machine from each group shares the results over the network, then passes them back to the other GPUs.',
     ],
     features: [
       {
@@ -1955,15 +2321,18 @@ export const products: Product[] = [
     // with GPU evidence limited to one V100 + MI50 pair and one 4-V100 node
     // and no representative model shown to train as on native NCCL.
     status: 'IN DEVELOPMENT',
-    version: 'v0.4.0-alpha',
+    edition: 'Research alpha',
+    releaseNote:
+      'The original project is offline. The source link goes to a public copy of the research code.',
+    version: '0.4.0a0',
     yearStarted: 2026,
     engineers: ['david-czartoryski', 'ali-younes'],
     origin: null,
     links: {
-      repo: 'https://github.com/sidebandstudio/gpubridge',
-      docs: 'https://github.com/sidebandstudio/gpubridge/tree/main/docs',
+      repo: 'https://github.com/whoisaldo/gpubridge',
+      docs: 'https://github.com/whoisaldo/gpubridge/tree/main/docs',
     },
-    repo: 'sidebandstudio/gpubridge',
+    repo: 'whoisaldo/gpubridge',
     // The bridge's blue in the repo's own diagrams (docs/img/*-dark.svg).
     accentColor: '#4493F8',
     icon: image(
@@ -1981,26 +2350,6 @@ export const products: Product[] = [
       card: videoCut('gpubridge', 'card', 7),
     },
     images: [
-      image(
-        'gpubridge',
-        'repo-home-desktop.webp',
-        2880,
-        1800,
-        'desktop',
-        'screenshot',
-        'The sidebandstudio/gpubridge repository on GitHub, with its files and About panel',
-        'Playwright capture of https://github.com/sidebandstudio/gpubridge at 1440x900, 2x, dark theme, 2026-11-03',
-      ),
-      image(
-        'gpubridge',
-        'repo-home-mobile.webp',
-        780,
-        1688,
-        'mobile',
-        'screenshot',
-        'The gpubridge repository on GitHub on a phone',
-        'Playwright capture of https://github.com/sidebandstudio/gpubridge at 390x844, 2x, dark theme, 2026-11-03',
-      ),
       image(
         'gpubridge',
         'architecture.webp',
@@ -2064,6 +2413,13 @@ export const products: Product[] = [
     ],
   },
 ]
+
+// Keep the header, cards and release panel on the same published version.
+// Extensions and other projects without GitHub releases use the manifest.
+export const products = catalog.map((product) => {
+  const release = getRepo(product.upstreamRepo ?? product.repo)?.latestRelease
+  return release ? { ...product, version: release.tag } : product
+})
 
 export function getProductById(id: string) {
   return products.find((product) => product.id === id)

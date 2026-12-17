@@ -186,7 +186,12 @@ export function productActions(product: Product): ProductAction[] {
     actions.push({
       kind: 'download',
       href: links.download,
-      label: downloadLabel(links.download),
+      label:
+        product.id === 'clawtrate'
+          ? 'Get the Mac beta'
+          : product.id === 'eternal-rich-presence'
+            ? 'See Windows downloads'
+            : downloadLabel(links.download),
     })
   if (links.store)
     actions.push({

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=1080" />
+    <title>Clawtrate card loop</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1440px; height: 1080px; overflow: hidden; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0d; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk-latin-var.woff2); font-weight: 400 700; }
+      h1 { position: absolute; width: 100%; top: 111px; text-align: center; font: 500 78px/104px "Hanken Grotesk", sans-serif; letter-spacing: -0.045em; color: #f3f2ef; }
+      .window { position: absolute; overflow: hidden; width: 1360px; height: 585px; top: 325px; left: 40px; border-radius: 27px; outline: 2px solid #37373c; }
+      .window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #141416; }
+
+      #focus { position: absolute; border: 4px solid #42dcb9; border-radius: 21px; opacity: 0; top: 136px; left: 106px; width: 1210px; height: 148px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1440" data-height="1080">
+        <h1>Your agents, in sync.</h1>
+        <div class="window">
+          <img id="layer-0" src="assets/img/messaged.webp" alt="" />
+          <div id="focus"></div>
+        </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Follow the question and the resulting change on one screen.
+      tl.fromTo("#focus", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.46, ease: "power2.out" }, 0.6);
+      tl.to("#focus", { y: 189, height: 147, duration: 0.62, ease: "power2.inOut" }, 2.9);
+      tl.to("#focus", { opacity: 0, duration: 0.45 }, 5.85);
+      tl.set("#root", { opacity: 1 }, 7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>

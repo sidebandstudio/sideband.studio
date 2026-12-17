@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1200" />
+    <title>Clawtrate hero loop</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1200px; overflow: hidden; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0d; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk-latin-var.woff2); font-weight: 400 700; }
+      h1 { position: absolute; width: 100%; top: 70px; text-align: center; font: 500 82px/104px "Hanken Grotesk", sans-serif; letter-spacing: -0.045em; color: #f3f2ef; }
+      .window { position: absolute; overflow: hidden; width: 1560px; height: 897px; top: 244px; left: 180px; border-radius: 27px; outline: 2px solid #37373c; }
+      .window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #141416; }
+      #layer-1, #layer-2 { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1200">
+        <h1>Your agents, in sync.</h1>
+        <div class="window">
+          <img id="layer-0" src="assets/img/run.webp" alt="" />
+          <img id="layer-1" src="assets/img/routines.webp" alt="" />
+          <img id="layer-2" src="assets/img/messaged.webp" alt="" />
+
+        </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Cut between the app's own task, calendar and agent conversation views.
+      tl.fromTo("#layer-1", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.25);
+      tl.fromTo("#layer-2", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7);
+      tl.set("#layer-1", { opacity: 0 }, 8);
+      tl.to("#layer-2", { opacity: 0, y: -28, duration: 0.48, ease: "power2.inOut" }, 10.6);
+      tl.set("#root", { opacity: 1 }, 12);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>
