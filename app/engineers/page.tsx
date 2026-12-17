@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import Section from '@/components/ui/Section'
-import SectionHeading from '@/components/ui/SectionHeading'
-import Reveal from '@/components/ui/Reveal'
 import EngineerCard from '@/components/engineers/EngineerCard'
 import TeamActivity from '@/components/engineers/TeamActivity'
+import ArrowLink from '@/components/ui/ArrowLink'
+import Reveal from '@/components/ui/Reveal'
+import Section from '@/components/ui/Section'
+import SectionHeading from '@/components/ui/SectionHeading'
 import { listEngineers } from '@/lib/engineers'
-import { pageMetadata } from '@/lib/metadata'
-import { productRepo } from '@/lib/products'
 import {
   engineerGithub,
   formatCount,
@@ -14,17 +13,14 @@ import {
   teamCalendar,
   weeklyTotals,
 } from '@/lib/engineers-github'
-import {
-  capitalize,
-  countWord,
-  listJoin,
-  productsBy,
-} from '@/lib/engineers-view'
+import { listJoin, productsBy } from '@/lib/engineers-view'
+import { pageMetadata } from '@/lib/metadata'
+import { productRepo } from '@/lib/products'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Engineers · Sideband',
+  title: 'People · Sideband',
   description:
-    'The founding engineers behind Sideband: what each of them builds at the studio, their work history and projects, and their activity on GitHub.',
+    'Get to know the people who make Sideband’s apps, what they work on and what they do outside the studio.',
   path: '/engineers',
 })
 
@@ -34,42 +30,45 @@ export default function EngineersPage() {
   const cities = Array.from(
     new Set(
       all
-        .map((e) => e.contact.location?.replace(/^Greater /, ''))
+        .map((e) => e.contact.location?.replace(/^Greater /, '').split(',')[0])
         .filter((c): c is string => Boolean(c)),
     ),
   )
-
   return (
     <>
-      <Section labelledBy="engineers-title" className="!pt-32">
-        <SectionHeading
-          as="h1"
-          id="engineers-title"
-          trigger="mount"
-          title={`${capitalize(countWord(all.length))} founding engineers`}
-          lede={`The people who build Sideband, working from ${listJoin(cities)}. Open a dossier for their work history, every project, what they build here and a year of GitHub activity.`}
-        />
-        <ul className="mt-14 grid gap-6 lg:grid-cols-2">
+      <Section labelledBy="engineers-title" className="!pt-28 sm:!pt-36">
+        <header
+          data-wave="people"
+          className="mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16"
+        >
+          <Reveal trigger="mount">
+            <h1 id="engineers-title" className="text-display">
+              Meet the team<span className="text-sideband-accent">.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lead text-sideband-text-secondary">
+              We work from {listJoin(cities)}. And yes, there are two Alis.
+            </p>
+          </Reveal>
+          <ArrowLink href="/about">The story of Sideband</ArrowLink>
+        </header>
+        <ul>
           {all.map((engineer, i) => {
             const gh = engineerGithub(engineer)
-            // An odd last card takes the whole row, laid out sideways.
-            const wide = all.length % 2 === 1 && i === all.length - 1
+            const products = productsBy(engineer.id)
             return (
               <Reveal
                 as="li"
                 key={engineer.id}
-                trigger={i < 2 ? 'mount' : 'scroll'}
-                delay={i < 2 ? 280 + i * 70 : (i % 2) * 70}
-                className={wide ? 'lg:col-span-2' : undefined}
+                trigger={i === 0 ? 'mount' : 'scroll'}
+                delay={i === 0 ? 120 : 0}
               >
                 <EngineerCard
-                  wide={wide}
                   engineer={engineer}
                   gh={gh}
                   weekly={gh ? weeklyTotals(gh.weeks) : []}
-                  products={productsBy(engineer.id)}
-                  productStars={productsBy(engineer.id).reduce(
-                    (sum, p) => sum + productRepo(p).stars,
+                  products={products}
+                  productStars={products.reduce(
+                    (n, p) => n + productRepo(p).stars,
                     0,
                   )}
                 />
@@ -78,14 +77,13 @@ export default function EngineersPage() {
           })}
         </ul>
       </Section>
-
       <Section labelledBy="team-title" className="!pt-0">
         <SectionHeading
           id="team-title"
-          title="A year on GitHub, together"
-          lede={`${formatCount(team.summary.total)} contributions from all ${countWord(team.people.length)} founding engineers in the last year, every calendar added day by day. From the snapshot synced ${syncedLabel}.`}
+          title="Our year on GitHub"
+          lede={`${formatCount(team.summary.total)} contributions across the team in the year to ${syncedLabel}.`}
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <TeamActivity
             weeks={team.weeks}
             summary={team.summary}

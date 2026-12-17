@@ -1,227 +1,140 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ArrowLink from '@/components/ui/ArrowLink'
-import Badge from '@/components/ui/Badge'
 import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
-import SectionHeading from '@/components/ui/SectionHeading'
 import ClientBadge from '@/components/ui/ClientBadge'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { ArrowRightIcon } from '@/components/ui/Icons'
-import { cx } from '@/components/ui/cx'
-import { productAccentStyle } from '@/components/products/accent'
 import ProductVideo from '@/components/products/ProductVideo'
-import { getProductById } from '@/lib/products'
-import {
-  countWord,
-  type HomeData,
-  type MoreProduct,
-  type ShowcaseProduct,
-} from '@/lib/home-data'
-import styles from './ProductShowcase.module.css'
-
-/** Covers the whole card with the title link, so the card is one target. */
-const STRETCH = 'after:absolute after:inset-0 after:rounded-panel'
+import type { HomeData, ShowcaseProduct } from '@/lib/home-data'
 
 /**
- * A curated look at the ranking: the first product large with its hero video,
- * the next two as video cards, and every other product as one strip of chips
- * in rank order. Each product links to its page. The order is the GitHub
- * ranking from lib/products.ts, whose weights and inputs the lede reads. The
- * full ranked index lives on /products only.
+ * The featured clips have different aspect ratios. At full width the
+ * columns follow those ratios so all three films share a baseline.
  */
 export default function ProductShowcase({
   products,
   more,
-  ranking,
-  syncedOn,
 }: {
-  /** The featured products, in ranked order, from the server. */
   products: ShowcaseProduct[]
-  /** The rest, in ranked order. */
-  more: MoreProduct[]
-  ranking: HomeData['ranking']
-  syncedOn: string
+  more: HomeData['more']
 }) {
-  const [first, ...pair] = products
   const total = products.length + more.length
-
   return (
-    <Section id="products" labelledBy="products-title">
-      <SectionHeading
-        id="products-title"
-        eyebrow="Products"
-        title={
-          <>
-            Our products,
-            <br />
-            ranked on GitHub.
-          </>
-        }
-        lede={`Each score is ${ranking.popularityPercent} popularity (${ranking.popularityInputs}) and ${ranking.scopePercent} scope (${ranking.scopeInputs}), with GitHub figures synced ${syncedOn}.`}
-        actions={
-          <ArrowLink href="/products#ranking">How the ranking works</ArrowLink>
-        }
-      />
-
-      <ol className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2 md:gap-y-16">
-        <Reveal as="li" className="md:col-span-2">
-          <Featured product={first} />
-        </Reveal>
-        {pair.map((p, i) => (
-          <Reveal as="li" key={p.id} delay={i * 70}>
-            <Card product={p} />
+    <Section id="products" labelledBy="products-title" spacing="tight">
+      <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <h2 id="products-title" className="text-head">
+          From the studio<span className="text-sideband-accent">.</span>
+        </h2>
+        <ArrowLink href="/products">All {total} projects</ArrowLink>
+      </Reveal>
+      <ol className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
+        {products.map((p, i) => (
+          <Reveal
+            as="li"
+            key={p.id}
+            className={i === 0 ? 'md:col-span-2 lg:col-span-1' : undefined}
+            delay={i * 70}
+          >
+            <Feature product={p} lead={i === 0} />
           </Reveal>
         ))}
       </ol>
-
       {more.length > 0 && (
-        <Reveal className="mt-16 md:mt-20">
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <h3 className="text-lead font-medium text-sideband-text">
-              {countWord(more.length, true)} more, in rank order
-            </h3>
-            <ArrowLink href="/products">All {total} products</ArrowLink>
-          </div>
-          <ol
-            start={products.length + 1}
-            aria-label={`Products ranked ${products.length + 1} to ${total}`}
-            className={cx(
-              'mt-6 flex gap-2 max-md:-mx-gutter max-md:overflow-x-auto max-md:px-gutter md:flex-wrap',
-              styles.strip,
-            )}
+        <Reveal className="mt-14 md:mt-20">
+          <h3 className="text-lead font-medium">More to explore</h3>
+          <ul
+            aria-label="More projects"
+            className="mt-7 grid grid-cols-2 gap-x-3 gap-y-5 min-[460px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 lg:gap-y-8"
           >
             {more.map((p) => (
-              <li key={p.id} className="shrink-0">
-                <Chip product={p} />
+              <li key={p.id}>
+                <Link
+                  href={`/products/${p.id}`}
+                  className="group flex h-full flex-col items-center gap-3 rounded-inner p-2 text-center text-small font-medium text-sideband-text-secondary transition-colors duration-hover hover:text-sideband-text"
+                >
+                  {p.icon && (
+                    <Image
+                      src={p.icon}
+                      alt=""
+                      width={124}
+                      height={124}
+                      className="h-14 w-14 shrink-0 rounded-[22%] transition-transform duration-ui ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1 lg:h-16 lg:w-16"
+                    />
+                  )}
+                  {p.name}
+                </Link>
               </li>
             ))}
-          </ol>
+            <li>
+              <Link
+                href="/products"
+                className="group flex flex-col items-center gap-3 rounded-inner p-2 text-center text-small font-medium"
+              >
+                <span className="grid h-14 w-14 place-items-center rounded-[22%] bg-sideband-surface-2 transition-transform duration-ui ease-out group-hover:-translate-y-1 group-focus-visible:-translate-y-1 lg:h-16 lg:w-16">
+                  <ArrowRightIcon size={24} />
+                </span>
+                Browse all
+              </Link>
+            </li>
+          </ul>
         </Reveal>
       )}
     </Section>
   )
 }
 
-function Meta({ product }: { product: ShowcaseProduct }) {
+function Feature({
+  product,
+  lead,
+}: {
+  product: ShowcaseProduct
+  lead: boolean
+}) {
+  const cut = lead ? 'hero' : 'card'
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-small text-sideband-text-secondary">
-      <StatusBadge status={product.status} />
-      <ClientBadge client={product.client} />
-      {product.category}
-    </p>
-  )
-}
-
-function Facts({ facts }: { facts: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-small tabular-nums text-sideband-text">
-      {facts.map((f) => (
-        <li key={f}>{f}</li>
-      ))}
-    </ul>
-  )
-}
-
-function Featured({ product }: { product: ShowcaseProduct }) {
-  return (
-    <article className="group relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+    <article className="group relative flex h-full flex-col">
       <ProductVideo
-        video={product.video.hero}
-        cut="hero"
+        video={product.video[cut]}
+        cut={cut}
         lift
-        className="lg:col-span-7"
+        sizes={
+          lead
+            ? '(min-width: 1400px) 480px, (min-width: 1024px) 35vw, 94vw'
+            : '(min-width: 1400px) 400px, (min-width: 1024px) 29vw, (min-width: 768px) 45vw, 94vw'
+        }
       />
-      <div className="flex flex-col gap-5 lg:col-span-5">
-        <h3 className="text-head text-sideband-text">
-          <Link href={`/products/${product.id}`} className={STRETCH}>
-            {product.name}
-          </Link>
-        </h3>
-        <Meta product={product} />
-        <p className="text-lead text-sideband-text-secondary">
-          {product.tagline}
-        </p>
-        <p className="hidden text-body text-sideband-text md:block">
-          {product.description}
-        </p>
-        <Facts facts={product.facts} />
-        <ul className="hidden flex-wrap gap-2 md:flex" aria-label="Platforms">
-          {product.platforms.map((pl) => (
-            <li key={pl}>
-              <Badge>{pl}</Badge>
-            </li>
-          ))}
-        </ul>
-        <div className="relative z-10 mt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <ArrowLink href={`/products/${product.id}`}>
-            More on {product.name}
-          </ArrowLink>
-          {product.site && (
-            <ArrowLink href={product.site.href} external tone="muted">
-              {product.site.label}
-            </ArrowLink>
-          )}
-        </div>
-      </div>
-    </article>
-  )
-}
-
-function Card({ product }: { product: ShowcaseProduct }) {
-  return (
-    <article className="group relative flex flex-col gap-6">
-      <ProductVideo
-        video={product.video.card}
-        cut="card"
-        lift
-        sizes="(min-width: 1400px) 676px, (min-width: 768px) 46vw, 92vw"
-      />
-      <div className="flex flex-col gap-3">
-        <h3 className="text-lead font-medium text-sideband-text">
-          <Link href={`/products/${product.id}`} className={STRETCH}>
-            {product.name}
-          </Link>
-        </h3>
-        <Meta product={product} />
-        <p className="max-w-prose text-body text-sideband-text">
-          {product.tagline}
-        </p>
-        <Facts facts={product.facts} />
-      </div>
-    </article>
-  )
-}
-
-function Chip({ product }: { product: MoreProduct }) {
-  const accent = getProductById(product.id)?.accentColor
-  return (
-    <Link
-      href={`/products/${product.id}`}
-      className="group flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full bg-sideband-surface pl-1.5 pr-4 text-small font-medium text-sideband-text transition-colors duration-hover ease-standard hover:bg-sideband-surface-2"
-    >
-      {product.icon ? (
-        <Image
-          src={product.icon}
-          alt=""
-          width={72}
-          height={72}
-          className="h-9 w-9 shrink-0 rounded-full"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          style={accent ? productAccentStyle(accent) : undefined}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sideband-surface-3"
+      <h3 className="mt-6 text-lead font-medium">
+        <Link
+          href={`/products/${product.id}`}
+          className="inline-flex items-center gap-2 after:absolute after:inset-0 after:rounded-panel"
         >
-          <span className="block h-1 w-4 rounded-full bg-product" />
-        </span>
+          {product.name}
+          <ArrowRightIcon
+            size={18}
+            className="shrink-0 transition-transform duration-hover ease-out group-hover:translate-x-1"
+          />
+        </Link>
+      </h3>
+      <p className="mb-5 mt-2 max-w-prose flex-1 text-body text-sideband-text-secondary">
+        {product.tagline}
+      </p>
+      <div className="flex flex-wrap items-center gap-2 text-small text-sideband-muted">
+        <StatusBadge status={product.status} edition={product.edition} />
+        <ClientBadge client={product.client} />
+        {product.release}
+      </div>
+      {product.site && (
+        <ArrowLink
+          href={product.site.href}
+          external
+          tone="muted"
+          className="relative z-10 mt-3 w-fit text-small"
+        >
+          {product.site.label}
+        </ArrowLink>
       )}
-      {product.name}
-      <ArrowRightIcon
-        size={14}
-        className="text-sideband-text-secondary transition-transform duration-hover ease-out group-hover:translate-x-0.5"
-      />
-    </Link>
+    </article>
   )
 }

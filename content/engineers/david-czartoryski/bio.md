@@ -1,6 +1,6 @@
 # David Czartoryski
 
-**Founding Engineer · Sideband**
+**GPU computing · Sideband**
 
 > "The work that actually pulls me in is making things faster."
 
@@ -20,7 +20,7 @@ Portfolio: https://davidczartoryski.com · GitHub: [@DavidCzartoryski](https://g
 
 ## Now
 
-- **Founding Engineer at Sideband** since 2026
+- **GPU computing at Sideband** since 2026
 - **AI Infrastructure Researcher, Northeastern University HPC Research Lab** since Oct 2026, on the Explorer cluster at MGHPCC
 - **Software Engineer, Pawtograder** since Sep 2026
 - **Founder & CEO, Hercules Holdings**, his own venture studio outside Sideband, since 2024
@@ -33,11 +33,11 @@ Portfolio: https://davidczartoryski.com · GitHub: [@DavidCzartoryski](https://g
 
 ## Experience
 
-### Sideband · Founding Engineer
+### Sideband · GPU computing
 
 **Boston, MA · 2026 – Present**
 
-One of the studio's five founding engineers.
+Works on gpubridge and investigates how to run one training job across different kinds of graphics cards.
 
 ### Northeastern University HPC Research Lab · AI Infrastructure Researcher
 
@@ -107,7 +107,7 @@ His own venture studio and holding company, separate from Sideband. It is behind
 
 ## Projects
 
-- **[gpubridge](/products/gpubridge)** · A Sideband product ([repo](https://github.com/sidebandstudio/gpubridge)). An open-source PyTorch backend that joins NVIDIA and AMD GPUs in one training job. It cut a 1 GB cross-vendor all-reduce 2.7x with fp8 compression.
+- **[gpubridge](/products/gpubridge)** · A Sideband product ([repo](https://github.com/whoisaldo/gpubridge)). An open-source PyTorch backend that joins NVIDIA and AMD GPUs in one training job. It cut a 1 GB cross-vendor all-reduce 2.7x with fp8 compression.
 - **Artemis** · [Artemis](https://davidczartoryski.com/Artemis/), in development, finds the GPU, link or host that slowed a running job and can rebalance work.
 - **EternalTap** · his own Hercules Holdings venture, not a Sideband product. Wallet-native transit fare platform, built with a cofounder. Sold to universities and agencies, so there is no public site.
 - **CrediMax** · his own Hercules Holdings venture. [credimax.app](https://credimax.app/). Tells you which card to tap at checkout. Built solo.

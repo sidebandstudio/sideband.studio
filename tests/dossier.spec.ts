@@ -10,7 +10,7 @@ import { focusOnScreen, visit } from './helpers'
 const LANDING = { timeout: 15000 }
 
 const index = (page: import('@playwright/test').Page) =>
-  page.getByRole('navigation', { name: 'Sections of this dossier' })
+  page.getByRole('navigation', { name: 'Profile sections' })
 
 test('the section index jumps to a section by keyboard on desktop', async ({
   page,

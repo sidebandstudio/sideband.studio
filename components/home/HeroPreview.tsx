@@ -6,309 +6,212 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import ClientBadge from '@/components/ui/ClientBadge'
 import StatusBadge from '@/components/ui/StatusBadge'
 import { ArrowRightIcon } from '@/components/ui/Icons'
-import { cx } from '@/components/ui/cx'
+import { useAmbient } from '@/components/ui/motion'
 import type { HeroItem } from '@/lib/home-data'
-import type { ProductImageKind } from '@/lib/products'
 import styles from './HeroPreview.module.css'
 
 const PAGE_MS = 6000
 
-/** What each picture is, said under it, as on the product pages. */
-const KIND_LABEL: Record<ProductImageKind, string> = {
-  screenshot: 'Screenshot',
-  artwork: 'Artwork',
-  photo: 'Photo',
-  diagram: 'Diagram',
-}
-
-/** DESIGN.md: a product window floating over a backdrop is the one thing at rest that casts a shadow. */
-const WINDOW_SHADOW = 'shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)]' // taste-skill-ignore
-
 /**
- * A window onto the top-ranked products: one tab per product, a real
- * screenshot behind each, and a caption with its key number and a link to its
- * page. Tabs page on their own while the window is on screen, the browser
- * tab is visible and motion is allowed, and the Pause button beside the tabs
- * stops and restarts them. Hovering or focusing the window holds the current
- * product, and picking a tab pauses. Under reduced motion it never pages and
- * the button is not shown. Items arrive from the server in ranked order.
+ * A receiver for the studio’s apps. The keys are tabs and the screen is a
+ * link. Reading the screen holds the preview. Choosing a key leaves it on
+ * that product until Play is pressed, even after the pointer moves away.
  */
 export default function HeroPreview({ items }: { items: HeroItem[] }) {
-  const count = items.length
   const [active, setActive] = useState(0)
-  const [paging, setPaging] = useState(false)
-  const [cycle, setCycle] = useState(0)
   const [playing, setPlaying] = useState(true)
-  const frameRef = useRef<HTMLDivElement>(null)
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-  const listRef = useRef<HTMLDivElement>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const state = useRef({
-    visible: false,
-    hovered: false,
-    focused: false,
-    playing: true,
-  })
-  const timer = useRef<ReturnType<typeof setTimeout>>()
-  const reschedule = useRef<() => void>()
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const frame = useRef<HTMLDivElement>(null)
+  const keys = useRef<(HTMLButtonElement | null)[]>([])
+  const toggle = useRef<HTMLButtonElement>(null)
+  const visible = useAmbient(frame)
+  const paging = visible && playing && !hovered && !focused
+  const count = items.length
 
   useEffect(() => {
-    const frame = frameRef.current
-    if (!frame || typeof IntersectionObserver === 'undefined') return
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const events = new AbortController()
-    const opts = { signal: events.signal }
-    const s = state.current
-
-    const canPage = () =>
-      s.visible &&
-      !s.hovered &&
-      !s.focused &&
-      s.playing &&
-      document.visibilityState === 'visible' &&
-      !reducedMotion.matches
-
-    function schedule() {
-      if (timer.current !== undefined) clearTimeout(timer.current)
-      timer.current = undefined
-      if (!canPage()) return setPaging(false)
-      setPaging(true)
-      setCycle((c) => c + 1)
-      timer.current = setTimeout(() => {
-        timer.current = undefined
-        if (!canPage()) return setPaging(false)
-        setActive((i) => (i + 1) % count)
-        schedule()
-      }, PAGE_MS)
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        s.visible = entry.isIntersecting
-        schedule()
-      },
-      { threshold: 0.35 },
-    )
-    observer.observe(frame)
-
-    // The Pause button is the one part of the window that does not hold the
-    // product, so pressing Play starts paging at once.
-    const holds = (node: EventTarget | null) =>
-      node instanceof Node &&
-      frame.contains(node) &&
-      !toggleRef.current?.contains(node)
-    const on = (type: string, fn: (e: Event) => void) =>
-      frame.addEventListener(type, fn, opts)
-    on('pointerover', (e) => {
-      if ((e as PointerEvent).pointerType !== 'mouse') return
-      s.hovered = holds(e.target)
-      schedule()
-    })
-    on('pointerleave', () => {
-      s.hovered = false
-      schedule()
-    })
-    on('focusin', (e) => {
-      s.focused = holds(e.target)
-      schedule()
-    })
-    on('focusout', (e) => {
-      s.focused = holds((e as FocusEvent).relatedTarget)
-      schedule()
-    })
-    document.addEventListener('visibilitychange', schedule, opts)
-    reducedMotion.addEventListener('change', schedule, opts)
-    reschedule.current = schedule
-
-    return () => {
-      events.abort()
-      observer.disconnect()
-      if (timer.current !== undefined) clearTimeout(timer.current)
-    }
-  }, [count])
-
-  // The tabs sit in one scrolling row on narrow screens. Keep the selected
-  // one in view as it changes, without moving the page.
-  useEffect(() => {
-    const list = listRef.current
-    const tab = tabRefs.current[active]
-    if (!list || !tab) return
-    const start = tab.offsetLeft - list.scrollLeft
-    if (start >= 0 && start + tab.offsetWidth <= list.clientWidth) return
-    list.scrollTo({ left: tab.offsetLeft - 8 })
+    window.dispatchEvent(new Event('sideband:tune'))
   }, [active])
 
-  function setPlay(next: boolean) {
-    state.current.playing = next
-    setPlaying(next)
-    reschedule.current?.()
-  }
+  useEffect(() => {
+    if (!paging) return
+    const id = window.setTimeout(() => {
+      setActive((i) => (i + 1) % count)
+    }, PAGE_MS)
+    return () => window.clearTimeout(id)
+  }, [active, count, paging])
 
-  function pick(i: number) {
-    setPlay(false)
-    setActive(i)
+  function pick(index: number) {
+    setPlaying(false)
+    setActive(index)
   }
 
   function onKeyDown(e: KeyboardEvent) {
-    let next: number | null = null
-    if (e.key === 'ArrowRight') next = (active + 1) % count
-    if (e.key === 'ArrowLeft') next = (active - 1 + count) % count
-    if (e.key === 'Home') next = 0
-    if (e.key === 'End') next = count - 1
-    if (next === null) return
+    let next: number
+    switch (e.key) {
+      case 'ArrowRight':
+        next = (active + 1) % count
+        break
+      case 'ArrowLeft':
+        next = (active + count - 1) % count
+        break
+      case 'Home':
+        next = 0
+        break
+      case 'End':
+        next = count - 1
+        break
+      default:
+        return
+    }
     e.preventDefault()
     pick(next)
-    tabRefs.current[next]?.focus()
+    keys.current[next]?.focus({ preventScroll: true })
   }
 
   return (
     <div
-      ref={frameRef}
+      ref={frame}
+      className={styles.receiver}
       data-ui
-      className={cx(
-        'rounded-panel bg-sideband-surface p-2 md:p-3',
-        WINDOW_SHADOW,
-      )}
+      onPointerOver={(e) => {
+        if (e.pointerType === 'mouse') {
+          setHovered(!toggle.current?.contains(e.target as Node))
+        }
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(!toggle.current?.contains(e.target))}
+      onBlur={() => setFocused(false)}
     >
-      <div className="flex items-center gap-2 pb-2 md:pb-3">
-        <div
-          ref={listRef}
-          role="tablist"
-          aria-label="Products"
-          onKeyDown={onKeyDown}
-          className={cx(
-            'relative flex min-w-0 flex-1 gap-1 overflow-x-auto',
-            styles.scroller,
-          )}
-        >
-          {items.map((item, i) => {
-            const selected = i === active
-            return (
+      <div className={styles.chassis}>
+        <div className={styles.controls}>
+          <div
+            role="tablist"
+            aria-label="Projects"
+            onKeyDown={onKeyDown}
+            className={styles.keys}
+          >
+            {items.map((item, i) => (
               <button
+                type="button"
                 key={item.id}
                 ref={(el) => {
-                  tabRefs.current[i] = el
+                  keys.current[i] = el
                 }}
-                type="button"
                 role="tab"
+                aria-label={item.name}
                 id={`preview-tab-${item.id}`}
-                aria-selected={selected}
                 aria-controls={`preview-panel-${item.id}`}
-                tabIndex={selected ? 0 : -1}
+                aria-selected={active === i}
+                tabIndex={active === i ? 0 : -1}
                 onClick={() => pick(i)}
-                className={cx(
-                  'relative flex h-10 shrink-0 items-center gap-2 overflow-hidden rounded-full pl-2 pr-4 text-small font-medium transition-colors duration-hover ease-standard',
-                  selected
-                    ? 'bg-sideband-surface-3 text-sideband-text'
-                    : 'text-sideband-text-secondary hover:bg-sideband-surface-2 hover:text-sideband-text',
-                )}
+                className={styles.key}
               >
-                <Image
-                  src={item.icon}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="h-6 w-6 rounded-[22%]"
-                />
-                {item.name}
-                {selected && paging && (
-                  <span
-                    key={cycle}
-                    aria-hidden="true"
-                    className={styles.progress}
+                <span className={styles.cap}>
+                  {/* These small WebPs label the controls. Load them directly
+                      so every key is usable while the screenshots resize. */}
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    width={80}
+                    height={80}
+                    loading="eager"
+                    unoptimized
                   />
-                )}
+                </span>
+                <span aria-hidden="true" className={styles.tooltip}>
+                  {item.name}
+                </span>
               </button>
-            )
-          })}
-        </div>
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={() => setPlay(!playing)}
-          aria-label={
-            playing ? 'Pause the product preview' : 'Play the product preview'
-          }
-          className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-sideband-surface-2 pl-3 pr-4 text-small font-medium text-sideband-text-secondary transition-colors duration-hover ease-standard hover:bg-sideband-surface-3 hover:text-sideband-text motion-reduce:hidden"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            width={14}
-            height={14}
-            fill="currentColor"
+            ))}
+          </div>
+          <div aria-hidden="true" className={styles.grille} />
+          <button
+            ref={toggle}
+            type="button"
+            onClick={() => setPlaying(!playing)}
+            aria-label={
+              playing ? 'Pause the product preview' : 'Play the product preview'
+            }
+            className={`${styles.switch} motion-reduce:hidden`}
           >
-            {playing ? (
-              <path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" />
-            ) : (
-              <path d="M4.5 2.2 13.5 8l-9 5.8z" />
-            )}
-          </svg>
-          {playing ? 'Pause' : 'Play'}
-        </button>
-      </div>
+            <span className="sr-only">{playing ? 'Pause' : 'Play'}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              fill="currentColor"
+            >
+              {playing ? (
+                <path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" />
+              ) : (
+                <path d="M4.5 2.2 13.5 8l-9 5.8z" />
+              )}
+            </svg>
+          </button>
+        </div>
 
-      <div className="grid">
-        {items.map((item, i) => {
-          const shown = i === active
-          return (
+        <div className={styles.screen}>
+          {items.map((item, i) => (
             <div
               key={item.id}
               role="tabpanel"
               id={`preview-panel-${item.id}`}
               aria-labelledby={`preview-tab-${item.id}`}
-              aria-hidden={!shown}
-              className={cx(
-                'flex flex-col transition-opacity duration-ui ease-standard [grid-area:1/1]',
-                shown ? 'opacity-100' : 'pointer-events-none opacity-0',
-              )}
+              aria-hidden={i !== active}
+              className={styles.panel}
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-inner bg-sideband-black">
-                <Image
-                  src={item.shot.src}
-                  alt={item.shot.alt}
-                  fill
-                  sizes="(max-width: 1440px) 96vw, 1380px"
-                  priority={i === 0}
-                  quality={85}
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-col gap-4 px-2 pb-1 pt-4 sm:flex-row sm:items-center sm:justify-between md:px-3 md:pt-5">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-body font-medium text-sideband-text">
-                    {item.name}
-                    <StatusBadge status={item.status} />
-                    <ClientBadge client={item.client} />
-                  </p>
-                  <p className="text-small text-sideband-text-secondary">
-                    {item.category}
-                    <span aria-hidden="true"> &middot; </span>
-                    <span className="tabular-nums text-sideband-text">
-                      {item.figure.value}
-                    </span>{' '}
-                    {item.figure.label}
-                  </p>
-                  <p className="text-small text-sideband-muted">
-                    {KIND_LABEL[item.shot.kind]}
-                  </p>
-                </div>
-                <Link
-                  href={`/products/${item.id}`}
-                  tabIndex={shown ? 0 : -1}
-                  className="group inline-flex shrink-0 items-center gap-1.5 text-small font-medium text-sideband-text transition-colors duration-hover ease-standard hover:text-white"
-                >
-                  Open {item.name}
-                  <ArrowRightIcon
-                    size={14}
-                    className="transition-transform duration-hover ease-out group-hover:translate-x-1"
+              <Link
+                href={`/products/${item.id}`}
+                tabIndex={i === active ? 0 : -1}
+                aria-label={`Open ${item.name}`}
+                aria-describedby={`preview-tagline-${item.id} preview-shot-${item.id}`}
+                className={styles.link}
+              >
+                <div className={styles.shot} data-project={item.id}>
+                  <Image
+                    id={`preview-shot-${item.id}`}
+                    src={item.shot.src}
+                    alt={item.shot.alt}
+                    fill
+                    sizes="(max-width: 640px) 86vw, (max-width: 959px) 550px, (max-width: 1399px) 45vw, 630px"
+                    priority={i === 0}
+                    quality={85}
+                    className="object-cover object-top"
                   />
-                </Link>
-              </div>
+                </div>
+                <div className={styles.caption}>
+                  <div className="min-w-0">
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium">
+                      {item.name}
+                      <StatusBadge
+                        status={item.status}
+                        edition={item.edition}
+                      />
+                      <ClientBadge client={item.client} />
+                    </p>
+                    <p
+                      id={`preview-tagline-${item.id}`}
+                      className="mt-1 text-small text-sideband-text-secondary"
+                    >
+                      {item.tagline}
+                    </p>
+                  </div>
+                  <ArrowRightIcon size={20} className={styles.arrow} />
+                </div>
+              </Link>
             </div>
-          )
-        })}
+          ))}
+          {paging && (
+            <span
+              aria-hidden="true"
+              key={active}
+              style={{ animationDuration: `${PAGE_MS}ms` }}
+              className={styles.progress}
+            />
+          )}
+        </div>
       </div>
     </div>
   )

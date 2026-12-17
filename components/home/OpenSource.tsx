@@ -1,121 +1,90 @@
+import ArrowLink from '@/components/ui/ArrowLink'
 import Button from '@/components/ui/Button'
-import { cx } from '@/components/ui/cx'
+import { ArrowUpRightIcon, GitHubIcon, RepoIcon } from '@/components/ui/Icons'
 import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
-import SectionHeading from '@/components/ui/SectionHeading'
-import { ArrowUpRightIcon, GitHubIcon, RepoIcon } from '@/components/ui/Icons'
-import {
-  countWord,
-  type HomeData,
-  type OpenRepo,
-  type StudioFact,
-} from '@/lib/home-data'
+import Stat from '@/components/ui/Stat'
+import { formatDate } from '@/lib/format'
+import { type HomeData, type OpenRepo } from '@/lib/home-data'
 
-/**
- * The products whose own repo carries an OSI-approved license, and how the
- * studio ships: public repos and releases on GitHub. Every figure is derived.
- */
+/** Keep the studio totals separate from the list of licensed public repos. */
 export default function OpenSource({
+  stats,
+  syncedOn,
   repos,
-  facts,
+  latest,
   org,
-}: {
+}: Pick<HomeData, 'stats' | 'syncedOn' | 'latest' | 'org'> & {
   repos: OpenRepo[]
-  facts: StudioFact[]
-  org: HomeData['org']
 }) {
-  const licenses = Array.from(new Set(repos.map((r) => r.license)))
-
   return (
-    <Section id="open-source" labelledBy="open-source-title">
-      <div className="grid gap-x-16 gap-y-14 lg:grid-cols-12">
-        <div className="flex min-w-0 flex-col gap-10 lg:col-span-5">
-          <SectionHeading
-            id="open-source-title"
-            eyebrow="Open source"
-            title={
-              <>
-                {countWord(repos.length, true)} of our products
-                <br />
-                are open source.
-              </>
-            }
-            lede={`Their repos carry ${listJoin(licenses)} licenses, so you can read the code, build it yourself and change it.`}
-            actions={
-              <Button href={org.url} external variant="secondary">
-                <GitHubIcon size={15} />
-                github.com/{org.login}
-              </Button>
-            }
-          />
+    <Section id="open-source" labelledBy="open-source-title" className="!py-0">
+      <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+        <div>
+          <h2 id="open-source-title" className="text-head">
+            Take a look inside<span className="text-sideband-accent">.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-body text-sideband-text-secondary">
+            {repos.length} of our projects are open source. Read the code,
+            suggest a fix or make something of your own.
+          </p>
         </div>
+        <Button href={org.url} external variant="secondary">
+          <GitHubIcon size={16} />
+          github.com/{org.login}
+          <ArrowUpRightIcon />
+        </Button>
+      </Reveal>
 
-        <ul
-          aria-label="Open-source repositories"
-          className="flex min-w-0 flex-col gap-2 lg:col-span-7"
-        >
-          {repos.map((r, i) => (
-            <Reveal as="li" key={r.id} delay={i * 70}>
-              <RepoRow repo={r} />
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+      <ul
+        aria-label="Open-source repositories"
+        className="mt-9 grid gap-x-10 gap-y-2 lg:grid-cols-2"
+      >
+        {repos.map((r, i) => (
+          <Reveal as="li" key={r.id} delay={(i % 2) * 70}>
+            <RepoRow repo={r} />
+          </Reveal>
+        ))}
+      </ul>
 
-      <div className="mt-20 md:mt-24">
-        <Reveal>
-          <h3 className="text-lead font-medium text-sideband-text">
-            How we ship
-          </h3>
-        </Reveal>
-        <ul className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-3">
-          {facts.map((f, i) => (
-            <Reveal as="li" key={f.text} delay={i * 70}>
-              <Fact fact={f} />
+      <details className="group/details mt-8 border-t border-sideband-border py-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+          Studio activity on GitHub
+          <span
+            aria-hidden="true"
+            className="text-lead text-sideband-text-secondary group-open/details:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+        <div className="mt-8">
+          <Reveal className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <h3 className="text-lead font-medium">Across all our projects</h3>
+            <p className="text-small text-sideband-muted">Synced {syncedOn}</p>
+          </Reveal>
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-5">
+            {stats.map((s) => (
+              <Stat key={s.label} {...s} countUp className="justify-end" />
+            ))}
+          </dl>
+          {latest && (
+            <Reveal className="mt-8">
+              <ArrowLink
+                href={latest.url}
+                external
+                tone="muted"
+                className="text-small"
+              >
+                <span>
+                  Latest release, {latest.product} on {formatDate(latest.date)}{' '}
+                  · {latest.tag}
+                </span>
+              </ArrowLink>
             </Reveal>
-          ))}
-        </ul>
-      </div>
+          )}
+        </div>
+      </details>
     </Section>
-  )
-}
-
-function listJoin(items: string[]) {
-  if (items.length < 2) return items.join('')
-  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`
-}
-
-function Fact({ fact }: { fact: StudioFact }) {
-  const body = (
-    <>
-      <span className="text-head tabular-nums text-sideband-text">
-        {fact.value}
-      </span>
-      <span className="max-w-[22rem] text-body text-sideband-text-secondary transition-colors duration-hover ease-standard group-hover:text-sideband-text">
-        {fact.text}
-      </span>
-    </>
-  )
-  const cls = 'flex flex-col gap-3'
-  return fact.href ? (
-    <a
-      href={fact.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group ${cls}`}
-    >
-      {body}
-    </a>
-  ) : (
-    <p className={cls}>{body}</p>
-  )
-}
-
-function Stars({ stars, className }: { stars: number; className?: string }) {
-  return (
-    <span className={cx('text-small tabular-nums', className)}>
-      {stars.toLocaleString('en-US')} {stars === 1 ? 'star' : 'stars'}
-    </span>
   )
 }
 
@@ -126,36 +95,31 @@ function RepoRow({ repo }: { repo: OpenRepo }) {
       href={repo.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-start gap-4 rounded-panel bg-sideband-surface p-4 transition-colors duration-hover ease-standard hover:bg-sideband-surface-2 md:p-5"
+      className="group flex h-full items-start gap-3 rounded-inner py-4 transition-colors duration-hover hover:bg-sideband-surface sm:gap-4 sm:px-4"
     >
-      <RepoIcon
-        size={16}
-        className="mt-1 shrink-0 text-sideband-text-secondary"
-      />
+      <RepoIcon size={16} className="mt-1 shrink-0 text-sideband-muted" />
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-body font-medium text-sideband-text [overflow-wrap:anywhere]">
-          {owner}/<wbr />
+        <span className="text-body font-medium [overflow-wrap:anywhere]">
+          <span className="text-sideband-text-secondary">{owner}/</span>
+          <wbr />
           {name}
         </span>
-        <span className="flex flex-wrap gap-x-4 gap-y-1 text-small text-sideband-text-secondary">
-          <span>{repo.license} license</span>
+        <span className="flex flex-wrap gap-x-4 gap-y-1 text-small text-sideband-muted">
           {repo.language && <span>{repo.language}</span>}
-          <span className="tabular-nums">
-            {repo.commits.toLocaleString('en-US')} commits
-          </span>
+          <span>{repo.license} license</span>
+          {repo.stars > 0 && (
+            <span>
+              {repo.stars.toLocaleString('en-US')}{' '}
+              {repo.stars === 1 ? 'star' : 'stars'}
+            </span>
+          )}
+          <span>{repo.commits.toLocaleString('en-US')} commits</span>
           <span>Last push {repo.pushedOn}</span>
-          {repo.stars > 0 && <Stars stars={repo.stars} className="md:hidden" />}
         </span>
       </span>
-      {repo.stars > 0 && (
-        <Stars
-          stars={repo.stars}
-          className="mt-0.5 hidden shrink-0 text-sideband-muted md:inline"
-        />
-      )}
       <ArrowUpRightIcon
-        size={14}
-        className="mt-1 shrink-0 text-sideband-text-secondary transition-transform duration-hover ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        size={15}
+        className="mt-1.5 shrink-0 text-sideband-text-secondary transition-transform duration-hover ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
       />
     </a>
   )

@@ -23,6 +23,10 @@ test('products index lists every product in ranked order', async ({ page }) => {
     ),
   ).toEqual(ranked.map((_, i) => i + 1))
 
+  await page
+    .locator('main summary')
+    .filter({ hasText: 'How we order the projects' })
+    .click()
   const table = page.getByRole('region', {
     name: 'Ranking inputs and scores for every product',
   })
@@ -90,18 +94,14 @@ test('About counts client apps apart from Sideband’s own software', async ({
 }) => {
   const own = products.filter((p) => !p.client)
   const clients = products.filter((p) => p.client)
-  const live = (list: typeof products) =>
-    list.filter((p) => p.status === 'LIVE').length
   await visit(page, '/about')
-  const lede = page.locator('header', {
-    has: page.getByRole('heading', { level: 1 }),
-  })
-  await expect(lede).toContainText(
-    `It makes its own software: ${own.length} products so far, ${live(own)} of them live and ${own.length - live(own)} in development.`,
+  const story = page.locator('main')
+  await expect(story).toContainText(
+    `We’ve made ${own.length} projects of our own and ${clients.length} apps for local businesses.`,
   )
-  await expect(lede).toContainText(
-    `It has also built ${clients.length} apps for clients, ${live(clients) === clients.length ? 'both live' : `${live(clients)} of them live`}`,
-  )
+  await expect(
+    story.locator('a[href="/products/signature-cuts"]').first(),
+  ).toBeVisible()
 })
 
 test('a private repo is never linked, and its pages say the source is private', async ({
@@ -178,14 +178,13 @@ test('client apps carry a client badge and say who they were built for', async (
 
   for (const product of products) {
     await visit(page, `/products/${product.id}`)
-    const badge = page.getByText(`Client app for ${product.client?.name}`)
     const line = page.locator('[data-product-client]')
     if (!product.client) {
       await expect(page.getByText(/^Client app for /)).toHaveCount(0)
       await expect(line).toHaveCount(0)
       continue
     }
-    await expect(badge).toBeVisible()
+    await expect(line).toBeVisible()
     await expect(line).toHaveText(
       `Built for ${product.client.name} in ${product.client.location}.`,
     )
@@ -459,9 +458,9 @@ for (const product of products) {
     // Every image appears once, and the description is not repeated.
     for (const image of product.images)
       await expect(view(image.alt)).toHaveCount(1)
-    expect(await page.locator('main').innerText()).not.toContain(
-      product.description,
-    )
+    await expect(
+      page.locator('main').getByText(product.description, { exact: true }),
+    ).toHaveCount(1)
   })
 }
 

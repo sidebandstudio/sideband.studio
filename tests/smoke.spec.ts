@@ -15,10 +15,10 @@ test('homepage renders and primary navigation reaches products', async ({
   await visit(page, '/')
 
   await expect(
-    page.getByRole('heading', { name: /We build the things/i }),
+    page.getByRole('heading', { name: /Hi, we’re\s*Sideband/i }),
   ).toBeVisible()
 
-  await page.getByRole('link', { name: /View Products/i }).click()
+  await page.getByRole('link', { name: /Explore projects/i }).click()
   await expect(page).toHaveURL(/\/products$/)
 })
 
@@ -27,7 +27,7 @@ test('homepage preview tabs switch the visible product screenshot', async ({
 }) => {
   await visit(page, '/')
 
-  const tabs = page.getByRole('tablist', { name: 'Products' })
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
   await expect(tabs.getByRole('tab')).toHaveCount(6)
   await expect(tabs.getByRole('tab', { selected: true })).toHaveText(
     'EternalMonitor',
@@ -89,7 +89,7 @@ test('home Open source section lists only OSI-licensed product repos', async ({
   }
 })
 
-test('engineers index lists all founders and links to a dossier', async ({
+test('engineers index lists the team and links to a profile', async ({
   page,
 }) => {
   await visit(page, '/engineers')
@@ -230,8 +230,20 @@ test.describe('careers application', () => {
     const res = await visit(page, '/careers')
     expect(res?.status()).toBe(200)
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Join Sideband' }),
+      page.getByRole('heading', { level: 1, name: /Join the\s*studio\./ }),
     ).toBeVisible()
+
+    const disclosure = page.locator('#funding-note')
+    await expect(disclosure).toHaveText(
+      'We’re an unfunded indie studio. We can’t offer paid roles right now.',
+    )
+    await expect(disclosure).toBeInViewport()
+    await expect(page.locator('form')).toHaveAccessibleDescription(
+      /unfunded indie studio/,
+    )
+    await expect(
+      page.getByRole('button', { name: 'Send application' }),
+    ).toHaveAccessibleDescription('This is an unpaid collaboration.')
 
     // Nothing is sent until every field is valid.
     await send(page)
@@ -359,9 +371,9 @@ test.describe('careers application', () => {
       ).toHaveCount(1)
 
     const nav = page.getByRole('navigation', { name: 'Main' })
-    await nav.getByRole('link', { name: 'Careers' }).click()
+    await nav.getByRole('link', { name: 'Join us' }).click()
     await expect(page).toHaveURL(/\/careers$/)
-    await expect(nav.getByRole('link', { name: 'Careers' })).toHaveAttribute(
+    await expect(nav.getByRole('link', { name: 'Join us' })).toHaveAttribute(
       'aria-current',
       'page',
     )
@@ -378,7 +390,7 @@ test('mobile menu works from the keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'Open menu' }).focus()
   await page.keyboard.press('Enter')
   await expect(menu).toBeVisible()
-  await expect(menu.getByRole('link', { name: 'Products' })).toBeFocused()
+  await expect(menu.getByRole('link', { name: 'Projects' })).toBeFocused()
   expect(
     await page.evaluate(
       () => getComputedStyle(document.documentElement).overflow,
@@ -416,7 +428,7 @@ test('mobile menu works from the keyboard', async ({ page }) => {
   ).not.toBe('hidden')
 
   await page.getByRole('button', { name: 'Open menu' }).click()
-  await menu.getByRole('link', { name: 'Engineers' }).click()
+  await menu.getByRole('link', { name: 'People' }).click()
   await expect(page).toHaveURL(/\/engineers$/)
   await expect(menu).toBeHidden()
 })
@@ -436,7 +448,7 @@ test('footer links every product, in rank order, and every engineer', async ({
   await visit(page, '/about')
   const footer = page.getByRole('contentinfo')
   const productLinks = footer
-    .getByRole('navigation', { name: 'Products' })
+    .getByRole('navigation', { name: 'Projects' })
     .getByRole('link')
   await expect(productLinks).toHaveText(productsByRank().map((p) => p.name))
   expect(
@@ -445,7 +457,7 @@ test('footer links every product, in rank order, and every engineer', async ({
     ),
   ).toEqual(productsByRank().map((p) => `/products/${p.id}`))
   const engineerLinks = footer
-    .getByRole('navigation', { name: 'Engineers' })
+    .getByRole('navigation', { name: 'People' })
     .getByRole('link')
   await expect(engineerLinks).toHaveCount(engineers.length)
   expect(
@@ -472,7 +484,7 @@ test('choosing the current page in the mobile menu returns focus to the toggle',
   await page.getByRole('button', { name: 'Open menu' }).click()
   await page
     .locator('#mobile-menu')
-    .getByRole('link', { name: 'Products' })
+    .getByRole('link', { name: 'Projects' })
     .click()
 
   await expect(page.locator('#mobile-menu')).toBeHidden()

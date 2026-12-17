@@ -1,6 +1,6 @@
 # Ali Younes
 
-**Founding Engineer · Sideband**
+**Desktop & mobile · Sideband**
 
 > "I like to work with deeply architected systems. Most of my work tends to revolve around automating, but I usually just kinda build a solution to anything really. My favorite areas are systems, infrastructure, AI tooling and backend."
 
@@ -26,7 +26,7 @@ Portfolio: https://aliyounes.dev · GitHub: [@whoisaldo](https://github.com/whoi
 - **Philips:** SDE Co-op, System Integration, back part-time since Aug 2026
 - **Pinnatec Auto:** Lead Full Stack Engineer (part-time) on Virtual Link, since Sep 2026
 - **Pawtograder:** Backend Engineer on the grading server, since Aug 2026
-- **Sideband:** Founding engineer
+- **Sideband:** Desktop & mobile
 - Based in **Boston, MA**
 
 ---
@@ -72,11 +72,11 @@ Pitched, architected and shipped a zero-touch PXE deployment platform for a ~1,0
 
 He wrote up the Secure Boot work in [Zero-touch Windows deployment with Secure Boot still on](https://aliyounes.dev/blog/zero-touch-secure-boot).
 
-### Sideband · Founding Engineer
+### Sideband · Desktop & mobile
 
 **Boston, MA · 2025 – Present**
 
-Founding engineer of the studio, which began in Boston in 2025 as Eternal Reverse. It started as two people and is five founding engineers now. Wrote the Rust host and SwiftUI client behind EternalMonitor, the SwiftUI iOS app and Node API behind Exerly Fitness, and most of the studio site.
+Started the studio in Boston in 2025 as Eternal Reverse. Builds Clawtrate, EternalMonitor and tools for sharing music on Discord.
 
 ### Top Choice Realty · Frontend Developer Intern
 
@@ -103,9 +103,13 @@ Coursework: Data Structures & Algorithms · Object-Oriented Design · Systems Pr
 
 ## Projects
 
+- **[Clawtrate](/products/clawtrate)** · A Mac app for working with Claude Code and Codex across machines.
+- **[GitHub Reskin](/products/github-reskin)** · Custom colors and themes for GitHub and Gist.
+- **[Gossip](/products/gossip)** · A shared workspace for a team and its coding agents.
+
 - **[EternalMonitor](/products/eternal-monitor)** · iPad as a second display for Windows, mirrored or extended, over Wi-Fi or USB. Rust host and SwiftUI client with hardware H.264 encode and decode end to end.
 - **[Exerly Fitness](/products/exerly)** · React 19 web app, Node/Express API, an AI coach, and a native SwiftUI iOS client waiting on App Store review.
-- **[EternalRichPresence](/products/eternal-rich-presence)** · Windows tray app that puts Apple Music and Spotify on your Discord profile, with a Listen Along feature built on raw named pipes.
+- **[EternalRichPresence](/products/eternal-rich-presence)** · Shares the music you’re playing on Windows with friends on Discord. The public download is a beta. The 2.0 preview adds a Listening to card and simpler setup.
 - **[Signature Cuts 413](/products/signature-cuts)** · Marketing and booking site for a Chicopee barbershop, built free of charge.
 - **[Fade Empire](/products/fade-empire)** · Booking site for a Chicopee barbershop with race-safe Postgres booking, and an iPhone app for its barbers in testing on TestFlight.
 - **[EternalExchange](/products/eternal-exchange)** · A 39K-line Minecraft alchemy mod for Fabric 1.21.1 with a recipe-graph solver that prices every item at world load. Written up in [Porting ProjectE to Fabric](https://aliyounes.dev/blog/porting-projecte-to-fabric).

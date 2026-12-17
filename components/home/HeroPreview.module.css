@@ -1,31 +1,357 @@
-/* How long until the window pages to the next product. Only rendered while
-   it is paging, so reduced motion never shows it. */
+/* The screen and keys share one control surface. Size the details against
+   the instrument, which can be wider on a tablet than on a laptop. */
+.receiver {
+  container-type: inline-size;
+}
+
+[data-ui] .chassis {
+  display: flex;
+  flex-direction: column-reverse;
+  position: relative;
+  isolation: isolate;
+  padding: 2.6cqw;
+  border-radius: 5.4cqw;
+  background: var(--sideband-surface-3);
+  box-shadow:
+    0 14px 24px -6px rgb(0 0 0 / 70%),
+    0 38px 65px -16px rgb(0 0 0 / 75%);
+}
+
+/* The front edge extends just below the controls. All moving parts and
+   the display are HTML so the real product previews remain interactive. */
+.chassis::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1.6cqw;
+  background: url('/assets/sideband/receiver/housing.webp') center / 100% 100%
+    no-repeat;
+}
+
+[data-ui] .screen {
+  position: relative;
+  display: grid;
+  border-radius: 3cqw;
+  background: var(--sideband-black);
+  box-shadow:
+    0 0 0 0.55cqw var(--sideband-black),
+    0 0.25cqw 0.2cqw 0.55cqw rgb(255 255 255 / 24%),
+    0 -0.28cqw 0.25cqw 0.6cqw rgb(0 0 0 / 50%);
+}
+
+.panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: inherit;
+  transition: opacity var(--dur-ui) var(--ease-standard);
+}
+
+.panel[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.link:focus-visible {
+  border-radius: inherit;
+  outline-offset: 4px;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 1.9;
+  background: var(--sideband-black);
+}
+
+.shot[data-project='eternal-monitor'] {
+  background: #0b0b0b;
+}
+
+.shot[data-project='eternal-monitor'] img {
+  object-fit: contain;
+  object-position: center;
+  padding: 1cqw;
+}
+
+/* The listening card is nearly square. Keep the whole Discord demo in view. */
+.shot[data-project='eternal-rich-presence'] {
+  background: #fff3dd;
+}
+
+.shot[data-project='eternal-rich-presence'] img {
+  object-fit: contain;
+  object-position: center;
+  padding: 1.5cqw;
+}
+
+.caption {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(3cqw, 0.875rem) max(3.5cqw, 0.875rem);
+  background: var(--sideband-surface);
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}
+
 .progress {
   position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
   bottom: 0;
+  left: 4%;
+  width: 92%;
   height: 2px;
-  border-radius: 2px;
   background: var(--sideband-accent);
-  transform: scaleX(0);
   transform-origin: left;
-  animation: fill 6000ms linear forwards;
+  animation: fill linear both;
 }
 
 @keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
   to {
     transform: scaleX(1);
   }
 }
 
-/* One row of tabs that scrolls sideways on narrow screens. The cut-off tab at
-   the edge shows there is more, so the scrollbar itself is hidden. */
-.scroller {
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+.controls {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3.5cqw 0.6cqw 0.75cqw;
 }
 
-.scroller::-webkit-scrollbar {
+.keys {
+  display: flex;
+  width: 73%;
+  gap: 1.45cqw;
+}
+
+.key {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1;
+  min-height: 2rem;
+  background: var(--sideband-black);
+  border-radius: 22%;
+}
+
+.key:focus-visible,
+.switch:focus-visible {
+  outline-offset: 0.45cqw;
+}
+
+.key:focus-visible {
+  border-radius: 22%;
+}
+
+.cap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: -6% 1% 0;
+  background: url('/assets/sideband/receiver/key.webp') center / 100% 100%
+    no-repeat;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.cap img {
+  width: 60%;
+  border-radius: 23%;
+}
+
+.cap::after {
+  position: absolute;
+  content: '';
+  bottom: 10%;
+  width: 24%;
+  height: max(2px, 0.4cqw);
+  border-radius: 1rem;
+  background: var(--sideband-surface);
+}
+
+.key[aria-selected='true'] .cap::after {
+  background: var(--sideband-accent-hover);
+  width: 30%;
+}
+
+.key[aria-selected='true'] .cap {
+  filter: brightness(1.18);
+  transform: translateY(4%);
+}
+
+.key:active .cap {
+  transform: translateY(8%);
+}
+
+.tooltip {
   display: none;
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--sideband-text);
+  font-size: 0.875rem;
+  color: var(--sideband-black);
+  pointer-events: none;
+}
+
+.key:first-child .tooltip {
+  left: 0;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .key:hover .cap {
+    filter: brightness(1.25);
+  }
+  .key[aria-selected='false']:hover .tooltip {
+    display: block;
+  }
+}
+
+.grille {
+  height: 8cqw;
+  width: 9.33cqw;
+  background: url('/assets/sideband/receiver/grille.svg') center / 100% 100%
+    no-repeat;
+}
+
+.switch {
+  position: relative;
+  width: 11cqw;
+  min-width: 2rem;
+  aspect-ratio: 1;
+  background: var(--sideband-black) url('/assets/sideband/receiver/dial.webp')
+    center / 94% no-repeat;
+  border-radius: 50%;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.switch svg {
+  margin-inline: auto;
+  width: 35%;
+  height: auto;
+}
+
+.switch:active {
+  transform: translateY(0.4cqw);
+}
+
+.switch:hover {
+  filter: brightness(1.2);
+}
+
+.switch:focus-visible {
+  border-radius: 50%;
+}
+
+@container (max-width: 470px) {
+  .keys {
+    width: 83%;
+  }
+
+  .key::before,
+  .switch::before {
+    content: '';
+    position: absolute;
+    inset: -0.25rem -0.65cqw;
+  }
+  .key:last-child::before {
+    right: 0;
+  }
+
+  .grille {
+    display: none;
+  }
+
+  .switch {
+    width: 11.5cqw;
+  }
+
+  .key:nth-child(2) .tooltip {
+    left: -50%;
+    transform: none;
+  }
+
+  .caption {
+    gap: 0.5rem;
+  }
+}
+
+@container (max-width: 365px) {
+  .caption {
+    padding: 0.625rem 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .caption p:first-child {
+    column-gap: 0.375rem;
+    font-size: 0.875rem;
+  }
+
+  .caption p:first-child > span {
+    height: 1.375rem;
+    font-size: 0.75rem;
+    padding-inline: 0.375rem;
+  }
+
+  .arrow {
+    width: 1rem;
+  }
+}
+
+@container (max-width: 300px) {
+  .caption {
+    padding: 0.5rem 0.625rem;
+  }
+
+  .caption p:first-child > span {
+    background: transparent;
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  .arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keys {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .key {
+    max-width: min(13.5cqw, 4rem);
+  }
+  .grille {
+    display: none;
+  }
+  .key:last-child .tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
 }

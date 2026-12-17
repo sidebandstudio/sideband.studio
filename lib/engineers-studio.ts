@@ -4,6 +4,7 @@ import { engineers, type Engineer } from '@/lib/engineers'
 import { getGithubUser } from '@/lib/github'
 import {
   productRepo,
+  productLicense,
   products,
   rankedProducts,
   type Product,
@@ -28,7 +29,8 @@ export function studioFacts() {
     /** Sideband's own products, and the apps it built for clients (`client`). */
     own: statusSplit(products.filter((p) => !p.client)),
     clientApps: statusSplit(products.filter((p) => p.client)),
-    openSource: repos.filter((r) => !r.isPrivate).length,
+    openSource: products.filter((product) => productLicense(product).openSource)
+      .length,
     stars: repos.reduce((sum, r) => sum + r.stars, 0),
     releases: repos.reduce((sum, r) => sum + r.releases, 0),
     downloads: repos.reduce((sum, r) => sum + r.downloads, 0),
@@ -110,7 +112,7 @@ export function studioTimeline(): TimelineYear[] {
       date: r.role!.startDate,
       year: r.ym.year,
       order: order(r.ym),
-      text: `${r.engineer.name} joins as ${r.role!.role}.`,
+      text: `${r.engineer.name} joins the studio.`,
       engineer: r.engineer.id,
     })
   // The rename shipped in sidebandstudio/sideband.studio PR #22, merged 1 Sep 2026.

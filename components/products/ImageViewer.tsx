@@ -320,7 +320,7 @@ export function ViewableImage({
           </svg>
         </span>
       </button>
-      <figcaption className="flex flex-col gap-1">
+      <figcaption className="flex flex-col gap-1 [overflow-wrap:anywhere]">
         <p className="text-small text-sideband-text-secondary">
           <span className="text-sideband-text">{KIND_LABEL[image.kind]}.</span>{' '}
           {image.alt}

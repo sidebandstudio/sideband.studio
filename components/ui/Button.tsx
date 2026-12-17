@@ -17,6 +17,7 @@ interface ButtonProps {
   size?: 'md' | 'lg'
   type?: 'button' | 'submit'
   disabled?: boolean
+  'aria-describedby'?: string
   onClick?: MouseEventHandler<HTMLElement>
   className?: string
 }
@@ -46,6 +47,7 @@ export default function Button({
   size = 'md',
   type = 'button',
   disabled,
+  'aria-describedby': describedBy,
   onClick,
   className,
 }: ButtonProps) {
@@ -53,7 +55,13 @@ export default function Button({
 
   if (href === undefined) {
     return (
-      <button type={type} disabled={disabled} onClick={onClick} className={cls}>
+      <button
+        type={type}
+        aria-describedby={describedBy}
+        disabled={disabled}
+        onClick={onClick}
+        className={cls}
+      >
         {children}
       </button>
     )
@@ -61,7 +69,12 @@ export default function Button({
 
   if (href.startsWith('/') || href.startsWith('#')) {
     return (
-      <Link href={href} onClick={onClick} className={cls}>
+      <Link
+        href={href}
+        aria-describedby={describedBy}
+        onClick={onClick}
+        className={cls}
+      >
         {children}
       </Link>
     )
@@ -70,6 +83,7 @@ export default function Button({
   return (
     <a
       href={href}
+      aria-describedby={describedBy}
       onClick={onClick}
       className={cls}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}

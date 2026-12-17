@@ -1,83 +1,75 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import Section from '@/components/ui/Section'
-import SectionHeading from '@/components/ui/SectionHeading'
+import Image from 'next/image'
+import ArrowLink from '@/components/ui/ArrowLink'
+import Eyebrow from '@/components/ui/Eyebrow'
 import Reveal from '@/components/ui/Reveal'
-import { ArrowRightIcon } from '@/components/ui/Icons'
+import Section from '@/components/ui/Section'
 import ApplicationForm from '@/components/contact/ApplicationForm'
-import { engineers } from '@/lib/engineers'
-import { capitalize, countWord } from '@/lib/engineers-view'
 import { pageMetadata } from '@/lib/metadata'
 
-const count = countWord(engineers.length)
+const fundingNote =
+  'We’re an unfunded indie studio. We can’t offer paid roles right now.'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Careers · Sideband',
-  description:
-    'Apply to join Sideband. Tell us what you want to work on and add links or files. Applications go straight to one of the founding engineers.',
+  title: 'Join us · Unpaid collaboration · Sideband',
+  socialTitle: 'Unpaid collaboration at Sideband',
+  description: `${fundingNote} If you’d like to collaborate on an unpaid project, tell us what you’d like to make.`,
   path: '/careers',
 })
 
-const ROW =
-  'group flex flex-wrap items-center gap-x-4 gap-y-1 rounded-inner bg-sideband-surface px-5 py-4 transition-colors duration-hover hover:bg-sideband-surface-2'
-
-const pages = [
-  { href: '/products', label: 'Products', text: 'See what we build' },
-  { href: '/engineers', label: 'Engineers', text: 'Meet the engineers' },
-  { href: '/about', label: 'About', text: 'How the studio works' },
-]
-
 export default function CareersPage() {
   return (
-    <Section labelledBy="careers-title" className="!pt-32">
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20">
-        <div>
-          <SectionHeading
-            as="h1"
-            id="careers-title"
+    <Section labelledBy="careers-title" className="!pt-28 sm:!pt-36">
+      <div className="grid items-start gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-28">
+        <header data-wave="form">
+          <Reveal
             trigger="mount"
-            title="Join Sideband"
-            lede={`${capitalize(count)} founding engineers build Sideband and its products. If you want to build with us, tell us what you want to work on and show us what you have made. Applications go to one of the founding engineers.`}
-          />
-
-          <Reveal trigger="mount" delay={280}>
-            <h2 className="mt-12 text-body font-medium text-sideband-text">
-              Before you apply
-            </h2>
-            <ul className="mt-5 space-y-3">
-              {pages.map((p) => (
-                <li key={p.href}>
-                  <Link href={p.href} className={ROW}>
-                    <span className="w-20 shrink-0 text-small text-sideband-muted">
-                      {p.label}
-                    </span>
-                    <span className="flex flex-auto items-center gap-2 text-body text-sideband-text">
-                      {p.text}
-                      <ArrowRightIcon
-                        size={13}
-                        className="ml-auto shrink-0 text-sideband-muted transition-transform duration-hover ease-out group-hover:translate-x-1"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <a href="mailto:hello@sideband.studio" className={ROW}>
-                  <span className="w-20 shrink-0 text-small text-sideband-muted">
-                    Email
-                  </span>
-                  <span className="flex-auto text-body text-sideband-text">
-                    hello@
-                    <wbr />
-                    sideband.studio
-                  </span>
-                </a>
-              </li>
-            </ul>
+            className="flex items-center justify-between gap-3"
+          >
+            <Eyebrow>Unpaid collaboration</Eyebrow>
+            <Image
+              src="/assets/sideband/studio/plus.webp"
+              width={950}
+              height={615}
+              alt=""
+              sizes="110px"
+              className="w-[6.5rem] shrink-0 lg:hidden"
+            />
           </Reveal>
-        </div>
-
-        <Reveal trigger="mount" delay={210}>
+          <Reveal trigger="mount" delay={70}>
+            <h1 id="careers-title" className="mt-3 text-display lg:mt-6">
+              Join the
+              <br className="hidden lg:block" /> studio
+              <span className="text-sideband-accent">.</span>
+            </h1>
+            <p
+              id="funding-note"
+              className="mt-6 max-w-[28rem] text-lead font-medium text-sideband-text"
+            >
+              {fundingNote}
+            </p>
+            <p className="mt-5 max-w-[28rem] text-body text-sideband-text-secondary">
+              If you’d still like to make something together, tell us which
+              project caught your eye or pitch an idea of your own. Show us a
+              little of what you’ve made.
+            </p>
+          </Reveal>
+          <Reveal trigger="mount" delay={140}>
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-small">
+              <ArrowLink href="/products">See our projects</ArrowLink>
+              <ArrowLink href="/engineers">Meet the team</ArrowLink>
+            </div>
+            <Image
+              src="/assets/sideband/studio/plus.webp"
+              width={950}
+              height={615}
+              alt=""
+              sizes="310px"
+              className="mt-10 hidden w-[67%] max-w-[20rem] lg:block"
+            />
+          </Reveal>
+        </header>
+        <Reveal trigger="mount" delay={140} className="min-w-0">
           <ApplicationForm />
         </Reveal>
       </div>

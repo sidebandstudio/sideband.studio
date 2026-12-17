@@ -2,17 +2,9 @@
 /**
  * Content consistency check.
  *
- * lib/engineers.ts and lib/products.ts are the single source of truth for how
- * many founders and products the studio has. Those counts are also written out
- * in prose all over the site ("Three founders.", "Six products.", "Four live,
- * two in active development."). This script re-derives the counts from the data
- * and fails if any prose disagrees — so adding an engineer or a product forces
- * the copy that mentions the count to be updated too.
- *
- * It also catches stale head-count phrasings generically: with three founders,
- * any "two-person studio" / "two founders" / "two founding engineers" left
- * behind is flagged, because the number word no longer matches the source of
- * truth. "Co-founder" is not a count ("co" is not a number word) and is skipped.
+ * Check current team and project counts against lib/engineers.ts and
+ * lib/products.ts. Historical headcounts are handled separately below.
+ * The team uses individual specialties on all studio pages.
  *
  * Extend it by adding a fact to FACTS below. See AGENT_NOTES.md → Single Source
  * of Truth.
@@ -91,12 +83,7 @@ if (liveCount + devCount !== productCount) {
 // lib/ only the studio's own team nouns and "N products" are checked. ---
 const FACTS = [
   {
-    label: 'founder count',
-    expected: engineerCount,
-    re: /\b([a-z]+)[- ](?:co-?founders?|founders?|founding engineers?)\b/gi,
-  },
-  {
-    label: 'founder count',
+    label: 'team size',
     expected: engineerCount,
     prose: true,
     re: /\b([a-z]+)[- ](?:engineers?|person|people|friends?)\b/gi,
@@ -104,7 +91,7 @@ const FACTS = [
   {
     // "Now there are five of us". "One of us" means a single member, not a
     // head count, so it is skipped.
-    label: 'founder count',
+    label: 'team size',
     expected: engineerCount,
     prose: true,
     re: /\b(?!one\b)([a-z]+) of us\b/gi,
@@ -116,9 +103,16 @@ const FACTS = [
     re: /\b([a-z]+) products?\b(?! of (?:its|our) own)/gi,
   },
   {
+    // Other companies' project counts appear in personal work histories.
+    label: 'total project count',
+    expected: productCount,
+    prose: true,
+    re: /\b([a-z]+) projects?\b(?! of (?:its|our) own)/gi,
+  },
+  {
     label: 'own product count',
     expected: ownCount,
-    re: /\b([a-z]+) (?:own products?|products? of (?:its|our) own)\b/gi,
+    re: /\b([a-z]+) (?:own (?:products?|projects?)|(?:products?|projects?) of (?:its|our) own)\b/gi,
   },
   {
     label: 'client app count',
@@ -181,6 +175,10 @@ for (const file of files) {
   read(file)
     .split('\n')
     .forEach((line, i) => {
+      if (/\bfounding engineers?\b/i.test(line))
+        preflight.push(
+          `${file}:${i + 1} — use the person’s specialty in place of the old studio title.`,
+        )
       for (const fact of FACTS) {
         if (fact.prose && !proseFiles.has(file)) continue
         fact.re.lastIndex = 0
@@ -204,7 +202,7 @@ for (const file of files) {
     })
 }
 
-const summary = `${engineerCount} founders, ${productCount} products (${liveCount} live, ${devCount} in development, ${ownCount} own and ${clientCount} client apps)`
+const summary = `${engineerCount} team members, ${productCount} products (${liveCount} live, ${devCount} in development, ${ownCount} own and ${clientCount} client apps)`
 
 if (preflight.length) {
   console.error('✖ Consistency check could not run:')

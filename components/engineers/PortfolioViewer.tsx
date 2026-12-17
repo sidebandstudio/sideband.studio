@@ -19,7 +19,7 @@ function Frames({ page, first }: { page: PortfolioPage; first: string }) {
           className="overflow-hidden rounded-panel bg-sideband-surface-2"
         >
           <div className="flex h-10 items-center gap-2 px-4">
-            <span aria-hidden="true" className="flex gap-1.5">
+            <span aria-hidden="true" className="hidden gap-1.5 sm:flex">
               <span className="h-2.5 w-2.5 rounded-full bg-sideband-surface-3" />
               <span className="h-2.5 w-2.5 rounded-full bg-sideband-surface-3" />
               <span className="h-2.5 w-2.5 rounded-full bg-sideband-surface-3" />
@@ -28,12 +28,12 @@ function Frames({ page, first }: { page: PortfolioPage; first: string }) {
               href={page.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mx-auto flex h-7 min-w-0 max-w-[70%] items-center gap-1.5 truncate rounded-full bg-sideband-black/60 px-4 text-small text-sideband-text-secondary transition-colors duration-hover hover:text-sideband-text"
+              className="mx-auto flex h-7 min-w-0 max-w-full items-center sm:max-w-[70%] gap-1.5 truncate rounded-full bg-sideband-black/60 px-4 text-small text-sideband-text-secondary transition-colors duration-hover hover:text-sideband-text"
             >
               <span className="truncate">{where}</span>
               <ArrowUpRightIcon size={11} className="shrink-0" />
             </a>
-            <span aria-hidden="true" className="w-[46px]" />
+            <span aria-hidden="true" className="hidden w-[46px] sm:block" />
           </div>
           <Image
             src={page.desktop.src}

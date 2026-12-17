@@ -1,6 +1,6 @@
 # Karan Anand
 
-**Founding Engineer · Sideband**
+**Systems design · Sideband**
 
 > "Computer science student at the University of Manitoba. I build things that work, then find new ways to break them."
 
@@ -19,7 +19,7 @@ Portfolio: https://karan4248.github.io/Portfolio/ · GitHub: [@Karan4248](https:
 
 ## Now
 
-- **Founding Engineer at Sideband** since Aug 2026
+- **Systems design at Sideband** since Aug 2026
 - Computer Science at the **University of Manitoba**
 - Open to Summer 2027 SWE internships
 - Based in **Winnipeg, MB**
@@ -28,11 +28,11 @@ Portfolio: https://karan4248.github.io/Portfolio/ · GitHub: [@Karan4248](https:
 
 ## Experience
 
-### Sideband · Founding Engineer
+### Sideband · Systems design
 
 **Winnipeg, MB (Remote) · Aug 2026 – Present**
 
-Joined the studio as a founding engineer, working on systems design: architecture and technical planning for the product lineup.
+Plans how new projects fit together, from the first sketch of a feature to the systems behind it.
 
 ### Staged · Co-Founder & Developer
 

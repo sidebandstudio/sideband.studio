@@ -1,12 +1,13 @@
 import { test, expect, type Page } from '@playwright/test'
 import { engineers } from '../lib/engineers'
+import { teamCalendar } from '../lib/engineers-github'
+import { formatDate } from '../lib/format'
 import {
   productLicense,
   productRepo,
   productsByRank,
   RANKING_WEIGHTS,
 } from '../lib/products'
-import { countWord } from '../lib/home-data'
 import { horizontalOverflow, visit } from './helpers'
 
 const ranked = productsByRank()
@@ -15,14 +16,14 @@ test('hero calls to action reach products and engineers', async ({ page }) => {
   await visit(page, '/')
   const hero = page.locator('section[aria-labelledby="hero-title"]')
   await expect(
-    hero.getByRole('heading', { level: 1, name: /We build the things/ }),
+    hero.getByRole('heading', { level: 1, name: /Hi, we’re\s*Sideband/ }),
   ).toBeVisible()
 
-  await hero.getByRole('link', { name: 'View products' }).click()
+  await hero.getByRole('link', { name: 'Explore projects' }).click()
   await expect(page).toHaveURL(/\/products$/)
 
   await visit(page, '/')
-  await hero.getByRole('link', { name: 'Meet the engineers' }).click()
+  await hero.getByRole('link', { name: 'Meet the team' }).click()
   await expect(page).toHaveURL(/\/engineers$/)
 })
 
@@ -30,11 +31,50 @@ test('the hero preview links the selected product to its page', async ({
   page,
 }) => {
   await visit(page, '/')
-  const tabs = page.getByRole('tablist', { name: 'Products' })
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
   await tabs.getByRole('tab', { name: 'EternalRichPresence' }).click()
   const panel = page.getByRole('tabpanel', { name: 'EternalRichPresence' })
   await panel.getByRole('link', { name: 'Open EternalRichPresence' }).click()
   await expect(page).toHaveURL(/\/products\/eternal-rich-presence$/)
+})
+
+test('preview keys wrap and keep just the selected product in the tab order', async ({
+  page,
+}) => {
+  await visit(page, '/')
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
+  const previews = ranked.filter((p) => p.icon).slice(0, 6)
+  await tabs.getByRole('tab', { selected: true }).focus()
+  const last = previews.length - 1
+  for (const [key, index] of [
+    ['Home', 0],
+    ['ArrowLeft', last],
+    ['ArrowRight', 0],
+    ['End', last],
+  ] as const) {
+    await page.keyboard.press(key)
+    const product = previews[index]
+    await expect(
+      tabs.getByRole('tab', { selected: true, name: product.name }),
+    ).toBeFocused()
+    const panel = page.getByRole('tabpanel')
+    await expect(panel).toHaveCount(1)
+    await expect(panel.getByRole('link')).toHaveAttribute(
+      'href',
+      `/products/${product.id}`,
+    )
+    await expect(panel).toContainText(product.tagline)
+  }
+  // Manual selection stops playback. The only controls after the keys
+  // are the resume button and the link on the screen.
+  await page.keyboard.press('Tab')
+  await expect(
+    page.getByRole('button', { name: 'Play the product preview' }),
+  ).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('tabpanel').getByRole('link')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(new RegExp(`/products/${previews[last].id}$`))
 })
 
 test('the products section links every product in ranked order', async ({
@@ -43,7 +83,7 @@ test('the products section links every product in ranked order', async ({
   await visit(page, '/')
   const section = page.locator('#products')
   const hrefs = await section
-    .locator('ol > li a[href^="/products/"]')
+    .locator('li a[href^="/products/"]')
     .evaluateAll((links) =>
       links
         .map((a) => a.getAttribute('href')!)
@@ -51,27 +91,28 @@ test('the products section links every product in ranked order', async ({
     )
   expect(hrefs).toEqual(ranked.map((p) => `/products/${p.id}`))
   await expect(
-    section.getByRole('link', { name: 'How the ranking works' }),
-  ).toHaveAttribute('href', '/products#ranking')
-  await expect(
-    section.getByRole('link', { name: `All ${ranked.length} products` }),
+    section.getByRole('link', { name: `All ${ranked.length} projects` }),
   ).toHaveAttribute('href', '/products')
 })
 
-test('the products section features three videos and one strip for the rest', async ({
+test('the products section features three videos and an icon grid for the rest', async ({
   page,
 }) => {
   await visit(page, '/')
   const section = page.locator('#products')
   await expect(section.locator('[data-product-video]')).toHaveCount(3)
-  const strip = section.getByRole('list', {
-    name: `Products ranked 4 to ${ranked.length}`,
+  const grid = section.getByRole('list', {
+    name: 'More projects',
   })
-  await expect(strip.getByRole('link')).toHaveText(
+  await expect(grid.getByRole('link', { name: 'Browse all' })).toHaveAttribute(
+    'href',
+    '/products',
+  )
+  await expect(grid.locator('a[href^="/products/"]')).toHaveText(
     ranked.slice(3).map((p) => p.name),
   )
-  // One or two lines of chips on a desktop.
-  const tops = await strip
+  // All the other products fit into two rows on a desktop.
+  const tops = await grid
     .getByRole('link')
     .evaluateAll((links) =>
       links.map((a) => Math.round(a.getBoundingClientRect().top)),
@@ -79,17 +120,22 @@ test('the products section features three videos and one strip for the rest', as
   expect(new Set(tops).size).toBeLessThanOrEqual(2)
 })
 
-test('the products section describes the GitHub ranking with its weights', async ({
+test('the project list explains the GitHub ranking and its weights on request', async ({
   page,
 }) => {
-  await visit(page, '/')
-  const section = page.locator('#products')
-  await expect(section.locator('h2')).toContainText('ranked on GitHub')
+  await visit(page, '/products')
+  const section = page.locator('#ranking')
+  await expect(section).toBeHidden()
+  const more = page
+    .locator('main summary')
+    .filter({ hasText: 'How we order the projects' })
+  await more.press('Enter')
+  await expect(section).toBeVisible()
   await expect(section).toContainText(
-    `${Math.round(RANKING_WEIGHTS.popularity * 100)}% popularity`,
+    `${Math.round(RANKING_WEIGHTS.popularity * 100)}%`,
   )
   await expect(section).toContainText(
-    `${Math.round(RANKING_WEIGHTS.scope * 100)}% scope`,
+    `${Math.round(RANKING_WEIGHTS.scope * 100)}%`,
   )
   await expect(page.locator('main')).not.toContainText(
     /by use|most used|order of use/i,
@@ -126,11 +172,15 @@ test('the team section counts and titles every engineer from the data', async ({
 }) => {
   await visit(page, '/')
   const team = page.locator('#team')
-  await expect(team.locator('h2')).toHaveText(
-    new RegExp(
-      `^Built by ${countWord(engineers.length)}\\s*founding engineers\\.$`,
-    ),
-  )
+  await expect(team.locator('h2')).toHaveText('The people behind it.')
+  const links = team.locator('article h3')
+  await expect(links).toHaveText([
+    'Ali Younes',
+    'Naman Rusia',
+    'Ali Tleis',
+    'David Czartoryski',
+    'Karan Anand',
+  ])
   await expect(team.locator('article')).toHaveCount(engineers.length)
   for (const engineer of engineers) {
     const row = team.locator('article', {
@@ -139,17 +189,37 @@ test('the team section counts and titles every engineer from the data', async ({
     await expect(row).toContainText(engineer.role)
   }
   await expect(page.locator('main')).not.toContainText(
-    /\b(?:co-?founders?|founders|friends)\b/i,
+    /\b(?:co-?founders?|founders|founding engineers?)\b/i,
   )
 })
 
-test('team product chips link to each product the engineer works on', async ({
+test('the team calendar lets phone users explore the whole year', async ({
   page,
 }) => {
-  await visit(page, '/')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await visit(page, '/engineers')
+  const { summary } = teamCalendar()
+  const team = page.locator('section[aria-labelledby="team-title"]')
+  await expect(team.locator('#team-graph-summary')).toContainText(
+    summary.total.toLocaleString('en-US'),
+  )
+  const calendar = team.getByRole('group', { name: /Contribution calendar/ })
+  const readout = team.locator('#team-graph-summary-readout')
+  await team.getByRole('button', { name: 'Show the whole year' }).click()
+  await calendar.press('Home')
+  await expect(readout).toContainText(formatDate(summary.firstDay))
+  await calendar.press('End')
+  await expect(readout).toContainText(formatDate(summary.lastDay))
+  await expect(team.getByRole('button', { pressed: true })).toBeVisible()
+})
+
+test('team product icons link to each product the engineer works on', async ({
+  page,
+}) => {
+  await visit(page, '/engineers')
   for (const engineer of engineers) {
     const list = page.getByRole('list', {
-      name: `Products ${engineer.name} works on`,
+      name: `Projects by ${engineer.name}`,
     })
     const own = ranked.filter((p) => p.engineers.includes(engineer.id))
     if (own.length === 0) {
@@ -198,8 +268,8 @@ test('open source lists exactly the OSI-licensed product repos', async ({
         `${repo.stars.toLocaleString('en-US')} ${repo.stars === 1 ? 'star' : 'stars'}`,
       )
   }
-  await expect(page.locator('#open-source h2')).toContainText(
-    `${countWord(open.length, true)} of our products`,
+  await expect(page.locator('#open-source')).toContainText(
+    `${open.length} of our projects are open source`,
   )
 })
 
@@ -250,6 +320,7 @@ test('under reduced motion every section is visible and complete', async ({
   )
   expect(hidden).toEqual([])
 
+  await page.locator('#open-source summary').click()
   // Stats show their final figures, with no count-up.
   const shown = await page
     .locator('dd span[aria-hidden]')
@@ -263,7 +334,7 @@ test('under reduced motion every section is visible and complete', async ({
   await expect(
     page.getByRole('button', { name: /the product preview/ }),
   ).toBeHidden()
-  const tabs = page.getByRole('tablist', { name: 'Products' })
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
   await page.waitForTimeout(6500)
   await expect(tabs.getByRole('tab', { selected: true })).toHaveText(
     ranked.find((p) => p.icon)!.name,
@@ -297,7 +368,7 @@ test('both hero actions share one row at 360px', async ({ page }) => {
   await visit(page, '/')
   const hero = page.locator('section[aria-labelledby="hero-title"]')
   const tops = await Promise.all(
-    ['View products', 'Meet the engineers'].map(async (name) =>
+    ['Explore projects', 'Meet the team'].map(async (name) =>
       Math.round(
         (await hero.getByRole('link', { name }).boundingBox())?.y ?? -1,
       ),
@@ -309,10 +380,11 @@ test('both hero actions share one row at 360px', async ({ page }) => {
 })
 
 for (const [width, height] of [
+  [320, 568],
   [360, 640],
   [390, 844],
 ]) {
-  test(`the first screen at ${width}px shows a product screenshot`, async ({
+  test(`the first screen at ${width}px shows a product screenshot and all preview keys`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height })
@@ -328,10 +400,26 @@ for (const [width, height] of [
     expect(box.y).toBeGreaterThan(0)
     expect(box.y + box.height).toBeLessThanOrEqual(height)
 
-    // The tabs are one row that scrolls, and the keyboard brings the last
-    // one into view.
-    const tabs = page.getByRole('tablist', { name: 'Products' })
+    // All six keys share a single row with the playback control.
+    const tabs = page.getByRole('tablist', { name: 'Projects' })
+    await expect
+      .poll(() =>
+        tabs.evaluate(
+          (row) =>
+            Array.from(row.querySelectorAll('img')).filter(
+              (icon) => icon.naturalWidth > 0,
+            ).length,
+        ),
+      )
+      .toBe(6)
     expect((await tabs.boundingBox())!.height).toBeLessThan(60)
+    await expect(tabs).toBeInViewport({ ratio: 1 })
+    expect(await tabs.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    )
+    await expect(
+      page.getByRole('button', { name: 'Pause the product preview' }),
+    ).toBeInViewport({ ratio: 1 })
     await tabs.getByRole('tab', { selected: true }).focus()
     await page.keyboard.press('End')
     const last = tabs.getByRole('tab').last()
@@ -349,7 +437,7 @@ for (const [width, height] of [
 test('the pause button stops and restarts the preview', async ({ page }) => {
   test.setTimeout(60000)
   await visit(page, '/')
-  const tabs = page.getByRole('tablist', { name: 'Products' })
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
   const selected = () => tabs.getByRole('tab', { selected: true }).textContent()
   // Bring the whole window on screen, below the navbar.
   await tabs.evaluate((el) =>
@@ -381,7 +469,7 @@ test('the pause button stops and restarts the preview', async ({ page }) => {
 test('the preview does not page while it is off screen', async ({ page }) => {
   test.setTimeout(30000)
   await visit(page, '/')
-  const tabs = page.getByRole('tablist', { name: 'Products' })
+  const tabs = page.getByRole('tablist', { name: 'Projects' })
   await page.locator('#open-source').scrollIntoViewIfNeeded()
   await page.waitForTimeout(7000)
   await expect(tabs.getByRole('tab').first()).toHaveAttribute(
@@ -430,6 +518,7 @@ test('release and last-push dates read the same on the home page and the product
   }
 
   await visit(page, '/')
+  await page.locator('#open-source summary').click()
   const main = page.getByRole('main')
   for (const p of checked) {
     const { release, push } = shown.get(p.id)!

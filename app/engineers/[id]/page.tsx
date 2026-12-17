@@ -30,7 +30,6 @@ import { imageSizes } from '@/lib/engineers-media'
 import { pageMetadata } from '@/lib/metadata'
 import {
   capitalize,
-  countWord,
   firstName,
   groupExperience,
   groupProjects,
@@ -48,7 +47,7 @@ export function generateMetadata({
   params: { id: string }
 }): Metadata {
   const e = getEngineerById(params.id)
-  if (!e) return { title: 'Engineer not found · Sideband' }
+  if (!e) return { title: 'Profile not found · Sideband' }
   return pageMetadata({
     title: `${e.name} · ${e.role} · Sideband`,
     description: e.shortBio,
@@ -80,7 +79,10 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
   const links = publishedLinks(engineer)
   const groups = groupExperience(engineer.experience ?? [])
   const projects = groupProjects(engineer)
-  const projectCount = engineer.projects?.length ?? 0
+  const projectCount = Object.values(projects).reduce(
+    (n, group) => n + group.length,
+    0,
+  )
   const parts = [
     projects.studio.length > 0 &&
       `${projects.studio.length} ${projects.studio.length === 1 ? 'is a Sideband product' : 'are Sideband products'}`,
@@ -117,22 +119,25 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
   const hasEducation =
     (engineer.education?.length ?? 0) > 0 || (engineer.skills?.length ?? 0) > 0
   const index = [
-    gh && { id: 'github', label: 'GitHub' },
-    engineer.portfolio && { id: 'site', label: 'Own site' },
     { id: 'about', label: `About ${first}` },
-    groups.length > 0 && { id: 'experience', label: 'Experience' },
     projectCount > 0 && { id: 'projects', label: 'Projects' },
+    lifestyle.length > 0 && { id: 'off-duty', label: 'Off duty' },
+    engineer.portfolio && { id: 'site', label: 'Portfolio' },
+    groups.length > 0 && { id: 'experience', label: 'Experience' },
     hasEducation && {
       id: 'education',
       label: (engineer.education?.length ?? 0) > 0 ? 'Education' : 'Skills',
     },
-    lifestyle.length > 0 && { id: 'off-duty', label: 'Off duty' },
+    gh && { id: 'github', label: 'GitHub' },
   ].filter(Boolean) as { id: string; label: string }[]
 
   return (
     <>
       {/* Header */}
-      <section aria-labelledby="engineer-name" className="pb-section pt-32">
+      <section
+        aria-labelledby="engineer-name"
+        className="pb-14 pt-24 sm:pb-16 sm:pt-28"
+      >
         <Container>
           <Reveal trigger="mount">
             <nav aria-label="Breadcrumb">
@@ -142,7 +147,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                     href="/engineers"
                     className="transition-colors duration-hover hover:text-sideband-text"
                   >
-                    Engineers
+                    People
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
@@ -156,37 +161,40 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
             </nav>
           </Reveal>
 
-          <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-20">
+          <div
+            data-wave="profile"
+            className="mt-9 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_34%] md:gap-12 lg:gap-20"
+          >
             <div className="min-w-0">
               <Reveal trigger="mount" delay={70}>
                 <h1
                   id="engineer-name"
-                  className="text-display text-sideband-text"
+                  className="text-[clamp(2.8rem,7vw,6.2rem)] font-medium leading-[0.95] tracking-[-0.052em] text-sideband-text [overflow-wrap:anywhere]"
                 >
                   {engineer.name}
                 </h1>
               </Reveal>
               <Reveal trigger="mount" delay={140}>
-                <p className="mt-5 text-lead text-sideband-text">
+                <p className="mt-5 text-body font-medium text-sideband-text">
                   {engineer.role} at Sideband
                 </p>
                 <OwnCompanyLink person={engineer} className="mt-4" />
               </Reveal>
               <Reveal trigger="mount" delay={210}>
-                <p className="mt-6 max-w-prose text-lead text-sideband-text-secondary">
+                <p className="mt-5 max-w-[33rem] text-lead text-sideband-text-secondary">
                   {engineer.shortBio}
                 </p>
               </Reveal>
 
               {meta.length > 0 && (
                 <Reveal trigger="mount" delay={280}>
-                  <dl className="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+                  <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                     {meta.map((m) => (
                       <div key={m.label}>
                         <dt className="text-small text-sideband-muted">
                           {m.label}
                         </dt>
-                        <dd className="mt-1 text-body text-sideband-text">
+                        <dd className="mt-1 text-small text-sideband-text">
                           {m.value}
                         </dd>
                       </div>
@@ -197,7 +205,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
 
               <Reveal trigger="mount" delay={350}>
                 <h2 className="sr-only">Links</h2>
-                <ul className="mt-10 grid grid-cols-2 gap-2">
+                <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-1">
                   {links.map((l) => (
                     <li key={l.label} className="min-w-0">
                       <a
@@ -205,14 +213,10 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                         {...(l.external
                           ? { target: '_blank', rel: 'noopener noreferrer' }
                           : {})}
-                        className="group flex h-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-inner bg-sideband-surface px-4 py-3 transition-colors duration-hover ease-standard hover:bg-sideband-surface-2 sm:flex-nowrap sm:gap-4"
+                        className="group inline-flex min-h-11 items-center gap-2 rounded-inner text-small font-medium text-sideband-text-secondary hover:text-sideband-text"
                       >
-                        <span className="w-full shrink-0 text-small text-sideband-muted sm:w-[4.75rem]">
-                          {l.label}
-                        </span>
-                        <span className="min-w-0 flex-1 truncate text-small text-sideband-text">
-                          {l.value}
-                        </span>
+                        <span>{l.label}</span>
+                        <span className="sr-only"> {l.value}</span>
                         {l.external ? (
                           <ArrowUpRightIcon
                             size={13}
@@ -231,7 +235,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
               </Reveal>
             </div>
 
-            <div className="flex flex-col gap-10">
+            <div className="max-md:order-first">
               {engineer.portrait && (
                 <Reveal trigger="mount" delay={210}>
                   <Image
@@ -250,7 +254,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                           }
                         : undefined
                     }
-                    className="aspect-[4/5] w-full max-w-[14rem] rounded-panel bg-sideband-surface object-cover sm:max-w-[26rem]"
+                    className="aspect-square w-full max-w-[9rem] rounded-panel bg-sideband-surface object-cover object-top md:aspect-[4/5] md:max-w-[26rem]"
                   />
                 </Reveal>
               )}
@@ -261,60 +265,12 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
 
       <SectionIndex items={index} />
 
-      {/* GitHub */}
-      {gh && (
-        <Section
-          id="github"
-          labelledBy="github-title"
-          className="!pt-16 scroll-mt-16"
-        >
-          <SectionHeading
-            id="github-title"
-            title="On GitHub"
-            lede={`${first}'s public activity${gh.pinned.length > 0 ? ', languages and pinned work' : ' and languages'}, from the studio's GitHub snapshot.`}
-          />
-          <div className="mt-14">
-            <GithubPanel gh={gh} accent={engineer.accentColor} first={first} />
-          </div>
-        </Section>
-      )}
-
-      {/* Portfolio */}
-      {engineer.portfolio && (
-        <Section
-          id="site"
-          labelledBy="portfolio-title"
-          className="scroll-mt-16"
-        >
-          <SectionHeading
-            id="portfolio-title"
-            title={`${first}'s own site`}
-            lede={engineer.portfolio.summary}
-            actions={
-              <ArrowLink href={engineer.portfolio.url} external>
-                Visit{' '}
-                {engineer.portfolio.url
-                  .replace(/^https?:\/\/(www\.)?/, '')
-                  .replace(/\/$/, '')}
-              </ArrowLink>
-            }
-          />
-          <div className="mt-14">
-            <PortfolioViewer
-              pages={engineer.portfolio.pages}
-              first={first}
-              idPrefix={`${engineer.id}-portfolio`}
-            />
-          </div>
-        </Section>
-      )}
-
       {/* Bio */}
       <Section
         id="about"
         labelledBy="bio-title"
         tone="surface"
-        className="scroll-mt-16"
+        className="scroll-mt-16 !py-16"
       >
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -326,7 +282,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
             <Reveal delay={70}>
               <div
                 id="about-text"
-                className="mt-10 max-w-prose space-y-5 text-body text-sideband-text"
+                className="mt-7 max-w-prose space-y-5 text-body text-sideband-text-secondary"
               >
                 {engineer.longBio.map((p) => (
                   <p key={p.slice(0, 40)}>{p}</p>
@@ -346,7 +302,7 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
           <div className="flex flex-col gap-12">
             {bio?.quote && (
               <Reveal delay={70}>
-                <blockquote className="text-lead font-medium text-sideband-text">
+                <blockquote className="max-w-[29rem] text-[clamp(1.5rem,2.3vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.025em] text-sideband-text">
                   <InlineText content={bio.quote} />
                 </blockquote>
               </Reveal>
@@ -389,6 +345,103 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
         </div>
       </Section>
 
+      {/* Projects */}
+      {projectCount > 0 && (
+        <Section
+          id="projects"
+          labelledBy="projects-title"
+          className="scroll-mt-16"
+        >
+          <SectionHeading
+            id="projects-title"
+            title="Projects"
+            lede={projectsLede}
+          />
+          <div className="mt-14">
+            <ProjectsSection
+              groups={projects}
+              first={first}
+              idPrefix="projects"
+            />
+            {projectTargets.length > 0 && (
+              <ShowAll
+                targets={projectTargets}
+                total={projectCount}
+                noun="projects"
+                className="mt-10"
+              />
+            )}
+          </div>
+        </Section>
+      )}
+
+      {/* Off duty, with photos */}
+      {lifestyle.length > 0 && (
+        <Section id="off-duty" labelledBy="life-title" className="scroll-mt-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+            <Reveal>
+              <h2 id="life-title" className="text-head text-sideband-text">
+                Off duty
+              </h2>
+            </Reveal>
+            <Reveal delay={70} className="flex flex-col gap-6">
+              {offDuty && (
+                <Blocks
+                  blocks={offDuty.blocks}
+                  className="text-sideband-text-secondary"
+                />
+              )}
+              {interests}
+            </Reveal>
+          </div>
+          <div className="mt-14">
+            <LifeGallery
+              images={lifestyle}
+              sizes={imageSizes(lifestyle.map((l) => l.src))}
+              listId="life-list"
+            />
+            {lifestyle.length > 1 && (
+              <ShowAll
+                targets={[{ id: 'life-list', keep: 1 }]}
+                total={lifestyle.length}
+                noun="photos"
+                className="mt-4"
+              />
+            )}
+          </div>
+        </Section>
+      )}
+
+      {/* Portfolio */}
+      {engineer.portfolio && (
+        <Section
+          id="site"
+          labelledBy="portfolio-title"
+          className="scroll-mt-16"
+        >
+          <SectionHeading
+            id="portfolio-title"
+            title={`${first}’s portfolio`}
+            lede={engineer.portfolio.summary}
+            actions={
+              <ArrowLink href={engineer.portfolio.url} external>
+                Visit{' '}
+                {engineer.portfolio.url
+                  .replace(/^https?:\/\/(www\.)?/, '')
+                  .replace(/\/$/, '')}
+              </ArrowLink>
+            }
+          />
+          <div className="mt-14">
+            <PortfolioViewer
+              pages={engineer.portfolio.pages}
+              first={first}
+              idPrefix={`${engineer.id}-portfolio`}
+            />
+          </div>
+        </Section>
+      )}
+
       {/* Experience */}
       {groups.length > 0 && (
         <Section
@@ -414,36 +467,6 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                 noun="organizations"
                 label={`Show the full history, all ${roleCount} roles`}
                 className="mt-8"
-              />
-            )}
-          </div>
-        </Section>
-      )}
-
-      {/* Projects */}
-      {projectCount > 0 && (
-        <Section
-          id="projects"
-          labelledBy="projects-title"
-          className="scroll-mt-16"
-        >
-          <SectionHeading
-            id="projects-title"
-            title="Projects"
-            lede={projectsLede}
-          />
-          <div className="mt-14">
-            <ProjectsSection
-              groups={projects}
-              first={first}
-              idPrefix="projects"
-            />
-            {projectTargets.length > 0 && (
-              <ShowAll
-                targets={projectTargets}
-                total={projectCount}
-                noun="projects"
-                className="mt-10"
               />
             )}
           </div>
@@ -503,52 +526,29 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
         </Section>
       )}
 
-      {/* Off duty, with photos */}
-      {lifestyle.length > 0 && (
-        <Section id="off-duty" labelledBy="life-title" className="scroll-mt-16">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-            <Reveal>
-              <h2 id="life-title" className="text-head text-sideband-text">
-                Off duty
-              </h2>
-            </Reveal>
-            <Reveal delay={70} className="flex flex-col gap-6">
-              {offDuty && (
-                <Blocks
-                  blocks={offDuty.blocks}
-                  className="text-sideband-text-secondary"
-                />
-              )}
-              {interests}
-            </Reveal>
-          </div>
+      {/* GitHub */}
+      {gh && (
+        <Section id="github" labelledBy="github-title" className="scroll-mt-16">
+          <SectionHeading
+            id="github-title"
+            title="On GitHub"
+            lede={`${first}'s public activity${gh.pinned.length > 0 ? ', languages and pinned work' : ' and languages'}, from the studio's GitHub snapshot.`}
+          />
           <div className="mt-14">
-            <LifeGallery
-              images={lifestyle}
-              sizes={imageSizes(lifestyle.map((l) => l.src))}
-              listId="life-list"
-            />
-            {lifestyle.length > 1 && (
-              <ShowAll
-                targets={[{ id: 'life-list', keep: 1 }]}
-                total={lifestyle.length}
-                noun="photos"
-                className="mt-4"
-              />
-            )}
+            <GithubPanel gh={gh} accent={engineer.accentColor} first={first} />
           </div>
         </Section>
       )}
 
-      {/* Next engineer */}
+      {/* Next profile */}
       {next && next.id !== engineer.id && (
         <Section labelledBy="next-title" spacing="tight" className="pb-section">
           <h2 id="next-title" className="sr-only">
-            Next engineer
+            Next profile
           </h2>
           <Link
             href={`/engineers/${next.id}`}
-            className="group flex items-center gap-6 rounded-panel bg-sideband-surface p-6 transition-colors duration-hover ease-standard hover:bg-sideband-surface-2 md:p-8"
+            className="group flex items-center gap-3 rounded-panel bg-sideband-surface p-4 transition-colors duration-hover ease-standard hover:bg-sideband-surface-2 sm:gap-6 sm:p-6 md:p-8"
           >
             {next.portrait && (
               <Image
@@ -556,15 +556,15 @@ export default function EngineerPage({ params }: { params: { id: string } }) {
                 alt=""
                 width={160}
                 height={160}
-                className="h-20 w-20 shrink-0 rounded-full object-cover md:h-24 md:w-24"
+                className="h-14 w-14 shrink-0 rounded-full object-cover sm:h-20 sm:w-20 md:h-24 md:w-24"
               />
             )}
             <span className="min-w-0 flex-1">
-              <span className="block text-head text-sideband-text">
+              <span className="block text-head text-sideband-text max-sm:text-[1.625rem]">
                 {next.name}
               </span>
               <span className="mt-2 block text-small text-sideband-text-secondary">
-                Next of the {countWord(engineers.length)} founding engineers
+                More from the team
               </span>
             </span>
             <ArrowRightIcon

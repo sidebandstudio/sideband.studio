@@ -240,9 +240,9 @@ test('a video pauses as soon as its frame leaves the viewport, by a few pixels e
 }) => {
   test.setTimeout(90000)
   await page.setViewportSize({ width: 1280, height: 800 })
-  await visit(page, `/products/${upflow2x.id}`)
-  // The first neighbour under the hero.
-  const index = 1
+  await visit(page, '/products')
+  // Use a middle card so there’s a full viewport to scroll on either side.
+  const index = Math.floor((await page.locator(VIDEOS).count()) / 2)
 
   /** Scrolls so the frame sits `gap` px outside the top or bottom edge. */
   const placeOutside = (edge: 'top' | 'bottom', gap: number) =>

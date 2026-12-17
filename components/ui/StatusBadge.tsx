@@ -10,9 +10,11 @@ const STATUS: Record<ProductStatus, { label: string; dot: string }> = {
 /** A product's release state, from lib/products.ts. The dot carries the colour. */
 export default function StatusBadge({
   status,
+  edition,
   className,
 }: {
   status: ProductStatus
+  edition?: string
   className?: string
 }) {
   const { label, dot } = STATUS[status]
@@ -22,7 +24,7 @@ export default function StatusBadge({
         aria-hidden="true"
         className={cx('h-1.5 w-1.5 rounded-full', dot)}
       />
-      {label}
+      {edition ?? label}
     </Badge>
   )
 }

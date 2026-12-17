@@ -111,7 +111,10 @@ export default function ProjectsSection({
                       {project.name}
                     </Link>
                   </h4>
-                  <StatusBadge status={product.status} />
+                  <StatusBadge
+                    status={product.status}
+                    edition={product.edition}
+                  />
                   <ClientBadge client={product.client} />
                 </div>
                 <p className="mt-1.5 text-small text-sideband-muted">
@@ -125,7 +128,7 @@ export default function ProjectsSection({
                 </div>
                 <div className="relative z-10 mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
                   <span className="inline-flex items-center gap-1.5 font-medium text-sideband-text">
-                    Product page
+                    View project
                     <ArrowRightIcon
                       size={14}
                       className="transition-transform duration-hover ease-out group-hover:translate-x-1"

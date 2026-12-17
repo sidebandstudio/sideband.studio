@@ -8,9 +8,9 @@ import { getHomeData } from '@/lib/home-data'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Sideband · Independent software studio',
+  title: 'Sideband · Indie software studio',
   description:
-    'Sideband is an independent software studio. We build the things we wished existed.',
+    'Sideband is an indie software studio in Boston. Meet the people behind Clawtrate, EternalMonitor and EternalRichPresence, and explore all our projects.',
   path: '/',
 })
 
@@ -18,22 +18,14 @@ export default function Home() {
   const data = getHomeData()
   return (
     <>
-      <Hero
-        hero={data.hero}
-        stats={data.stats}
-        engineerCount={data.engineerCount}
-        syncedOn={data.syncedOn}
-      />
-      <ProductShowcase
-        products={data.showcase}
-        more={data.more}
-        ranking={data.ranking}
-        syncedOn={data.syncedOn}
-      />
-      <Team team={data.team} />
+      <Hero hero={data.hero} engineerCount={data.engineerCount} />
+      <ProductShowcase products={data.showcase} more={data.more} />
+      <Team />
       <OpenSource
+        stats={data.stats}
+        syncedOn={data.syncedOn}
         repos={data.openRepos}
-        facts={data.studioFacts}
+        latest={data.latest}
         org={data.org}
       />
       <FinalCta />
